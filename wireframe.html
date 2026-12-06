@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel Portfolio Wireframe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); background: #222831; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+/* Layout: single column wireframe. Sticky nav, interactive pixel banner, then stacked content blocks, footer.
+   Dashed outlines = placeholder, teal = interactive. Dark single-theme by design (user palette). */
+:root {
+  --primary: #222831;
+  --secondary: #393E46;
+  --text: #EEEEEE;
+  --detail: #00ADB5;
+  --highlight: #00f4ff;
+  --green: rgb(0,200,0);
+  --muted: rgba(238,238,238,.58);
+  --line: rgba(238,238,238,.22);
+  --grad: linear-gradient(90deg, var(--detail), var(--green));
+  --font: Verdana, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--primary); color: var(--text); font-family: var(--font);
+  font-size: 14px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 0;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1,h2,h3,p { margin: 0; }
+h2 { font-size: 20px; letter-spacing: .02em; text-wrap: balance; }
+h3 { font-size: 15px; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+
+/* top legend */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 14px 0; color: var(--muted); font-size: 11px; }
+.legend b { color: var(--text); letter-spacing: .12em; text-transform: uppercase; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 18px; height: 10px; display: inline-block; }
+.key .k-ph { border: 1px dashed var(--line); }
+.key .k-int { border: 1px solid var(--detail); background: rgba(0,173,181,.18); }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(34,40,49,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
+.mark { display: grid; grid-template-columns: repeat(4, 5px); gap: 2px; }
+.mark span { width: 5px; height: 5px; background: var(--detail); }
+.mark span:nth-child(3n) { background: var(--green); }
+.mark span.off { background: transparent; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: bold; letter-spacing: .08em; font-size: 13px; text-decoration: none; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav li a { text-decoration: none; font-size: 12px; color: var(--muted); letter-spacing: .06em; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav li a:hover { color: var(--text); border-color: var(--detail); }
+
+/* wireframe blocks */
+section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
+@media (prefers-reduced-motion: no-preference) { :root { scroll-behavior: smooth; } }
+.tag { display: inline-block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--detail); border: 1px solid var(--detail); padding: 1px 8px; margin-bottom: 14px; }
+.note { margin-top: 14px; padding: 8px 12px; border-left: 2px dashed var(--detail); color: var(--muted); font-size: 11.5px; max-width: 70ch; }
+.note b { color: var(--detail); font-weight: normal; letter-spacing: .08em; text-transform: uppercase; font-size: 10px; margin-right: 6px; }
+.ph { border: 1px dashed var(--line); background: rgba(57,62,70,.35); }
+.bar { height: 8px; background: var(--secondary); margin-bottom: 8px; }
+.bar.w90 { width: 90%; } .bar.w75 { width: 75%; } .bar.w60 { width: 60%; } .bar.w40 { width: 40%; }
+.bar.strong { height: 12px; background: rgba(238,238,238,.28); }
+
+/* hero */
+.hero { margin-top: 0; padding-top: 28px; }
+.stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; position: relative; border: 1px solid var(--detail); background:
+  radial-gradient(ellipse at 50% 40%, rgba(0,173,181,.12), transparent 65%), #1c2128; overflow: hidden; }
+#px { display: block; width: 100%; height: clamp(300px, 56vh, 520px); touch-action: pan-y; cursor: crosshair; }
+.stage .hint { position: absolute; left: 14px; bottom: 12px; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.stage .hint i { width: 8px; height: 8px; background: var(--grad); display: inline-block; animation: pulse 1.8s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.stage .stats { position: absolute; right: 14px; bottom: 12px; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+.hero-copy { margin-top: 18px; }
+.hero-copy .lines { padding: 14px; }
+.cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font-family: var(--font); font-size: 12px; letter-spacing: .06em; padding: 9px 18px; border: 1px solid var(--detail); background: transparent; color: var(--text); cursor: pointer; }
+.btn.solid { background: var(--grad); color: #0d1117; border-color: transparent; font-weight: bold; }
+.btn:hover { border-color: var(--highlight); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: 11px; color: var(--muted); }
+.controls .btn { padding: 4px 12px; font-size: 11px; }
+.controls .btn[aria-pressed="true"] { background: rgba(0,173,181,.25); border-color: var(--highlight); }
+
+/* about */
+.about { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: stretch; }
+.portrait { min-height: 220px; max-width: 100%; display: grid; place-items: center; color: var(--muted); font-size: 11px; position: relative; overflow: hidden; }
+.portrait::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 20px 20px; opacity: .5; }
+.portrait span { position: relative; background: var(--primary); padding: 2px 8px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.fact { padding: 10px 12px; }
+.fact b { display: block; font-size: 18px; color: var(--detail); }
+.fact small { color: var(--muted); font-size: 11px; }
+
+.aside { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--detail); background: rgba(57,62,70,.35); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--text); }
+.aside-label { display: flex; align-items: center; gap: 8px; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; color: var(--text); margin-right: 6px; }
+.aside-label::before { content: ""; width: 6px; height: 6px; background: var(--green); display: inline-block; }
+.aside-chip { padding: 2px 10px; border: 1px solid rgba(0,173,181,.55); font-size: 12px; color: var(--text); }
+.aside .bar { flex-basis: 100%; }
+
+/* skills */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { padding: 8px 14px; border: 1px solid var(--line); font-size: 12px; background: transparent; color: var(--text); font-family: var(--font); cursor: default; position: relative; transition: border-color .2s, background .2s; }
+.chip:hover, .chip:focus-visible { border-color: var(--detail); background: rgba(0,173,181,.14); }
+.chip.hot { border-color: var(--detail); }
+.chip.hot::after { content: ""; position: absolute; top: -3px; right: -3px; width: 6px; height: 6px; background: var(--green); }
+
+/* links container */
+.links { border: 1px solid var(--detail); background: linear-gradient(135deg, rgba(0,173,181,.10), rgba(0,200,0,.04)); padding: 22px; display: grid; gap: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tile { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 14px; border: 1px solid var(--line); background: var(--secondary); text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; overflow: hidden; }
+.tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background-image: radial-gradient(var(--detail) 45%, transparent 50%); background-size: 10px 10px; -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 70%); mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 70%); }
+.tile:hover, .tile:focus-within { border-color: var(--detail); transform: translateY(-2px); }
+.tile:hover::after, .tile:focus-within::after { opacity: .6; }
+.tile .stretch { color: var(--text); text-decoration: none; }
+.tile .stretch::before { content: ""; position: absolute; inset: 0; }
+.tile .stretch:focus-visible { outline: none; }
+.tile:has(.stretch:focus-visible) { outline: 2px solid var(--highlight); outline-offset: 2px; }
+.tile .glyph { width: 28px; height: 28px; border: 1px dashed var(--line); display: grid; place-items: center; font-size: 9px; color: var(--muted); margin-bottom: 8px; }
+.tile .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--detail); }
+.tile .handle { font-size: 13px; overflow-wrap: anywhere; }
+.tile .go { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.copy-btn { align-self: flex-start; margin-top: 8px; padding: 6px 12px; font-size: 11px; position: relative; z-index: 2; }
+
+/* contact band */
+.band { border: 1px solid var(--detail); background: linear-gradient(120deg, rgba(0,173,181,.18), rgba(0,200,0,.08)); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+/* footer */
+footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b2027; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) ; padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
+.foot { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; }
+.foot h3 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--detail); margin-bottom: 10px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.foot .copy { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 14px; }
+.strip { display: flex; gap: 3px; margin-top: 12px; }
+.strip span { width: 6px; height: 6px; background: var(--detail); opacity: .8; }
+.strip span:nth-child(3n) { background: var(--green); }
+.strip span:nth-child(5n) { opacity: .25; }
+
+@media (max-width: 720px) {
+  .about, .foot { grid-template-columns: 1fr; }
+  .portrait { max-width: 200px; aspect-ratio: 1; min-height: 0; }
+  .stage .stats { display: none; }
+}
+@media (max-width: 480px) {
+  body { font-size: 13px; }
+  .facts { grid-template-columns: 1fr; }
+  .links { padding: 14px; }
+  .nav .wrap { padding: 10px 0; }
+  .nav ul { gap: 16px; }
+  .brand { font-size: 12px; }
+  .legend { font-size: 10.5px; }
+  .stage .hint { right: 14px; line-height: 1.4; }
+  .tile { padding: 14px; }
+  .timeline, h2 { overflow-wrap: anywhere; }
+  .btn { padding: 11px 18px; }
+  .controls .btn { padding: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .tile, .chip { transition: none; } .stage .hint i { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="legend">
+    <b>Wireframe v0.1</b>
+    <span class="key"><i class="k-ph"></i> placeholder</span>
+    <span class="key"><i class="k-int"></i> interactive</span>
+    <span>Banner below is a live prototype using a stand-in logo.</span>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"><span></span><span></span><span class="off"></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span><span></span><span></span><span></span></span>
+      LOGO / NAME
+    </a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#links">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Banner">
+    <span class="tag">01 Banner</span>
+    <div class="stage">
+      <canvas id="px" aria-label="Interactive pixel logo. Press and hold to attract the pixels."></canvas>
+      <div class="hint"><i></i> press and hold to attract the pixels</div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero-copy">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Pixel density (prototype control, not part of final page)</div>
+        <div class="controls" role="group" aria-label="Pixel density">
+          <button class="btn" type="button" data-d="low" aria-pressed="false">Low</button>
+          <button class="btn" type="button" data-d="med" aria-pressed="false">Medium</button>
+          <button class="btn" type="button" data-d="high" aria-pressed="false">High</button>
+          <button class="btn" type="button" data-d="auto" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>Interaction</b>Pixels assemble into the logo on load. Hold: pixels within reach of the pointer break off and spiral toward it, speeding up the closer they get, then circle on individual inner orbits without being swallowed. Release: caught pixels burst outward a little, then glide home and snap into place with no wobble. Gather every one of them and hold for about a second: the pixels shrink and spiral into a small glint that fades once they are gone, and releasing reassembles the logo as on page load. The logo here is a stand-in; the final one is read from an image file.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <span class="tag">02 About</span>
+    <div class="about">
+      <div class="ph portrait"><span>portrait / pixel avatar</span></div>
+      <div>
+        <h2>Short intro headline</h2>
+        <div style="margin-top:14px">
+          <div class="bar w90"></div><div class="bar w90"></div><div class="bar w75"></div><div class="bar w40"></div>
+        </div>
+        <div class="facts">
+          <div class="ph fact"><b>0+</b><small>years building software</small></div>
+          <div class="ph fact"><b>0+</b><small>projects shipped</small></div>
+          <div class="ph fact"><b>0</b><small>current focus area</small></div>
+        </div>
+        <div class="cta-row" style="margin-top:18px">
+          <a class="btn solid" href="#links" style="text-decoration:none;display:inline-block">Contact links ↓</a>
+        </div>
+        <div class="aside" aria-label="Interests">
+          <span class="aside-label">Off the keyboard</span>
+          <span class="aside-chip">hobby</span><span class="aside-chip">hobby</span><span class="aside-chip">interest</span><span class="aside-chip">interest</span>
+          <div class="bar w60" style="margin:4px 0 0;height:8px"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>Interaction</b>Portrait is built from the same pixels, resolving from noise as it scrolls into view. Numbers count up once. The interests row is deliberately small and muted, supplementary to the main intro. The button smooth-scrolls to the contact links.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <span class="tag">03 Skills</span>
+    <h2 style="margin-bottom:16px">Tools and languages</h2>
+    <div class="chips">
+      <button class="chip hot" type="button">Language</button><button class="chip hot" type="button">Language</button>
+      <button class="chip" type="button">Framework</button><button class="chip" type="button">Framework</button>
+      <button class="chip" type="button">Database</button><button class="chip" type="button">Cloud</button>
+      <button class="chip" type="button">Tooling</button><button class="chip" type="button">Testing</button>
+      <button class="chip" type="button">Practice</button><button class="chip" type="button">Other</button>
+    </div>
+    <p class="note"><b>Interaction</b>Green corner pixel marks daily drivers. Hover or focus a chip and nearby pixels in the page background light up. Grouping into rows (languages, frameworks, infra) to be decided.</p>
+  </section>
+
+  <!-- LINKS -->
+  <section id="links">
+    <span class="tag">04 Links</span>
+    <div class="links">
+      <div>
+        <h2>Find me online</h2>
+        <div class="bar w75" style="margin-top:10px;width:300px;max-width:100%"></div>
+        <div class="bar w40" style="margin-top:2px"></div>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="#links">
+          <span class="glyph">icon</span>
+          <span class="label">LinkedIn</span>
+          <span class="handle">linkedin.com/in/username</span>
+          <span class="go">Open profile →</span>
+        </a>
+        <div class="tile">
+          <span class="glyph">icon</span>
+          <span class="label">Email</span>
+          <a class="stretch handle" href="mailto:name@domain.tld">name@domain.tld</a>
+          <span class="go">Write me an email →</span>
+          <button class="btn copy-btn" id="copyMail" type="button">Copy address</button>
+        </div>
+        <a class="tile" href="#links">
+          <span class="glyph">icon</span>
+          <span class="label">GitHub</span>
+          <span class="handle">github.com/username</span>
+          <span class="go">Open profile →</span>
+        </a>
+      </div>
+    </div>
+    <p class="note"><b>Interaction</b>Single contact point: the closing invitation sits at the top of this container, followed by LinkedIn, Email and GitHub in that order. Link tiles light up a corner of pixels on hover, echoing the banner. The whole email tile is a mailto link, with a copy button as backup. Handles and targets are placeholders.</p>
+  </section>
+
+
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h3>Name / Logo</h3>
+      <div class="bar w75"></div><div class="bar w60"></div>
+      <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul><li>Email · name@domain.tld</li><li>Phone · +00 000 000 000</li><li>Location · City, Country</li></ul>
+    </div>
+    <div>
+      <h3>Elsewhere</h3>
+      <ul><li>GitHub</li><li>LinkedIn</li><li>CV (PDF)</li></ul>
+    </div>
+    <div class="copy"><span>© Year Name</span><span>Footer pixels drift toward the cursor on hover (idle, subtle)</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var cb = document.getElementById('copyMail');
+  if (cb) cb.addEventListener('click', function () {
+    var done = function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = 'Copy address'; }, 1500); };
+    try { navigator.clipboard.writeText('name@domain.tld').then(done, function () {}); } catch (e) {}
+  });
+  var canvas = document.getElementById('px');
+  var ctx = canvas.getContext('2d');
+  var statsEl = document.getElementById('stats');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BUDGET = { low: 1500, med: 3500, high: 7000 };
+  var mode = 'auto', budget = 3500;
+  var W = 0, H = 0, dpr = 1;
+  var N = 0, size = 3;
+  var X, Y, VX, VY, OX, OY, RO, SG, BK, CAP, DEAD;
+  var HOLD_MS = 1000;                     // how long every pixel must be held before it is swallowed
+  var goneAt = 0;                         // when the last pixel vanished
+  var phase = 0, charge = 0, downAt = 0;  // phase: 0 normal, 1 collapsing into the center, 2 gone
+  var bucketStart = [0, 0, 0, 0, 0];
+  var COLORS = ['#00ADB5', '#00B9A0', '#00C08A', '#10C86A'];
+  var holding = false, px = 0, py = 0, inside = false;
+  var running = false, visible = true, frameAvg = 16, lastBuild = 0, t0 = 0;
+
+  // Logo source: a PNG with a transparent background. Only the alpha channel is used:
+  // transparent = no pixel, anything visible = a pixel. If the file is missing or the browser
+  // blocks reading it (for example when this file is opened straight from disk), the stand-in text is used.
+  var LOGO_SRC = 'logo.png';
+  var LOGO_FIT = { w: 0.8, h: 0.7 };      // the logo is scaled to fit inside this share of the banner
+  var logoImg = null;
+  var logoReady = false;                  // set once the PNG has loaded and could be read
+
+  function loadLogo() {
+    var img = new Image();
+    img.onload = function () {
+      try { // reading pixels from a blocked (tainted) image throws, in which case the text stand-in stays
+        var t = document.createElement('canvas'); t.width = t.height = 1;
+        var tc = t.getContext('2d'); tc.drawImage(img, 0, 0); tc.getImageData(0, 0, 1, 1);
+      } catch (e) { return; }
+      logoImg = img; logoReady = true; build();
+    };
+    img.onerror = function () { /* keep the text stand-in */ };
+    img.src = LOGO_SRC;
+  }
+
+  function buildLogo() {
+    var off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    var o = off.getContext('2d');
+    if (logoReady) {
+      var s = Math.min(W * LOGO_FIT.w / logoImg.naturalWidth, H * LOGO_FIT.h / logoImg.naturalHeight);
+      var lw = logoImg.naturalWidth * s, lh = logoImg.naturalHeight * s;
+      o.drawImage(logoImg, (W - lw) / 2, (H - lh) / 2, lw, lh);
+      return o.getImageData(0, 0, W, H).data;
+    }
+    o.fillStyle = '#fff';
+    o.textAlign = 'center'; o.textBaseline = 'middle';
+    var fs = Math.min(W / 5.6, H * 0.52);
+    o.font = 'bold ' + fs + 'px Verdana, sans-serif';
+    o.fillText('</DEV>', W / 2, H * 0.5);
+    return o.getImageData(0, 0, W, H).data;
+  }
+
+  function alphaAt(data, x, y) {
+    x |= 0; y |= 0;
+    return x < W && y < H && data[(y * W + x) * 4 + 3] > 128;
+  }
+
+  function build() {
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    if (!W || !H) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var data = buildLogo();
+    var step = 2, pts;
+    for (;; step++) {
+      pts = [];
+      for (var y = 0; y < H; y += step) for (var x = 0; x < W; x += step) {
+        // a cell is filled when its center, or at least two of its four quarter points, fall inside the logo,
+        // so thin corners (like the end of the E arms) are not dropped by an unlucky grid alignment
+        var hit = 0, h = step / 2, q = step / 4;
+        if (alphaAt(data, x + h, y + h)) hit += 2;
+        if (alphaAt(data, x + q, y + q)) hit++;
+        if (alphaAt(data, x + 3 * q, y + q)) hit++;
+        if (alphaAt(data, x + q, y + 3 * q)) hit++;
+        if (alphaAt(data, x + 3 * q, y + 3 * q)) hit++;
+        if (hit >= 2) pts.push(x, y);
+      }
+      if (pts.length / 2 <= budget || step > 30) break;
+    }
+    size = Math.max(1.5, step * 0.78);
+    N = pts.length / 2;
+    X = new Float32Array(N); Y = new Float32Array(N); VX = new Float32Array(N); VY = new Float32Array(N);
+    OX = new Float32Array(N); OY = new Float32Array(N); RO = new Float32Array(N); SG = new Float32Array(N); BK = new Uint8Array(N); CAP = new Uint8Array(N); DEAD = new Uint8Array(N);
+    var order = [];
+    for (var i = 0; i < N; i++) order.push(i);
+    order.sort(function (a, b) { return pts[a * 2] - pts[b * 2]; });
+    for (var j = 0; j < N; j++) {
+      var s = order[j];
+      OX[j] = pts[s * 2]; OY[j] = pts[s * 2 + 1];
+      BK[j] = Math.min(3, (j / N * 4) | 0);
+      RO[j] = 24 + Math.random() * Math.min(150, Math.min(W, H) * 0.3);
+      SG[j] = 0.7 + Math.random() * 0.6;
+    }
+    scatter(); // start scattered; they assemble into the logo
+    var c = 0;
+    for (var b = 0; b < 4; b++) { bucketStart[b] = c; while (c < N && BK[c] === b) c++; }
+    bucketStart[4] = N;
+    lastBuild = performance.now();
+    if (reduce) draw();
+  }
+
+  function scatter() {
+    phase = 0; charge = 0;
+    for (var i = 0; i < N; i++) {
+      var a = Math.random() * 6.283, r = Math.max(W, H) * (0.5 + Math.random() * 0.5);
+      X[i] = reduce ? OX[i] : W / 2 + Math.cos(a) * r;
+      Y[i] = reduce ? OY[i] : H / 2 + Math.sin(a) * r;
+      VX[i] = 0; VY[i] = 0; CAP[i] = 0; DEAD[i] = 0;
+    }
+  }
+
+  function collapse(k) {
+    var alive = 0;
+    for (var i = 0; i < N; i++) {
+      if (DEAD[i]) continue;
+      var dx = X[i] - px, dy = Y[i] - py;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      var nd = d - Math.max(0.8, d * 0.05) * SG[i] * k;
+      if (nd <= 2) { DEAD[i] = 1; continue; }
+      var ang = Math.atan2(dy, dx) + (0.05 + 2 / (d + 14)) * k;
+      X[i] = px + Math.cos(ang) * nd; Y[i] = py + Math.sin(ang) * nd;
+      alive++;
+    }
+    if (!alive) { phase = 2; goneAt = performance.now(); }
+  }
+
+  // small glint where the pixels slip away; fades out once the last one is gone
+  function sink(t) {
+    var fade = phase === 2 ? 1 - (t - goneAt) / 350 : 1;
+    if (fade <= 0) return;
+    var g = ctx.createRadialGradient(px, py, 0, px, py, 17);
+    g.addColorStop(0, 'rgba(0,0,0,' + fade + ')'); g.addColorStop(0.45, 'rgba(0,0,0,' + 0.85 * fade + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(px - 17, py - 17, 34, 34);
+    var in01 = phase === 2 ? 1 - fade : (t % 420) / 420; // ring closing in on the point
+    ctx.strokeStyle = 'rgba(0,0,0,' + 0.85 * fade * (0.3 + 0.7 * in01) + ')'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(px, py, 2.4 + 19.2 * (1 - in01), 0, 6.2832); ctx.stroke();
+  }
+
+  function radius() { return Math.max(88, Math.min(187, Math.min(W, H) * 0.33)); }
+
+  function step(dt) {
+    var k = dt / 16.67; if (k > 2.5) k = 2.5;
+    var blend = 1 - Math.pow(0.92, k);
+    var R = radius(), reach = R * 1.1, reach2 = reach * reach, lose2 = R * R * 3.24;
+    var i, dx, dy, d, caught = 0;
+    if (phase) { if (phase === 1) collapse(k); return; }
+    for (i = 0; i < N; i++) {
+      if (holding) {
+        dx = X[i] - px; dy = Y[i] - py;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < reach2) CAP[i] = 1; else if (d2 > lose2) CAP[i] = 0;
+      } else CAP[i] = 0;
+
+      if (CAP[i]) {
+        caught++;
+        // the attractor only changes velocity, never position, so pixels keep their momentum when it moves
+        d = Math.sqrt(dx * dx + dy * dy) + 0.001;
+        var ux = dx / d, uy = dy / d;
+        var ring = R * (0.1 + 0.45 * RO[i] / 174); // innermost distance this pixel orbits at
+        var near = 1 - Math.min(1, d / reach);
+        var boost = 1 + Math.min(1, near * 3); // 1x at the rim (gentle start), 2x a third of the way in
+        var speed = Math.min(12, Math.min(9, 170 / (d + 10)) * boost * SG[i]); // the closer to the center, the faster
+        var inward = Math.min(speed * 0.8, (d - ring) * 0.1 * boost);
+        var grip = 1 - Math.pow(0.95 - 0.1 * near * boost, k); // weak pull at the rim, firmer near the center
+        var vt = VY[i] * ux - VX[i] * uy; // current speed around the attractor
+        var bend = Math.min(vt * vt / Math.max(d, 12), 8) * (d < reach ? 1 : 0); // keeps orbits from flinging wide
+        VX[i] += (-ux * inward - uy * speed - VX[i]) * grip - ux * bend * k;
+        VY[i] += (-uy * inward + ux * speed - VY[i]) * grip - uy * bend * k;
+        X[i] += VX[i] * k; Y[i] += VY[i] * k;
+      } else {
+        // steer home: speed eases with distance, no overshoot, then snap
+        dx = OX[i] - X[i]; dy = OY[i] - Y[i];
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 2.5 && VX[i] * VX[i] + VY[i] * VY[i] < 30) {
+          X[i] = OX[i]; Y[i] = OY[i]; VX[i] = 0; VY[i] = 0;
+        } else {
+          var sp = Math.min(22, d * 0.14 + 1.2) / (d + 0.001);
+          // close to home the velocity follows its target faster, so it cannot lag behind and swing past
+          var b2 = d < 40 ? 1 - Math.pow(0.7, k) : blend;
+          VX[i] += (dx * sp - VX[i]) * b2;
+          VY[i] += (dy * sp - VY[i]) * b2;
+          // never travel more than a fraction of the remaining distance in one frame: no overshoot possible
+          var vm = Math.sqrt(VX[i] * VX[i] + VY[i] * VY[i]), vmax = (d * 0.3 + 0.4) / k;
+          if (vm > vmax) { VX[i] *= vmax / vm; VY[i] *= vmax / vm; }
+          X[i] += VX[i] * k; Y[i] += VY[i] * k;
+        }
+      }
+    }
+    // everything gathered and held long enough: swallow it
+    if (holding && N && caught === N) charge += k * 16.67;
+    else charge = Math.max(0, charge - k * 33);
+    if (charge >= HOLD_MS) phase = 1;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    if (holding && !phase) {
+      var R = radius();
+      var g = ctx.createRadialGradient(px, py, 0, px, py, R);
+      g.addColorStop(0, 'rgba(0,244,255,.28)'); g.addColorStop(.35, 'rgba(0,173,181,.10)'); g.addColorStop(1, 'rgba(0,173,181,0)');
+      ctx.fillStyle = g; ctx.fillRect(px - R, py - R, R * 2, R * 2);
+    }
+    for (var b = 0; b < 4; b++) {
+      ctx.fillStyle = COLORS[b];
+      for (var i = bucketStart[b]; i < bucketStart[b + 1]; i++) {
+        if (DEAD[i]) continue;
+        var sz = size;
+        if (phase) sz *= Math.min(1, 0.25 + Math.hypot(X[i] - px, Y[i] - py) / 45); // shrink on the way in
+        ctx.fillRect(X[i], Y[i], sz, sz);
+      }
+    }
+    if (holding && phase) sink(performance.now());
+  }
+
+  function release() {
+    if (!holding) return;
+    holding = false; // CAP flags stay set until the next step so the kick below can use them
+    if (phase) { scatter(); return; } // swallowed: reassemble the way the page loads
+    charge = 0;
+    for (var i = 0; i < N; i++) {
+      if (!CAP[i]) continue;
+      var dx = X[i] - px, dy = Y[i] - py;
+      var d = Math.sqrt(dx * dx + dy * dy) + 0.001;
+      var kick = 2.5 + Math.random() * 4.5;
+      VX[i] += dx / d * kick; VY[i] += dy / d * kick;
+    }
+  }
+
+  function loop(t) {
+    if (!running) return;
+    var dt = t - t0; t0 = t; if (dt > 100) dt = 16.67;
+    step(dt); draw();
+    frameAvg = frameAvg * 0.95 + dt * 0.05;
+    if (mode === 'auto' && t - lastBuild > 2500 && frameAvg > 24 && budget > 800) { budget = Math.round(budget * 0.75); build(); }
+    statsEl.textContent = N + ' pixels · ' + Math.round(1000 / Math.max(frameAvg, 1)) + ' fps';
+    requestAnimationFrame(loop);
+  }
+  function start() { if (running || reduce || !visible || document.hidden) return; running = true; t0 = performance.now(); requestAnimationFrame(loop); }
+  function stop() { running = false; }
+
+  function pos(e) { var r = canvas.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }
+  canvas.addEventListener('pointerdown', function (e) { if (reduce) return; pos(e); holding = true; downAt = performance.now(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
+  canvas.addEventListener('pointermove', function (e) { pos(e); });
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('lostpointercapture', release);
+  // after a short still press, dragging steers the attractor instead of scrolling the page
+  canvas.addEventListener('touchmove', function (e) { if (holding && e.cancelable && performance.now() - downAt > 200) e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  document.querySelectorAll('.controls .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.dataset.d;
+      budget = mode === 'auto' ? 3500 : BUDGET[mode];
+      document.querySelectorAll('.controls .btn').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      build();
+    });
+  });
+
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(canvas);
+  }
+  build(); start(); loadLogo();
+})();
+</script>
+</body>
+</html>
