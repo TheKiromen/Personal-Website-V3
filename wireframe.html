@@ -99,20 +99,23 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .controls .btn[aria-pressed="true"] { background: rgba(0,173,181,.25); border-color: var(--highlight); }
 
 /* about */
-.about { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: center; }
-.portrait { width: 100%; aspect-ratio: 9 / 16; display: grid; place-items: center; color: var(--muted); font-size: 11px; position: relative; overflow: hidden; }
+.about { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: stretch; }
+.portrait { align-self: start; width: 100%; aspect-ratio: 9 / 16; display: grid; place-items: center; color: var(--muted); font-size: 11px; position: relative; overflow: hidden; }
 .portrait::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 20px 20px; opacity: .5; }
 .portrait span { position: relative; background: var(--primary); padding: 2px 8px; }
-.signature { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 20px; margin-top: 18px; padding: 14px 0; border-block: 1px solid var(--line); }
-.signature .btn { box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
-.signature .btn:hover, .signature .btn:focus-visible { border-color: var(--highlight); box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
-.years { display: flex; align-items: center; gap: 12px; }
+.about .btn { text-decoration: none; box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
+.about .btn:hover, .about .btn:focus-visible { border-color: var(--highlight); box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
 .years b { font-size: 34px; line-height: 1.1; color: var(--detail); }
-.years small { color: var(--muted); font-size: 11px; max-width: 14ch; }
+.years small { color: var(--muted); font-size: 11px; }
 
-.aside { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--text); }
-.aside-label { display: flex; align-items: center; gap: 8px; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; color: var(--text); margin-right: 6px; }
-.aside-label::before { content: ""; width: 6px; height: 6px; background: var(--green); display: inline-block; }
+/* labelled rows beside the portrait */
+.rows { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; align-items: start; border-top: 1px solid var(--line); padding-top: 14px; }
+.row.mid { align-items: center; }
+.row-label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--detail); }
+.rows .btn { align-self: flex-start; }
+
+.aside { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--text); }
 .aside-chip { padding: 2px 10px; border: 1px solid rgba(0,173,181,.55); font-size: 12px; color: var(--text); }
 
 /* skills */
@@ -156,10 +159,10 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
 @media (max-width: 720px) {
   .about, .foot { grid-template-columns: 1fr; }
   .portrait { max-width: 240px; justify-self: center; }
-}
-@media (max-width: 480px) {
+}@media (max-width: 480px) {
   body { font-size: 13px; }
   .links { padding: 14px; }
+  .row { grid-template-columns: 1fr; }
   .nav .wrap { padding: 10px 0; }
   .nav ul { gap: 8px; }
   .brand { font-size: 12px; }
@@ -170,7 +173,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
   .btn { padding: 11px 18px; }
   .controls .btn { padding: 8px 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .tile, .chip, .signature .btn { transition: none; } .stage .hint i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tile, .chip, .about .btn { transition: none; } .stage .hint i { animation: none; } }
 </style>
 </head>
 <body>
@@ -230,18 +233,25 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
     <span class="tag">02 About</span>
     <div class="about">
       <div class="ph portrait"><span>full-body photo 9:16</span></div>
-      <div>
+      <div class="rows">
         <h2>Short intro headline</h2>
-        <div style="margin-top:14px">
-          <div class="bar w90"></div><div class="bar w90"></div><div class="bar w75"></div><div class="bar w40"></div>
+        <div class="row">
+          <span class="row-label">What I do</span>
+          <div><div class="bar w90"></div><div class="bar w90"></div><div class="bar w60"></div></div>
         </div>
-        <div class="signature">
-          <div class="years"><b>0+</b><small>years building software</small></div>
-          <a class="btn solid" href="#links" style="text-decoration:none;display:inline-block">Contact links ↓</a>
+        <div class="row">
+          <span class="row-label">How I work</span>
+          <div><div class="bar w90"></div><div class="bar w75"></div><div class="bar w40"></div></div>
         </div>
-        <div class="aside" aria-label="Interests">
-          <span class="aside-label">Off the keyboard</span>
-          <span class="aside-chip">hobby</span><span class="aside-chip">hobby</span><span class="aside-chip">interest</span><span class="aside-chip">interest</span>        </div>
+        <div class="row mid years">
+          <span class="row-label">Experience</span>
+          <div><b>0+</b> <small>years building software</small></div>
+        </div>
+        <div class="row mid">
+          <span class="row-label">Off the keyboard</span>
+          <div class="aside"><span class="aside-chip">hobby</span><span class="aside-chip">hobby</span><span class="aside-chip">interest</span><span class="aside-chip">interest</span></div>
+        </div>
+        <a class="btn solid" href="#links">Contact links ↓</a>
       </div>
     </div>
     <p class="note"><b>Interaction</b>Portrait is built from the same pixels, resolving from noise as it scrolls into view. The years figure counts up once. The interests row is deliberately small and muted, supplementary to the main intro. The button smooth-scrolls to the contact links.</p>
