@@ -60,8 +60,8 @@ a { color: inherit; }
 .nav ul { gap: 8px; align-items: center; }
 .nav li a { display: inline-block; text-decoration: none; font-size: 12px; color: var(--text); letter-spacing: .06em; padding: 6px 14px; border: 1px solid var(--detail); background: transparent; transition: border-color .2s, background-color .2s, filter .2s; }
 .nav li a:hover, .nav li a:focus-visible { border-color: var(--highlight); background-color: rgba(0,173,181,.25); }
-.nav li:last-child a { background: linear-gradient(90deg, rgba(0,173,181,.78), rgba(0,200,0,.62)); border-color: var(--highlight); font-weight: bold; box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
-.nav li:last-child a:hover, .nav li:last-child a:focus-visible { box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
+.nav li:last-child a { background: var(--grad); color: #0d1117; border-color: transparent; font-weight: bold; box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
+.nav li:last-child a:hover, .nav li:last-child a:focus-visible { border-color: var(--highlight); box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
 
 /* wireframe blocks */
 section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
@@ -99,20 +99,21 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .controls .btn[aria-pressed="true"] { background: rgba(0,173,181,.25); border-color: var(--highlight); }
 
 /* about */
-.about { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: stretch; }
-.portrait { min-height: 220px; max-width: 100%; display: grid; place-items: center; color: var(--muted); font-size: 11px; position: relative; overflow: hidden; }
+.about { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: center; }
+.portrait { width: 100%; aspect-ratio: 9 / 16; display: grid; place-items: center; color: var(--muted); font-size: 11px; position: relative; overflow: hidden; }
 .portrait::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 20px 20px; opacity: .5; }
 .portrait span { position: relative; background: var(--primary); padding: 2px 8px; }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
-.fact { padding: 10px 12px; }
-.fact b { display: block; font-size: 18px; color: var(--detail); }
-.fact small { color: var(--muted); font-size: 11px; }
+.signature { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 20px; margin-top: 18px; padding: 14px 0; border-block: 1px solid var(--line); }
+.signature .btn { box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
+.signature .btn:hover, .signature .btn:focus-visible { border-color: var(--highlight); box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
+.years { display: flex; align-items: center; gap: 12px; }
+.years b { font-size: 34px; line-height: 1.1; color: var(--detail); }
+.years small { color: var(--muted); font-size: 11px; max-width: 14ch; }
 
-.aside { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--detail); background: rgba(57,62,70,.35); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--text); }
+.aside { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--text); }
 .aside-label { display: flex; align-items: center; gap: 8px; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; color: var(--text); margin-right: 6px; }
 .aside-label::before { content: ""; width: 6px; height: 6px; background: var(--green); display: inline-block; }
 .aside-chip { padding: 2px 10px; border: 1px solid rgba(0,173,181,.55); font-size: 12px; color: var(--text); }
-.aside .bar { flex-basis: 100%; }
 
 /* skills */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -154,11 +155,10 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
 
 @media (max-width: 720px) {
   .about, .foot { grid-template-columns: 1fr; }
-  .portrait { max-width: 200px; aspect-ratio: 1; min-height: 0; }
+  .portrait { max-width: 240px; justify-self: center; }
 }
 @media (max-width: 480px) {
   body { font-size: 13px; }
-  .facts { grid-template-columns: 1fr; }
   .links { padding: 14px; }
   .nav .wrap { padding: 10px 0; }
   .nav ul { gap: 8px; }
@@ -170,7 +170,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
   .btn { padding: 11px 18px; }
   .controls .btn { padding: 8px 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .tile, .chip { transition: none; } .stage .hint i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tile, .chip, .signature .btn { transition: none; } .stage .hint i { animation: none; } }
 </style>
 </head>
 <body>
@@ -229,28 +229,22 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
   <section id="about">
     <span class="tag">02 About</span>
     <div class="about">
-      <div class="ph portrait"><span>portrait / pixel avatar</span></div>
+      <div class="ph portrait"><span>full-body photo 9:16</span></div>
       <div>
         <h2>Short intro headline</h2>
         <div style="margin-top:14px">
           <div class="bar w90"></div><div class="bar w90"></div><div class="bar w75"></div><div class="bar w40"></div>
         </div>
-        <div class="facts">
-          <div class="ph fact"><b>0+</b><small>years building software</small></div>
-          <div class="ph fact"><b>0+</b><small>projects shipped</small></div>
-          <div class="ph fact"><b>0</b><small>current focus area</small></div>
-        </div>
-        <div class="cta-row" style="margin-top:18px">
+        <div class="signature">
+          <div class="years"><b>0+</b><small>years building software</small></div>
           <a class="btn solid" href="#links" style="text-decoration:none;display:inline-block">Contact links ↓</a>
         </div>
         <div class="aside" aria-label="Interests">
           <span class="aside-label">Off the keyboard</span>
-          <span class="aside-chip">hobby</span><span class="aside-chip">hobby</span><span class="aside-chip">interest</span><span class="aside-chip">interest</span>
-          <div class="bar w60" style="margin:4px 0 0;height:8px"></div>
-        </div>
+          <span class="aside-chip">hobby</span><span class="aside-chip">hobby</span><span class="aside-chip">interest</span><span class="aside-chip">interest</span>        </div>
       </div>
     </div>
-    <p class="note"><b>Interaction</b>Portrait is built from the same pixels, resolving from noise as it scrolls into view. Numbers count up once. The interests row is deliberately small and muted, supplementary to the main intro. The button smooth-scrolls to the contact links.</p>
+    <p class="note"><b>Interaction</b>Portrait is built from the same pixels, resolving from noise as it scrolls into view. The years figure counts up once. The interests row is deliberately small and muted, supplementary to the main intro. The button smooth-scrolls to the contact links.</p>
   </section>
 
   <!-- SKILLS -->
