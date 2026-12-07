@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel Portfolio Wireframe</title>
+<meta name="claude:search" content="Wireframe of a single-page developer portfolio. An interactive pixel banner assembles a stand-in logo and attracts pixels when pressed, followed by placeholder About, Skills and contact link sections. Dark theme with teal and green accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); background: #222831; }
@@ -56,8 +57,11 @@ a { color: inherit; }
 .mark span.off { background: transparent; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: bold; letter-spacing: .08em; font-size: 13px; text-decoration: none; }
 .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-.nav li a { text-decoration: none; font-size: 12px; color: var(--muted); letter-spacing: .06em; padding: 4px 0; border-bottom: 2px solid transparent; }
-.nav li a:hover { color: var(--text); border-color: var(--detail); }
+.nav ul { gap: 8px; align-items: center; }
+.nav li a { display: inline-block; text-decoration: none; font-size: 12px; color: var(--text); letter-spacing: .06em; padding: 6px 14px; border: 1px solid var(--detail); background: transparent; transition: border-color .2s, background-color .2s, filter .2s; }
+.nav li a:hover, .nav li a:focus-visible { border-color: var(--highlight); background-color: rgba(0,173,181,.25); }
+.nav li:last-child a { background: linear-gradient(90deg, rgba(0,173,181,.78), rgba(0,200,0,.62)); border-color: var(--highlight); font-weight: bold; box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
+.nav li:last-child a:hover, .nav li:last-child a:focus-visible { box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
 
 /* wireframe blocks */
 section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
@@ -76,8 +80,13 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
   radial-gradient(ellipse at 50% 40%, rgba(0,173,181,.12), transparent 65%), #1c2128; overflow: hidden; }
 #px { display: block; width: 100%; height: clamp(300px, 56vh, 520px); touch-action: pan-y; cursor: crosshair; }
 .stage .hint { position: absolute; left: 14px; bottom: 12px; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.stage .hint { transition: opacity .4s; }
+.stage .hint.gone { opacity: 0; }
 .stage .hint i { width: 8px; height: 8px; background: var(--grad); display: inline-block; animation: pulse 1.8s infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
+.readout { display: flex; align-items: center; gap: 10px; height: 22.67px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.readout .sw { display: flex; gap: 3px; }
+.readout .sw i { width: 8px; height: 8px; display: block; }
 .stage .stats { position: absolute; right: 14px; bottom: 12px; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none; }
 .hero-copy { margin-top: 18px; }
 .hero-copy .lines { padding: 14px; }
@@ -146,14 +155,13 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
 @media (max-width: 720px) {
   .about, .foot { grid-template-columns: 1fr; }
   .portrait { max-width: 200px; aspect-ratio: 1; min-height: 0; }
-  .stage .stats { display: none; }
 }
 @media (max-width: 480px) {
   body { font-size: 13px; }
   .facts { grid-template-columns: 1fr; }
   .links { padding: 14px; }
   .nav .wrap { padding: 10px 0; }
-  .nav ul { gap: 16px; }
+  .nav ul { gap: 8px; }
   .brand { font-size: 12px; }
   .legend { font-size: 10.5px; }
   .stage .hint { right: 14px; line-height: 1.4; }
@@ -197,13 +205,16 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
     <span class="tag">01 Banner</span>
     <div class="stage">
       <canvas id="px" aria-label="Interactive pixel logo. Press and hold to attract the pixels."></canvas>
-      <div class="hint"><i></i> press and hold to attract the pixels</div>
-      <div class="stats" id="stats"></div>
+      <div class="hint" id="hint"><i></i> Press and hold to attract the pixels</div>
     </div>
-    <div class="hero-copy">
-      <div>
+    <div class="hero-copy" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-top:12px">
+      <div class="readout" aria-label="Pixel statistics">
+        <span class="sw" aria-hidden="true"><i style="background:#00ADB5"></i><i style="background:#00B9A0"></i><i style="background:#00C08A"></i><i style="background:#10C86A"></i></span>
+        <span id="stats"></span>
+      </div>
+      <div style="text-align:right">
         <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Pixel density (prototype control, not part of final page)</div>
-        <div class="controls" role="group" aria-label="Pixel density">
+        <div class="controls" role="group" aria-label="Pixel density" style="justify-content:flex-end;margin-top:0">
           <button class="btn" type="button" data-d="low" aria-pressed="false">Low</button>
           <button class="btn" type="button" data-d="med" aria-pressed="false">Medium</button>
           <button class="btn" type="button" data-d="high" aria-pressed="false">High</button>
@@ -335,6 +346,8 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
   var bucketStart = [0, 0, 0, 0, 0];
   var COLORS = ['#00ADB5', '#00B9A0', '#00C08A', '#10C86A'];
   var holding = false, px = 0, py = 0, inside = false;
+  var INTRO_MS = 2000;                     // fixed time for the pixels to assemble, whatever the load time or frame rate
+  var introT = -1, SX = null, SY = null;  // introT: ms into the assembly, -1 when not running
   var running = false, visible = true, frameAvg = 16, lastBuild = 0, t0 = 0;
 
   // Logo source: a PNG with a transparent background. Only the alpha channel is used:
@@ -407,7 +420,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
     size = Math.max(1.5, step * 0.78);
     N = pts.length / 2;
     X = new Float32Array(N); Y = new Float32Array(N); VX = new Float32Array(N); VY = new Float32Array(N);
-    OX = new Float32Array(N); OY = new Float32Array(N); RO = new Float32Array(N); SG = new Float32Array(N); BK = new Uint8Array(N); CAP = new Uint8Array(N); DEAD = new Uint8Array(N);
+    SX = new Float32Array(N); SY = new Float32Array(N); OX = new Float32Array(N); OY = new Float32Array(N); RO = new Float32Array(N); SG = new Float32Array(N); BK = new Uint8Array(N); CAP = new Uint8Array(N); DEAD = new Uint8Array(N);
     var order = [];
     for (var i = 0; i < N; i++) order.push(i);
     order.sort(function (a, b) { return pts[a * 2] - pts[b * 2]; });
@@ -433,7 +446,9 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
       X[i] = reduce ? OX[i] : W / 2 + Math.cos(a) * r;
       Y[i] = reduce ? OY[i] : H / 2 + Math.sin(a) * r;
       VX[i] = 0; VY[i] = 0; CAP[i] = 0; DEAD[i] = 0;
+      SX[i] = X[i]; SY[i] = Y[i];
     }
+    introT = reduce ? -1 : 0;
   }
 
   function collapse(k) {
@@ -471,6 +486,21 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
     var R = radius(), reach = R * 1.1, reach2 = reach * reach, lose2 = R * R * 3.24;
     var i, dx, dy, d, caught = 0;
     if (phase) { if (phase === 1) collapse(k); return; }
+    if (holding) introT = -1; // grabbing the banner hands control to the normal physics
+    if (introT >= 0) {
+      // timed assembly: the clock only runs while frames are drawn, and one long frame cannot skip ahead
+      introT += Math.min(dt, 34);
+      var u = Math.min(1, introT / INTRO_MS);
+      for (i = 0; i < N; i++) {
+        var lag = (SG[i] - 0.7) / 0.6 * 0.3; // each pixel starts up to 30% later
+        var v = Math.min(1, Math.max(0, (u - lag) / (1 - 0.3)));
+        var e = 1 - Math.pow(1 - v, 3);
+        X[i] = SX[i] + (OX[i] - SX[i]) * e; Y[i] = SY[i] + (OY[i] - SY[i]) * e;
+        VX[i] = 0; VY[i] = 0;
+      }
+      if (u >= 1) introT = -1;
+      return;
+    }
     for (i = 0; i < N; i++) {
       if (holding) {
         dx = X[i] - px; dy = Y[i] - py;
@@ -559,14 +589,14 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
     step(dt); draw();
     frameAvg = frameAvg * 0.95 + dt * 0.05;
     if (mode === 'auto' && t - lastBuild > 2500 && frameAvg > 24 && budget > 800) { budget = Math.round(budget * 0.75); build(); }
-    statsEl.textContent = N + ' pixels · ' + Math.round(1000 / Math.max(frameAvg, 1)) + ' fps';
+    statsEl.textContent = N.toLocaleString('en-US') + ' pixels · ' + Math.round(1000 / Math.max(frameAvg, 1)) + ' fps';
     requestAnimationFrame(loop);
   }
   function start() { if (running || reduce || !visible || document.hidden) return; running = true; t0 = performance.now(); requestAnimationFrame(loop); }
   function stop() { running = false; }
 
   function pos(e) { var r = canvas.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }
-  canvas.addEventListener('pointerdown', function (e) { if (reduce) return; pos(e); holding = true; downAt = performance.now(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
+  canvas.addEventListener('pointerdown', function (e) { var h = document.getElementById('hint'); if (h) h.classList.add('gone'); if (reduce) return; pos(e); holding = true; downAt = performance.now(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
   canvas.addEventListener('pointermove', function (e) { pos(e); });
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
