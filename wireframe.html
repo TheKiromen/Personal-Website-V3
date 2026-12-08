@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel Portfolio Wireframe</title>
-<meta name="claude:search" content="Wireframe of a single-page developer portfolio. An interactive pixel banner assembles a stand-in logo and attracts pixels when pressed, followed by placeholder About, Skills and contact link sections. Dark theme with teal and green accents.">
+<meta name="claude:search" content="Wireframe of a single-page developer portfolio. An interactive pixel banner assembles a stand-in logo and attracts pixels when pressed, followed by placeholder About and Skills sections, a reference this-or-that quiz and do-not-press button, and contact links. Dark theme with teal and green accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); background: #222831; }
@@ -57,11 +57,12 @@ a { color: inherit; }
 .mark span.off { background: transparent; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: bold; letter-spacing: .08em; font-size: 13px; text-decoration: none; }
 .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-.nav ul { gap: 8px; align-items: center; }
-.nav li a { display: inline-block; text-decoration: none; font-size: 12px; color: var(--text); letter-spacing: .06em; padding: 6px 14px; border: 1px solid var(--detail); background: transparent; transition: border-color .2s, background-color .2s, filter .2s; }
+.nav ul { gap: 8px; align-items: stretch; }
+.nav li { display: flex; } /* equal heights, so the borderless Contact matches the bordered buttons at any zoom */
+.nav li a { display: flex; align-items: center;text-decoration: none; font-size: 12px; color: var(--text); letter-spacing: .06em; padding: 6px 14px; border: 1px solid var(--detail); background: transparent; transition: border-color .2s, background-color .2s, filter .2s; }
 .nav li a:hover, .nav li a:focus-visible { border-color: var(--highlight); background-color: rgba(0,173,181,.25); }
-.nav li:last-child a { background: var(--grad); color: #0d1117; border-color: transparent; font-weight: bold; box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
-.nav li:last-child a:hover, .nav li:last-child a:focus-visible { border-color: var(--highlight); box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
+.nav li:last-child a { background: var(--grad); color: #0d1117; border: 0; padding: 6px 15px; font-weight: bold; box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
+.nav li:last-child a:hover, .nav li:last-child a:focus-visible { box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
 
 /* wireframe blocks */
 section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
@@ -95,7 +96,8 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .btn.solid { background: var(--grad); color: #0d1117; border-color: transparent; font-weight: bold; }
 .btn:hover { border-color: var(--highlight); }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: 11px; color: var(--muted); }
-.controls .btn { padding: 4px 12px; font-size: 11px; }
+.controls .btn { padding: 4px 12px; font-size: 11px; transition: border-color .2s, background-color .2s; }
+.controls .btn:hover, .controls .btn:focus-visible { border-color: var(--highlight); background-color: rgba(0,173,181,.25); }
 .controls .btn[aria-pressed="true"] { background: rgba(0,173,181,.25); border-color: var(--highlight); }
 
 /* about */
@@ -103,8 +105,8 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .portrait { align-self: start; width: 100%; aspect-ratio: 9 / 16; display: grid; place-items: center; color: var(--muted); font-size: 11px; position: relative; overflow: hidden; }
 .portrait::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 20px 20px; opacity: .5; }
 .portrait span { position: relative; background: var(--primary); padding: 2px 8px; }
-.about .btn { text-decoration: none; box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
-.about .btn:hover, .about .btn:focus-visible { border-color: var(--highlight); box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
+.about .btn { border: 0; padding: 10px 19px; text-decoration: none; box-shadow: inset 0 0 0 40px rgba(0,244,255,0); transition: box-shadow .2s, color .2s; }
+.about .btn:hover, .about .btn:focus-visible { box-shadow: inset 0 0 0 40px rgba(0,244,255,.88); color: #0d1117; }
 .years b { font-size: 34px; line-height: 1.1; color: var(--detail); }
 .years small { color: var(--muted); font-size: 11px; }
 
@@ -207,9 +209,25 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   .stage .hint { right: 14px; line-height: 1.4; }
   .timeline, h2 { overflow-wrap: anywhere; }
   .btn { padding: 11px 18px; }
+  .about .btn { padding: 12px 19px; }
   .controls .btn { padding: 8px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .tile, .tile .arr, .tile .go svg, .gather i, .layer, .about .btn { transition: none !important; } .stage .hint i { animation: none; } }
+/* this or that (reference only, to be refined) */
+.tot { display: grid; gap: 8px; max-width: 560px; }
+.tot-q { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.tot-q .btn.right { background: rgba(0,200,0,.28); border-color: var(--green); }
+.tot-q .btn.wrong { border-style: dashed; border-color: var(--muted); color: var(--muted); }
+.tot-q .btn.answer { border-color: var(--highlight); box-shadow: inset 0 -3px 0 var(--highlight); }
+.tot-q span { font-size: 11px; color: var(--muted); }
+.tot-score { margin-top: 12px; font-size: 12px; min-height: 20px; }
+
+/* do not press (reference only, to be refined) */
+.dnp { position: relative; height: 220px; border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; }
+.dnp-btn { position: relative; z-index: 2; transition: transform .25s; }
+.dnp-msg { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 12px; color: var(--muted); }
+.dnp-bit { position: absolute; width: 8px; height: 8px; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .dnp-btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -327,6 +345,25 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     <p class="note"><b>Interaction</b>Layers widen slightly on hover. A teal underline marks main skills. The block below lists skills that apply to every layer.</p>
   </section>
 
+  <!-- THIS OR THAT: reference only, to be refined -->
+  <section id="tot">
+    <span class="tag">04 This or that · for reference</span>
+    <h2 style="margin-bottom:16px">Guess my pick</h2>
+    <div class="tot" id="totList"></div>
+    <p class="tot-score" id="totScore" aria-live="polite"></p>
+    <p class="note"><b>For reference</b>Rough version, to be refined later. Visitors guess one of two options per row, the answer is revealed, and a score appears after the last row. Questions and answers are placeholders.</p>
+  </section>
+
+  <!-- DO NOT PRESS: reference only, to be refined -->
+  <section id="dnp">
+    <span class="tag">05 Do not press · for reference</span>
+    <div class="dnp" id="dnpBox">
+      <button class="btn dnp-btn" id="dnpBtn" type="button">Do not press</button>
+      <p class="dnp-msg" id="dnpMsg" aria-live="polite"></p>
+    </div>
+    <p class="note"><b>For reference</b>Rough version, to be refined later. Each press gives the next of five reactions, then the cycle repeats: warning, dodge, pixel rain, ripple, shatter and rebuild. Messages are placeholders.</p>
+  </section>
+
 </main>
 
 <!-- LINKS + FOOTER -->
@@ -370,7 +407,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
           LOGO / NAME
         </a>
         <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <small>© Year Name</small>
+        <small>© <span id="year">2026</span> Name</small>
       </div>
     </div>
     <p class="note"><b>Interaction</b>Closing band that doubles as the footer: LinkedIn, GitHub and Email rows. The whole email row is a mailto link, with a small copy icon beside the address as backup. On hover a row stretches to the right and loose pixels gather into its end. On touch screens rows are full width and the pixels appear while pressed. Handles and targets are placeholders.</p>
@@ -379,6 +416,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
 
 <script>
 (function () {
+  document.getElementById('year').textContent = new Date().getFullYear();
   var cb = document.getElementById('copyMail');
   if (cb) cb.addEventListener('click', function () {
     var done = function () { cb.classList.add('done'); cb.setAttribute('aria-label', 'Copied'); setTimeout(function () { cb.classList.remove('done'); cb.setAttribute('aria-label', 'Copy email address'); }, 1500); };
@@ -674,6 +712,86 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(canvas);
   }
   build(); start(); loadLogo();
+})();
+</script>
+<script>
+/* reference only, to be refined: this or that, do not press */
+(function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* this or that: [left, right, index of my answer] */
+  var Q = [['Tabs', 'Spaces', 1], ['Coffee', 'Tea', 0], ['Early bird', 'Night owl', 1], ['Mountains', 'Sea', 0], ['Keyboard shortcut', 'Mouse', 0]];
+  var list = document.getElementById('totList'), score = document.getElementById('totScore'), done = 0, right = 0;
+  function renderQuiz() {
+    list.innerHTML = ''; score.textContent = ''; done = 0; right = 0;
+    Q.forEach(function (q) {
+      var row = document.createElement('div'); row.className = 'tot-q';
+      var btns = [0, 1].map(function (i) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = q[i];
+        b.addEventListener('click', function () {
+          if (row.dataset.done) return;
+          row.dataset.done = 1; done++;
+          if (i === q[2]) right++;
+          b.classList.add(i === q[2] ? 'right' : 'wrong');
+          btns[q[2]].classList.add('answer');
+          if (done < Q.length) return;
+          score.textContent = 'You guessed ' + right + ' of ' + Q.length + '. ' + (right >= 4 ? 'We would get along.' : right >= 2 ? 'Not bad.' : 'Full of surprises, then. ');
+          var again = document.createElement('button'); again.type = 'button'; again.className = 'btn'; again.textContent = 'Again'; again.style.marginLeft = '10px';
+          again.addEventListener('click', renderQuiz); score.appendChild(again);
+        });
+        return b;
+      });
+      var or = document.createElement('span'); or.textContent = 'or';
+      row.append(btns[0], or, btns[1]); list.appendChild(row);
+    });
+  }
+  renderQuiz();
+
+  /* do not press: a different reaction each time, then it starts over */
+  var box = document.getElementById('dnpBox'), btn = document.getElementById('dnpBtn'), msg = document.getElementById('dnpMsg');
+  var colors = ['#00ADB5', '#00B9A0', '#00C08A', '#10C86A'], n = 0, busy = false;
+  function bit(i, x, y) {
+    var el = document.createElement('i'); el.className = 'dnp-bit';
+    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.background = colors[i % 4];
+    box.appendChild(el); return el;
+  }
+  function fly(el, frames, opts) {
+    if (calm) { el.remove(); return; }
+    el.animate(frames, opts).onfinish = function () { el.remove(); };
+  }
+  var acts = [
+    ['It says do not press.', function () {}],
+    ['Too slow.', function () {
+      var x = (Math.random() < .5 ? -1 : 1) * box.clientWidth * .28;
+      btn.style.transform = 'translate(' + x + 'px,-50px)';
+    }],
+    ['Now look what you did.', function () {
+      btn.style.transform = '';
+      for (var i = 0; i < 90; i++) fly(bit(i, Math.random() * box.clientWidth, -10),
+        [{ transform: 'none' }, { transform: 'translateY(240px)' }], { duration: 700 + Math.random() * 900, delay: Math.random() * 500, fill: 'both', easing: 'ease-in' });
+    }],
+    ['Ripples. Great.', function () {
+      var s = 22, cx = box.clientWidth / 2, cy = box.clientHeight / 2, i = 0;
+      for (var y = 4; y < box.clientHeight; y += s) for (var x = 4; x < box.clientWidth; x += s)
+        fly(bit(i++, x, y), [{ opacity: 0 }, { opacity: .8 }, { opacity: 0 }], { duration: 500, delay: Math.hypot(x - cx, y - cy) * 2.5, fill: 'both' });
+    }],
+    ['You broke the button.', function () {
+      var b = box.getBoundingClientRect(), r = btn.getBoundingClientRect();
+      btn.style.visibility = 'hidden';
+      for (var i = 0; i < 70; i++) {
+        var dx = (Math.random() - .5) * 320, dy = (Math.random() - .5) * 180;
+        fly(bit(i, r.left - b.left + Math.random() * r.width, r.top - b.top + Math.random() * r.height),
+          [{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px)', offset: .45 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' });
+      }
+      busy = true;
+      setTimeout(function () { btn.style.visibility = ''; busy = false; }, calm ? 0 : 1500);
+    }]
+  ];
+  btn.addEventListener('click', function () {
+    if (busy) return;
+    var a = acts[n++ % acts.length];
+    msg.textContent = a[0]; a[1]();
+  });
 })();
 </script>
 </body>
