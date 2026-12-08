@@ -118,12 +118,23 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .aside { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--text); }
 .aside-chip { padding: 2px 10px; border: 1px solid rgba(0,173,181,.55); font-size: 12px; color: var(--text); }
 
-/* skills */
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { padding: 8px 14px; border: 1px solid var(--line); font-size: 12px; background: transparent; color: var(--text); font-family: var(--font); cursor: default; position: relative; transition: border-color .2s, background .2s; }
-.chip:hover, .chip:focus-visible { border-color: var(--detail); background: rgba(0,173,181,.14); }
-.chip.hot { border-color: var(--detail); }
-.chip.hot::after { content: ""; position: absolute; top: -3px; right: -3px; width: 6px; height: 6px; background: var(--green); }
+/* skills: a stack of layers, then the skills that span all of them */
+.stack { display: grid; gap: 6px; }
+.layer { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; padding: 16px; border: 1px solid var(--line); align-items: center; transition: border-color .2s, margin .2s, padding .2s; }
+.layer:hover { border-color: var(--detail); margin-inline: -6px; padding-inline: 22px; }
+.layer:nth-child(1) { background: rgba(0,173,181,.20); }
+.layer:nth-child(2) { background: rgba(0,173,181,.15); }
+.layer:nth-child(3) { background: rgba(0,173,181,.10); }
+.layer:nth-child(4) { background: rgba(0,173,181,.05); }
+.layer-sub { font-size: 11px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 6px 12px; border: 1px solid var(--line); font-size: 12px; background: var(--primary); }
+/* main skills: quiet teal edge and underline, deliberately unlike the filled Contact button */
+.chip.main { border-color: rgba(0,173,181,.7); box-shadow: inset 0 -2px 0 var(--detail); }
+.across { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
+.across ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; }
+.across li { border-left: 2px solid rgba(0,173,181,.55); padding-left: 12px; }
+.across b { display: block; font-size: 13px; }
 
 /* links container */
 .links { border: 1px solid var(--detail); background: linear-gradient(135deg, rgba(0,173,181,.10), rgba(0,200,0,.04)); padding: 22px; display: grid; gap: 18px; }
@@ -162,7 +173,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
 }@media (max-width: 480px) {
   body { font-size: 13px; }
   .links { padding: 14px; }
-  .row { grid-template-columns: 1fr; }
+  .row, .layer { grid-template-columns: 1fr; }
   .nav .wrap { padding: 10px 0; }
   .nav ul { gap: 8px; }
   .brand { font-size: 12px; }
@@ -173,7 +184,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
   .btn { padding: 11px 18px; }
   .controls .btn { padding: 8px 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .tile, .chip, .about .btn { transition: none; } .stage .hint i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tile, .layer, .about .btn { transition: none; } .stage .hint i { animation: none; } }
 </style>
 </head>
 <body>
@@ -260,15 +271,35 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
   <!-- SKILLS -->
   <section id="skills">
     <span class="tag">03 Skills</span>
-    <h2 style="margin-bottom:16px">Tools and languages</h2>
-    <div class="chips">
-      <button class="chip hot" type="button">Language</button><button class="chip hot" type="button">Language</button>
-      <button class="chip" type="button">Framework</button><button class="chip" type="button">Framework</button>
-      <button class="chip" type="button">Database</button><button class="chip" type="button">Cloud</button>
-      <button class="chip" type="button">Tooling</button><button class="chip" type="button">Testing</button>
-      <button class="chip" type="button">Practice</button><button class="chip" type="button">Other</button>
+    <h2 style="margin-bottom:16px">From screen to server</h2>
+    <div class="stack">
+      <div class="layer">
+        <div><div class="row-label">Interface</div><div class="layer-sub">what people see</div></div>
+        <div class="chips"><span class="chip main">Language</span><span class="chip main">Framework</span><span class="chip">Styling</span></div>
+      </div>
+      <div class="layer">
+        <div><div class="row-label">Services</div><div class="layer-sub">logic and APIs</div></div>
+        <div class="chips"><span class="chip main">Language</span><span class="chip">Framework</span><span class="chip">API style</span></div>
+      </div>
+      <div class="layer">
+        <div><div class="row-label">Data</div><div class="layer-sub">storage</div></div>
+        <div class="chips"><span class="chip main">Database</span><span class="chip">Cache</span></div>
+      </div>
+      <div class="layer">
+        <div><div class="row-label">Delivery</div><div class="layer-sub">ship and run</div></div>
+        <div class="chips"><span class="chip">Cloud</span><span class="chip">CI / CD</span><span class="chip">Testing</span></div>
+      </div>
     </div>
-    <p class="note"><b>Interaction</b>Green corner pixel marks daily drivers. Hover or focus a chip and nearby pixels in the page background light up. Grouping into rows (languages, frameworks, infra) to be decided.</p>
+    <div class="across">
+      <div class="row-label">Across every layer</div>
+      <ul>
+        <li><b>Planning</b><span class="layer-sub">scoping work and breaking it down</span></li>
+        <li><b>Architecture</b><span class="layer-sub">how the parts fit and grow</span></li>
+        <li><b>Design</b><span class="layer-sub">interfaces people understand</span></li>
+        <li><b>Communication</b><span class="layer-sub">reviews, docs and clear updates</span></li>
+      </ul>
+    </div>
+    <p class="note"><b>Interaction</b>Layers widen slightly on hover. A teal underline marks main skills. The block below lists skills that apply to every layer.</p>
   </section>
 
   <!-- LINKS -->
