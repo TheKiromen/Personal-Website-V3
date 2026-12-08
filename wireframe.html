@@ -136,50 +136,48 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .across li { border-left: 2px solid rgba(0,173,181,.55); padding-left: 12px; }
 .across b { display: block; font-size: 13px; }
 
-/* links container */
-.links { border: 1px solid var(--detail); background: linear-gradient(135deg, rgba(0,173,181,.10), rgba(0,200,0,.04)); padding: 22px; display: grid; gap: 18px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-.tile { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 14px; border: 1px solid var(--line); background: var(--secondary); text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; overflow: hidden; }
-.tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background-image: radial-gradient(var(--detail) 45%, transparent 50%); background-size: 10px 10px; -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 70%); mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 70%); }
-.tile:hover, .tile:focus-within { border-color: var(--detail); transform: translateY(-2px); }
-.tile:hover::after, .tile:focus-within::after { opacity: .6; }
+/* links: rows inside the closing band */
+.tiles { display: grid; gap: 10px; align-content: start; grid-area: list; min-width: 0; }
+.tile { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); background: var(--secondary); text-decoration: none; transition: border-color .2s; min-width: 0; }
+.tile:hover, .tile:focus-within { border-color: var(--detail); }
 .tile .stretch { color: var(--text); text-decoration: none; }
 .tile .stretch::before { content: ""; position: absolute; inset: 0; }
 .tile .stretch:focus-visible { outline: none; }
 .tile:has(.stretch:focus-visible) { outline: 2px solid var(--highlight); outline-offset: 2px; }
-.tile .glyph { width: 28px; height: 28px; border: 1px dashed var(--line); display: grid; place-items: center; font-size: 9px; color: var(--muted); margin-bottom: 8px; }
+.tile .glyph { flex: none; width: 28px; height: 28px; border: 1px dashed var(--line); display: grid; place-items: center; font-size: 9px; color: var(--muted); }
+.tile .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .tile .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--detail); }
 .tile .handle { font-size: 13px; overflow-wrap: anywhere; }
-.tile .go { font-size: 11px; color: var(--muted); margin-top: 6px; }
-.copy-btn { align-self: flex-start; margin-top: 8px; padding: 6px 12px; font-size: 11px; position: relative; z-index: 2; }
+.tile .go { flex: none; font-size: 12px; color: var(--muted); }
+.copy-btn { flex: none; padding: 6px 12px; font-size: 11px; position: relative; z-index: 2; transition: border-color .2s, background-color .2s; }
+.copy-btn:hover, .copy-btn:focus-visible { border-color: var(--highlight); background-color: rgba(0,173,181,.25); }
 
 /* contact band */
 .band { border: 1px solid var(--detail); background: linear-gradient(120deg, rgba(0,173,181,.18), rgba(0,200,0,.08)); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 
-/* footer */
-footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b2027; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) ; padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
-.foot { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; }
-.foot h3 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--detail); margin-bottom: 10px; }
-.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
-.foot .copy { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 14px; }
+/* closing band: section 04 and the footer in one */
+footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--line); background: #1b2027; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) ; padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
+.close { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; grid-template-areas: "intro list" "sign list"; gap: 24px 28px; }
+.intro { grid-area: intro; }
+.sign { grid-area: sign; align-self: end; }
+.sign small { display: block; margin-top: 12px; font-size: 11px; color: var(--muted); }
 .strip { display: flex; gap: 3px; margin-top: 12px; }
 .strip span { width: 6px; height: 6px; background: var(--detail); opacity: .8; }
 .strip span:nth-child(3n) { background: var(--green); }
 .strip span:nth-child(5n) { opacity: .25; }
 
 @media (max-width: 720px) {
-  .about, .foot { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+  .close { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "intro" "list" "sign"; }
   .portrait { max-width: 240px; justify-self: center; }
 }@media (max-width: 480px) {
   body { font-size: 13px; }
-  .links { padding: 14px; }
   .row, .layer { grid-template-columns: 1fr; }
   .nav .wrap { padding: 10px 0; }
   .nav ul { gap: 8px; }
   .brand { font-size: 12px; }
   .legend { font-size: 10.5px; }
   .stage .hint { right: 14px; line-height: 1.4; }
-  .tile { padding: 14px; }
   .timeline, h2 { overflow-wrap: anywhere; }
   .btn { padding: 11px 18px; }
   .controls .btn { padding: 8px 14px; }
@@ -302,11 +300,13 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
     <p class="note"><b>Interaction</b>Layers widen slightly on hover. A teal underline marks main skills. The block below lists skills that apply to every layer.</p>
   </section>
 
-  <!-- LINKS -->
-  <section id="links">
-    <span class="tag">04 Links</span>
-    <div class="links">
-      <div>
+</main>
+
+<!-- LINKS + FOOTER -->
+<footer id="links">
+  <div class="wrap">
+    <div class="close">
+      <div class="intro">
         <h2>Find me online</h2>
         <div class="bar w75" style="margin-top:10px;width:300px;max-width:100%"></div>
         <div class="bar w40" style="margin-top:2px"></div>
@@ -314,48 +314,30 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
       <div class="tiles">
         <a class="tile" href="#links">
           <span class="glyph">icon</span>
-          <span class="label">LinkedIn</span>
-          <span class="handle">linkedin.com/in/username</span>
-          <span class="go">Open profile →</span>
+          <span class="txt"><span class="label">LinkedIn</span><span class="handle">linkedin.com/in/username</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="tile" href="#links">
+          <span class="glyph">icon</span>
+          <span class="txt"><span class="label">GitHub</span><span class="handle">github.com/username</span></span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
         <div class="tile">
           <span class="glyph">icon</span>
-          <span class="label">Email</span>
-          <a class="stretch handle" href="mailto:name@domain.tld">name@domain.tld</a>
-          <span class="go">Write me an email →</span>
-          <button class="btn copy-btn" id="copyMail" type="button">Copy address</button>
+          <span class="txt"><span class="label">Email</span><a class="stretch handle" href="mailto:name@domain.tld">name@domain.tld</a></span>
+          <button class="btn copy-btn" id="copyMail" type="button" aria-label="Copy email address">Copy</button>
         </div>
-        <a class="tile" href="#links">
-          <span class="glyph">icon</span>
-          <span class="label">GitHub</span>
-          <span class="handle">github.com/username</span>
-          <span class="go">Open profile →</span>
+      </div>
+      <div class="sign">
+        <a class="brand" href="#top">
+          <span class="mark" aria-hidden="true"><span></span><span></span><span class="off"></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span><span></span><span></span><span></span></span>
+          LOGO / NAME
         </a>
+        <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <small>© Year Name</small>
       </div>
     </div>
-    <p class="note"><b>Interaction</b>Single contact point: the closing invitation sits at the top of this container, followed by LinkedIn, Email and GitHub in that order. Link tiles light up a corner of pixels on hover, echoing the banner. The whole email tile is a mailto link, with a copy button as backup. Handles and targets are placeholders.</p>
-  </section>
-
-
-
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div>
-      <h3>Name / Logo</h3>
-      <div class="bar w75"></div><div class="bar w60"></div>
-      <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    </div>
-    <div>
-      <h3>Contact</h3>
-      <ul><li>Email · name@domain.tld</li><li>Phone · +00 000 000 000</li><li>Location · City, Country</li></ul>
-    </div>
-    <div>
-      <h3>Elsewhere</h3>
-      <ul><li>GitHub</li><li>LinkedIn</li><li>CV (PDF)</li></ul>
-    </div>
-    <div class="copy"><span>© Year Name</span><span>Footer pixels drift toward the cursor on hover (idle, subtle)</span></div>
+    <p class="note"><b>Interaction</b>Closing band that doubles as the footer: LinkedIn, GitHub and Email rows. The whole email row is a mailto link, with a copy button as backup. A new hover effect is still to be designed. Handles and targets are placeholders.</p>
   </div>
 </footer>
 
@@ -363,7 +345,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); background: #1b202
 (function () {
   var cb = document.getElementById('copyMail');
   if (cb) cb.addEventListener('click', function () {
-    var done = function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = 'Copy address'; }, 1500); };
+    var done = function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = 'Copy'; }, 1500); };
     try { navigator.clipboard.writeText('name@domain.tld').then(done, function () {}); } catch (e) {}
   });
   var canvas = document.getElementById('px');
