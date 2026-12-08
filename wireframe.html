@@ -139,7 +139,6 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 /* links: rows inside the closing band */
 .tiles { display: grid; gap: 10px; align-content: start; grid-area: list; min-width: 0; }
 .tile { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); background: var(--secondary); text-decoration: none; transition: border-color .2s; min-width: 0; }
-.tile:hover, .tile:focus-within { border-color: var(--detail); }
 .tile .stretch { color: var(--text); text-decoration: none; }
 .tile .stretch::before { content: ""; position: absolute; inset: 0; }
 .tile .stretch:focus-visible { outline: none; }
@@ -148,9 +147,35 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .tile .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .tile .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--detail); }
 .tile .handle { font-size: 13px; overflow-wrap: anywhere; }
-.tile .go { flex: none; font-size: 12px; color: var(--muted); }
-.copy-btn { flex: none; padding: 6px 12px; font-size: 11px; position: relative; z-index: 2; transition: border-color .2s, background-color .2s; }
-.copy-btn:hover, .copy-btn:focus-visible { border-color: var(--highlight); background-color: rgba(0,173,181,.25); }
+.tile .go { flex: none; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); transition: color .2s; }
+.tile .go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; transition: transform .25s; }
+.slot:hover .go, .slot:has(:focus-visible) .go { color: var(--highlight); }
+.tile .arr { display: inline-block; transform-origin: 100% 50%; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.slot:hover .arr, .slot:has(:focus-visible) .arr, .slot:active .arr { transform: scale(2); }
+.slot:hover .go svg, .slot:has(:focus-visible) .go svg, .slot:active .go svg { transform: translateX(-12px); } /* makes room for the bigger arrow */
+.mailline { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.copy-btn { position: relative; z-index: 2; flex: none; width: 22px; height: 20px; padding: 0; display: grid; place-items: center; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
+.copy-btn::after { content: ""; position: absolute; inset: -8px; }
+.copy-btn:hover, .copy-btn:focus-visible { border-color: var(--highlight); background-color: rgba(0,173,181,.25); color: var(--text); }
+.copy-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.copy-btn .ok, .copy-btn.done .cp { display: none; }
+.copy-btn.done { color: var(--highlight); }
+.copy-btn.done .ok { display: block; }
+
+/* row hover: the row stretches to the right while loose pixels gather into its end.
+   The slot is the hover area. */
+.slot { position: relative; min-width: 0; }
+.slot:hover .tile, .slot:has(:focus-visible) .tile { border-color: var(--detail); }
+.gather { position: absolute; top: 5px; bottom: 5px; right: 0; width: 5px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.gather i { width: 5px; height: 5px; background: var(--detail); opacity: 0; transform: translate(var(--x), var(--y)); transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.gather i:nth-child(3n) { background: var(--green); }
+.slot:active .gather i { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .tile { width: calc(100% - 72px); transition: width .35s cubic-bezier(.2,.8,.2,1), border-color .2s; }
+  .gather i { opacity: .55; }
+  .slot:hover .tile, .slot:has(:focus-visible) .tile { width: 100%; }
+  .slot:hover .gather i, .slot:has(:focus-visible) .gather i { opacity: 1; transform: none; }
+}
 
 /* contact band */
 .band { border: 1px solid var(--detail); background: linear-gradient(120deg, rgba(0,173,181,.18), rgba(0,200,0,.08)); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -166,9 +191,11 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
 .strip span:nth-child(3n) { background: var(--green); }
 .strip span:nth-child(5n) { opacity: .25; }
 
+@media (max-width: 900px) {
+  .close { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "intro" "list" "sign"; }
+}
 @media (max-width: 720px) {
   .about { grid-template-columns: 1fr; }
-  .close { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "intro" "list" "sign"; }
   .portrait { max-width: 240px; justify-self: center; }
 }@media (max-width: 480px) {
   body { font-size: 13px; }
@@ -182,7 +209,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   .btn { padding: 11px 18px; }
   .controls .btn { padding: 8px 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .tile, .layer, .about .btn { transition: none; } .stage .hint i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tile, .tile .arr, .tile .go svg, .gather i, .layer, .about .btn { transition: none !important; } .stage .hint i { animation: none; } }
 </style>
 </head>
 <body>
@@ -312,20 +339,29 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
         <div class="bar w40" style="margin-top:2px"></div>
       </div>
       <div class="tiles">
-        <a class="tile" href="#links">
-          <span class="glyph">icon</span>
-          <span class="txt"><span class="label">LinkedIn</span><span class="handle">linkedin.com/in/username</span></span>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="tile" href="#links">
-          <span class="glyph">icon</span>
-          <span class="txt"><span class="label">GitHub</span><span class="handle">github.com/username</span></span>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <div class="tile">
-          <span class="glyph">icon</span>
-          <span class="txt"><span class="label">Email</span><a class="stretch handle" href="mailto:name@domain.tld">name@domain.tld</a></span>
-          <button class="btn copy-btn" id="copyMail" type="button" aria-label="Copy email address">Copy</button>
+        <div class="slot">
+          <a class="tile" href="#links">
+            <span class="glyph">icon</span>
+            <span class="txt"><span class="label">LinkedIn</span><span class="handle">linkedin.com/in/username</span></span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6.5 9.5l3-3 M7.5 4.5l1.5-1.5a2.8 2.8 0 0 1 4 4l-1.5 1.5 M8.5 11.5L7 13a2.8 2.8 0 0 1-4-4l1.5-1.5"/></svg><span class="arr">→</span></span>
+          </a>
+          <span class="gather" aria-hidden="true"><i style="--x:-34px;--y:6px"></i><i style="--x:-58px;--y:-3px"></i><i style="--x:-16px;--y:4px"></i><i style="--x:-47px;--y:8px"></i><i style="--x:-25px;--y:-7px"></i><i style="--x:-60px;--y:2px"></i><i style="--x:-10px;--y:-4px"></i><i style="--x:-40px;--y:-8px"></i></span>
+        </div>
+        <div class="slot">
+          <a class="tile" href="#links">
+            <span class="glyph">icon</span>
+            <span class="txt"><span class="label">GitHub</span><span class="handle">github.com/username</span></span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6.5 9.5l3-3 M7.5 4.5l1.5-1.5a2.8 2.8 0 0 1 4 4l-1.5 1.5 M8.5 11.5L7 13a2.8 2.8 0 0 1-4-4l1.5-1.5"/></svg><span class="arr">→</span></span>
+          </a>
+          <span class="gather" aria-hidden="true"><i style="--x:-34px;--y:6px"></i><i style="--x:-58px;--y:-3px"></i><i style="--x:-16px;--y:4px"></i><i style="--x:-47px;--y:8px"></i><i style="--x:-25px;--y:-7px"></i><i style="--x:-60px;--y:2px"></i><i style="--x:-10px;--y:-4px"></i><i style="--x:-40px;--y:-8px"></i></span>
+        </div>
+        <div class="slot">
+          <div class="tile">
+            <span class="glyph">icon</span>
+            <span class="txt"><span class="label">Email</span><span class="mailline"><a class="stretch handle" href="mailto:name@domain.tld">name@domain.tld</a><button class="copy-btn" id="copyMail" type="button" aria-label="Copy email address" title="Copy address"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8z M10.5 2.5h-8v8"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></button></span></span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 3.5h12v9H2z M2 4l6 5 6-5"/></svg><span class="arr">→</span></span>
+          </div>
+          <span class="gather" aria-hidden="true"><i style="--x:-34px;--y:6px"></i><i style="--x:-58px;--y:-3px"></i><i style="--x:-16px;--y:4px"></i><i style="--x:-47px;--y:8px"></i><i style="--x:-25px;--y:-7px"></i><i style="--x:-60px;--y:2px"></i><i style="--x:-10px;--y:-4px"></i><i style="--x:-40px;--y:-8px"></i></span>
         </div>
       </div>
       <div class="sign">
@@ -337,7 +373,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
         <small>© Year Name</small>
       </div>
     </div>
-    <p class="note"><b>Interaction</b>Closing band that doubles as the footer: LinkedIn, GitHub and Email rows. The whole email row is a mailto link, with a copy button as backup. A new hover effect is still to be designed. Handles and targets are placeholders.</p>
+    <p class="note"><b>Interaction</b>Closing band that doubles as the footer: LinkedIn, GitHub and Email rows. The whole email row is a mailto link, with a small copy icon beside the address as backup. On hover a row stretches to the right and loose pixels gather into its end. On touch screens rows are full width and the pixels appear while pressed. Handles and targets are placeholders.</p>
   </div>
 </footer>
 
@@ -345,7 +381,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
 (function () {
   var cb = document.getElementById('copyMail');
   if (cb) cb.addEventListener('click', function () {
-    var done = function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = 'Copy'; }, 1500); };
+    var done = function () { cb.classList.add('done'); cb.setAttribute('aria-label', 'Copied'); setTimeout(function () { cb.classList.remove('done'); cb.setAttribute('aria-label', 'Copy email address'); }, 1500); };
     try { navigator.clipboard.writeText('name@domain.tld').then(done, function () {}); } catch (e) {}
   });
   var canvas = document.getElementById('px');
