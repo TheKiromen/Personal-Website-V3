@@ -214,23 +214,32 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   .controls .btn { padding: 8px 14px; }
 }
 /* 04 How I work: stage list builds a pixel logo */
-.hw { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.hw { display: block; }
 .hw-grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; padding: 16px; border: 1px solid var(--line); background: rgba(57,62,70,.25); }
 .hw-grid i { aspect-ratio: 1; background: rgba(57,62,70,.45); border: 1px solid transparent; transition: background .35s, box-shadow .35s, border-color .35s; }
 .hw-grid i.sh { background: transparent; }
 .hw-grid i.flash { animation: hwflash .5s 2; }
 @keyframes hwflash { 50% { background: #fff; } }
-.hw-list button { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--line); background: transparent; font: inherit; color: inherit; cursor: pointer; transition: border-color .2s, background-color .2s; }
-.hw-list button small { color: var(--muted); font-size: 10px; letter-spacing: .1em; margin-right: 8px; }
-.hw-list button:hover { border-color: var(--detail); }
-.hw-list button.cur { border-color: var(--highlight); background: rgba(0,173,181,.18); }
-.hw-list button.past { border-color: rgba(0,173,181,.7); }
+/* horizontal rail under the picture: line runs through the node centres (10% to 90%), fill grows to the current stage */
+.hw-list { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 14px; }
+.hw-list::before { content: ""; position: absolute; left: 10%; right: 10%; top: 17px; height: 2px; background: var(--secondary); }
+.hw-fill { position: absolute; left: 10%; top: 17px; height: 2px; width: 0; background: var(--grad); transition: width .4s; }
+.hw-list button { position: relative; background: transparent; border: 0; padding: 40px 2px 8px; text-align: center; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; transition: color .2s; overflow-wrap: anywhere; }
+.hw-list button::before { content: ""; position: absolute; left: 50%; top: 10px; width: 16px; height: 16px; margin-left: -8px; background: var(--primary); border: 2px solid var(--secondary); transition: border-color .25s, background-color .25s; }
+.hw-list button small { display: block; font-size: 10px; letter-spacing: .1em; }
+.hw-list button:hover { color: var(--text); }
+.hw-list button:hover::before { border-color: var(--detail); }
+.hw-list button.past::before { border-color: var(--detail); }
+.hw-list button.cur { color: var(--text); }
+.hw-list button.cur::before { border-color: var(--highlight); background: var(--detail); }
 .hw-card { border: 1px solid var(--line); background: rgba(57,62,70,.25); padding: 16px; margin-top: 10px; }
 .hw-card h3 { margin-bottom: 4px; }
 .hw-card .sub { color: var(--muted); font-size: 12.5px; }
 .hw-card .avoid { margin-top: 8px; font-size: 11.5px; color: var(--detail); }
-@media (max-width: 760px) { .hw { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .hw-grid i, .hw-list button { transition: none !important; } .hw-grid i.flash { animation: none; } }
+@media (max-width: 480px) { .hw-grid { padding: 10px; gap: 2px; } .hw-list button { font-size: 10px; letter-spacing: 0; } .hw-list button small { font-size: 9px; } }
+@media (max-width: 340px) { .nav ul { gap: 5px; } .nav li a { padding: 6px 9px; font-size: 11.5px; letter-spacing: .02em; } .nav li:last-child a { padding: 6px 10px; } }
+@media (max-width: 360px) { .hw-list button { font-size: 9px; padding-left: 0; padding-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .hw-grid i, .hw-list button, .hw-list button::before, .hw-fill { transition: none !important; } .hw-grid i.flash { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .tile, .tile .arr, .tile .go svg, .gather i, .layer, .about .btn { transition: none !important; } .stage .hint i { animation: none; } }
 </style>
 </head>
@@ -254,6 +263,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#how">Process</a></li>
       <li><a href="#links">Contact</a></li>
     </ul>
   </div>
@@ -355,12 +365,10 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     <h2 style="margin-bottom:16px">From problem to production</h2>
     <div class="hw">
       <div class="hw-grid" id="hwGrid" role="img" aria-label="Pixel logo that builds up as the stages advance"></div>
-      <div>
-        <div class="hw-list" id="hwList"></div>
-        <div class="hw-card" aria-live="polite"><h3 id="hwT"></h3><p class="sub" id="hwX"></p><p class="avoid" id="hwV"></p></div>
-      </div>
+      <div class="hw-list" id="hwList"><div class="hw-fill" id="hwFill"></div></div>
+      <div class="hw-card" aria-live="polite"><h3 id="hwT"></h3><p class="sub" id="hwX"></p><p class="avoid" id="hwV"></p></div>
     </div>
-    <p class="note"><b>Interaction</b>Click a stage to jump to it. Each stage adds to the pixel picture: Understand sketches the outline, Plan lays out the cells, Build fills them (a few stay wrong), Test flashes and fixes the wrong ones, Ship shades the whole shape teal to green. Stepping back removes what that stage added. The picture is a stand-in; it would become the site logo. All text is placeholder.</p>
+    <p class="note"><b>Interaction</b>Large picture on top, a left-to-right stage rail under it (a teal-to-green line fills up to the current stage), then one text card. Click a stage to jump to it. Each stage adds to the pixel picture: Understand sketches the outline, Plan lays out the cells, Build fills them (a few stay wrong), Test flashes and fixes the wrong ones, Ship shades the whole shape teal to green. Stepping back removes what that stage added. The picture is a stand-in; it would become the site logo. All text is placeholder.</p>
   </section>
 
 </main>
@@ -744,7 +752,8 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
       if (s === 3) { c.style.background = mix(t); if (bug.includes(k)) c.classList.add('flash'); }
       if (s === 4) { c.style.background = mix(t); c.style.boxShadow = `0 0 6px ${mix(t)}`; }
     });
-    [...list.children].forEach((b, i) => { b.classList.toggle('cur', i === s); b.classList.toggle('past', i < s); b.setAttribute('aria-current', i === s); });
+    document.getElementById('hwFill').style.width = (s * 20) + '%';
+    [...list.querySelectorAll('button')].forEach((b, i) => { b.classList.toggle('cur', i === s); b.classList.toggle('past', i < s); b.setAttribute('aria-current', i === s); });
     document.getElementById('hwT').textContent = `0${s + 1} · ${S[s][0]}`;
     document.getElementById('hwX').textContent = S[s][1];
     document.getElementById('hwV').textContent = S[s][2];
