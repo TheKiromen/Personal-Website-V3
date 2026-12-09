@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel Portfolio Wireframe</title>
-<meta name="claude:search" content="Wireframe of a single-page developer portfolio. An interactive pixel banner assembles a stand-in logo and attracts pixels when pressed, followed by placeholder About and Skills sections, a reference this-or-that quiz and do-not-press button, and contact links. Dark theme with teal and green accents.">
+<meta name="claude:search" content="Wireframe of a single-page developer portfolio. An interactive pixel banner assembles a stand-in logo and attracts pixels when pressed, followed by placeholder About and Skills sections, and contact links. Dark theme with teal and green accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); background: #222831; }
@@ -80,6 +80,7 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; position: relative; border: 1px solid var(--detail); background:
   radial-gradient(ellipse at 50% 40%, rgba(0,173,181,.12), transparent 65%), #1c2128; overflow: hidden; }
 #px { display: block; width: 100%; height: clamp(300px, 56vh, 520px); touch-action: pan-y; cursor: crosshair; }
+@media (max-width: 600px) { #px { height: max(160px, calc((100vw - 34px) * .5)); } }
 .stage .hint { position: absolute; left: 14px; bottom: 12px; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 8px; pointer-events: none; }
 .stage .hint { transition: opacity .4s; }
 .stage .hint.gone { opacity: 0; }
@@ -212,22 +213,25 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   .about .btn { padding: 12px 19px; }
   .controls .btn { padding: 8px 14px; }
 }
+/* 04 How I work: stage list builds a pixel logo */
+.hw { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.hw-grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; padding: 16px; border: 1px solid var(--line); background: rgba(57,62,70,.25); }
+.hw-grid i { aspect-ratio: 1; background: rgba(57,62,70,.45); border: 1px solid transparent; transition: background .35s, box-shadow .35s, border-color .35s; }
+.hw-grid i.sh { background: transparent; }
+.hw-grid i.flash { animation: hwflash .5s 2; }
+@keyframes hwflash { 50% { background: #fff; } }
+.hw-list button { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--line); background: transparent; font: inherit; color: inherit; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.hw-list button small { color: var(--muted); font-size: 10px; letter-spacing: .1em; margin-right: 8px; }
+.hw-list button:hover { border-color: var(--detail); }
+.hw-list button.cur { border-color: var(--highlight); background: rgba(0,173,181,.18); }
+.hw-list button.past { border-color: rgba(0,173,181,.7); }
+.hw-card { border: 1px solid var(--line); background: rgba(57,62,70,.25); padding: 16px; margin-top: 10px; }
+.hw-card h3 { margin-bottom: 4px; }
+.hw-card .sub { color: var(--muted); font-size: 12.5px; }
+.hw-card .avoid { margin-top: 8px; font-size: 11.5px; color: var(--detail); }
+@media (max-width: 760px) { .hw { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .hw-grid i, .hw-list button { transition: none !important; } .hw-grid i.flash { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .tile, .tile .arr, .tile .go svg, .gather i, .layer, .about .btn { transition: none !important; } .stage .hint i { animation: none; } }
-/* this or that (reference only, to be refined) */
-.tot { display: grid; gap: 8px; max-width: 560px; }
-.tot-q { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
-.tot-q .btn.right { background: rgba(0,200,0,.28); border-color: var(--green); }
-.tot-q .btn.wrong { border-style: dashed; border-color: var(--muted); color: var(--muted); }
-.tot-q .btn.answer { border-color: var(--highlight); box-shadow: inset 0 -3px 0 var(--highlight); }
-.tot-q span { font-size: 11px; color: var(--muted); }
-.tot-score { margin-top: 12px; font-size: 12px; min-height: 20px; }
-
-/* do not press (reference only, to be refined) */
-.dnp { position: relative; height: 220px; border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; }
-.dnp-btn { position: relative; z-index: 2; transition: transform .25s; }
-.dnp-msg { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 12px; color: var(--muted); }
-.dnp-bit { position: absolute; width: 8px; height: 8px; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .dnp-btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -345,23 +349,18 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     <p class="note"><b>Interaction</b>Layers widen slightly on hover. A teal underline marks main skills. The block below lists skills that apply to every layer.</p>
   </section>
 
-  <!-- THIS OR THAT: reference only, to be refined -->
-  <section id="tot">
-    <span class="tag">04 This or that · for reference</span>
-    <h2 style="margin-bottom:16px">Guess my pick</h2>
-    <div class="tot" id="totList"></div>
-    <p class="tot-score" id="totScore" aria-live="polite"></p>
-    <p class="note"><b>For reference</b>Rough version, to be refined later. Visitors guess one of two options per row, the answer is revealed, and a score appears after the last row. Questions and answers are placeholders.</p>
-  </section>
-
-  <!-- DO NOT PRESS: reference only, to be refined -->
-  <section id="dnp">
-    <span class="tag">05 Do not press · for reference</span>
-    <div class="dnp" id="dnpBox">
-      <button class="btn dnp-btn" id="dnpBtn" type="button">Do not press</button>
-      <p class="dnp-msg" id="dnpMsg" aria-live="polite"></p>
+  <!-- HOW I WORK -->
+  <section id="how">
+    <span class="tag">04 How I work</span>
+    <h2 style="margin-bottom:16px">From problem to production</h2>
+    <div class="hw">
+      <div class="hw-grid" id="hwGrid" role="img" aria-label="Pixel logo that builds up as the stages advance"></div>
+      <div>
+        <div class="hw-list" id="hwList"></div>
+        <div class="hw-card" aria-live="polite"><h3 id="hwT"></h3><p class="sub" id="hwX"></p><p class="avoid" id="hwV"></p></div>
+      </div>
     </div>
-    <p class="note"><b>For reference</b>Rough version, to be refined later. Each press gives the next of five reactions, then the cycle repeats: warning, dodge, pixel rain, ripple, shatter and rebuild. Messages are placeholders.</p>
+    <p class="note"><b>Interaction</b>Click a stage to jump to it. Each stage adds to the pixel picture: Understand sketches the outline, Plan lays out the cells, Build fills them (a few stay wrong), Test flashes and fixes the wrong ones, Ship shades the whole shape teal to green. Stepping back removes what that stage added. The picture is a stand-in; it would become the site logo. All text is placeholder.</p>
   </section>
 
 </main>
@@ -569,12 +568,16 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     ctx.beginPath(); ctx.arc(px, py, 2.4 + 19.2 * (1 - in01), 0, 6.2832); ctx.stroke();
   }
 
-  function radius() { return Math.max(88, Math.min(187, Math.min(W, H) * 0.33)); }
+  var phone = window.matchMedia('(max-width: 600px)');
+  // phones: radius follows the banner width (about 15%), so catching the whole logo takes a few sweeps
+  function radius() { return phone.matches ? Math.max(44, W * 0.15) : Math.max(88, Math.min(187, Math.min(W, H) * 0.33)); }
 
   function step(dt) {
     var k = dt / 16.67; if (k > 2.5) k = 2.5;
     var blend = 1 - Math.pow(0.92, k);
-    var R = radius(), reach = R * 1.1, reach2 = reach * reach, lose2 = R * R * 3.24;
+    var R = radius(), reach = R * 1.1, reach2 = reach * reach;
+    // phones have a smaller radius: spin speed scales with it (sc), pull is firmer and pixels are let go later
+    var ph = phone.matches, sc = ph ? R / 112 : 1, spin = ph ? 0.8 : 1, lose2 = R * R * (ph ? 7.84 : 4.67), pullK = ph ? 0.15 : 0.12;
     var i, dx, dy, d, caught = 0;
     if (phase) { if (phase === 1) collapse(k); return; }
     if (holding) introT = -1; // grabbing the banner hands control to the normal physics
@@ -607,11 +610,11 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
         var ring = R * (0.1 + 0.45 * RO[i] / 174); // innermost distance this pixel orbits at
         var near = 1 - Math.min(1, d / reach);
         var boost = 1 + Math.min(1, near * 3); // 1x at the rim (gentle start), 2x a third of the way in
-        var speed = Math.min(12, Math.min(9, 170 / (d + 10)) * boost * SG[i]); // the closer to the center, the faster
-        var inward = Math.min(speed * 0.8, (d - ring) * 0.1 * boost);
+        var speed = Math.min(12, Math.min(9, 170 / (d / sc + 10)) * boost * SG[i]) * sc * spin; // the closer to the center, the faster
+        var inward = Math.min(speed * 0.8 / (sc * spin), (d - ring) * pullK * boost);
         var grip = 1 - Math.pow(0.95 - 0.1 * near * boost, k); // weak pull at the rim, firmer near the center
         var vt = VY[i] * ux - VX[i] * uy; // current speed around the attractor
-        var bend = Math.min(vt * vt / Math.max(d, 12), 8) * (d < reach ? 1 : 0); // keeps orbits from flinging wide
+        var bend = Math.min(vt * vt / Math.max(d, 12 * sc), 8 * sc) * (d < reach ? 1 : 0); // keeps orbits from flinging wide
         VX[i] += (-ux * inward - uy * speed - VX[i]) * grip - ux * bend * k;
         VY[i] += (-uy * inward + ux * speed - VY[i]) * grip - uy * bend * k;
         X[i] += VX[i] * k; Y[i] += VY[i] * k;
@@ -713,85 +716,40 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   }
   build(); start(); loadLogo();
 })();
-</script>
-<script>
-/* reference only, to be refined: this or that, do not press */
+/* 04 How I work */
 (function () {
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* this or that: [left, right, index of my answer] */
-  var Q = [['Tabs', 'Spaces', 1], ['Coffee', 'Tea', 0], ['Early bird', 'Night owl', 1], ['Mountains', 'Sea', 0], ['Keyboard shortcut', 'Mouse', 0]];
-  var list = document.getElementById('totList'), score = document.getElementById('totScore'), done = 0, right = 0;
-  function renderQuiz() {
-    list.innerHTML = ''; score.textContent = ''; done = 0; right = 0;
-    Q.forEach(function (q) {
-      var row = document.createElement('div'); row.className = 'tot-q';
-      var btns = [0, 1].map(function (i) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = q[i];
-        b.addEventListener('click', function () {
-          if (row.dataset.done) return;
-          row.dataset.done = 1; done++;
-          if (i === q[2]) right++;
-          b.classList.add(i === q[2] ? 'right' : 'wrong');
-          btns[q[2]].classList.add('answer');
-          if (done < Q.length) return;
-          score.textContent = 'You guessed ' + right + ' of ' + Q.length + '. ' + (right >= 4 ? 'We would get along.' : right >= 2 ? 'Not bad.' : 'Full of surprises, then. ');
-          var again = document.createElement('button'); again.type = 'button'; again.className = 'btn'; again.textContent = 'Again'; again.style.marginLeft = '10px';
-          again.addEventListener('click', renderQuiz); score.appendChild(again);
-        });
-        return b;
-      });
-      var or = document.createElement('span'); or.textContent = 'or';
-      row.append(btns[0], or, btns[1]); list.appendChild(row);
-    });
-  }
-  renderQuiz();
-
-  /* do not press: a different reaction each time, then it starts over */
-  var box = document.getElementById('dnpBox'), btn = document.getElementById('dnpBtn'), msg = document.getElementById('dnpMsg');
-  var colors = ['#00ADB5', '#00B9A0', '#00C08A', '#10C86A'], n = 0, busy = false;
-  function bit(i, x, y) {
-    var el = document.createElement('i'); el.className = 'dnp-bit';
-    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.background = colors[i % 4];
-    box.appendChild(el); return el;
-  }
-  function fly(el, frames, opts) {
-    if (calm) { el.remove(); return; }
-    el.animate(frames, opts).onfinish = function () { el.remove(); };
-  }
-  var acts = [
-    ['It says do not press.', function () {}],
-    ['Too slow.', function () {
-      var x = (Math.random() < .5 ? -1 : 1) * box.clientWidth * .28;
-      btn.style.transform = 'translate(' + x + 'px,-50px)';
-    }],
-    ['Now look what you did.', function () {
-      btn.style.transform = '';
-      for (var i = 0; i < 90; i++) fly(bit(i, Math.random() * box.clientWidth, -10),
-        [{ transform: 'none' }, { transform: 'translateY(240px)' }], { duration: 700 + Math.random() * 900, delay: Math.random() * 500, fill: 'both', easing: 'ease-in' });
-    }],
-    ['Ripples. Great.', function () {
-      var s = 22, cx = box.clientWidth / 2, cy = box.clientHeight / 2, i = 0;
-      for (var y = 4; y < box.clientHeight; y += s) for (var x = 4; x < box.clientWidth; x += s)
-        fly(bit(i++, x, y), [{ opacity: 0 }, { opacity: .8 }, { opacity: 0 }], { duration: 500, delay: Math.hypot(x - cx, y - cy) * 2.5, fill: 'both' });
-    }],
-    ['You broke the button.', function () {
-      var b = box.getBoundingClientRect(), r = btn.getBoundingClientRect();
-      btn.style.visibility = 'hidden';
-      for (var i = 0; i < 70; i++) {
-        var dx = (Math.random() - .5) * 320, dy = (Math.random() - .5) * 180;
-        fly(bit(i, r.left - b.left + Math.random() * r.width, r.top - b.top + Math.random() * r.height),
-          [{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px)', offset: .45 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' });
-      }
-      busy = true;
-      setTimeout(function () { btn.style.visibility = ''; busy = false; }, calm ? 0 : 1500);
-    }]
+  const S = [
+    ['Understand', 'Ask until the real problem is clear: who uses it, what hurts today, what done looks like.', 'Avoid: building before the problem is clear.'],
+    ['Plan', 'Break it into small shippable pieces and agree what to leave out for now.', 'Avoid: plans nobody can change.'],
+    ['Build', 'Simple first, readable always. Review early so surprises stay small.', 'Avoid: cleverness nobody else can maintain.'],
+    ['Test', 'Automated checks for what must never break, real users for what feels wrong.', 'Avoid: testing only the happy path.'],
+    ['Ship', 'Small releases, monitored, easy to roll back. Then listen and iterate.', 'Avoid: big-bang launches.']
   ];
-  btn.addEventListener('click', function () {
-    if (busy) return;
-    var a = acts[n++ % acts.length];
-    msg.textContent = a[0]; a[1]();
-  });
+  const R = 9, C = 20, shape = new Set();
+  for (let r = 0; r < R; r++) { const d = Math.abs(r - 4); [d, d + 1, 19 - d, 18 - d, 11 - (r >> 1), 12 - (r >> 1)].forEach(c => shape.add(r * C + c)); }
+  const mix = t => `rgb(0,${Math.round(173 + 27 * t)},${Math.round(181 - 181 * t)})`;
+  const grid = document.getElementById('hwGrid'), list = document.getElementById('hwList'), cells = [];
+  for (let k = 0; k < R * C; k++) { const c = document.createElement('i'); if (shape.has(k)) c.className = 'sh'; grid.appendChild(c); cells.push(c); }
+  const sl = [...shape], bug = [sl[6], sl[19], sl[33], sl[47]];
+  const edge = k => { const r = (k / C) | 0, c = k % C; return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].some(([a, b]) => a < 0 || b < 0 || a >= R || b >= C || !shape.has(a * C + b)); };
+  S.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<small>0${i + 1}</small>${s[0]}`; b.onclick = () => set(i); list.appendChild(b); });
+  function set(s) {
+    cells.forEach((c, k) => {
+      c.classList.remove('flash'); c.style.background = ''; c.style.borderColor = ''; c.style.boxShadow = '';
+      if (!shape.has(k)) return;
+      const t = (k % C) / (C - 1);
+      if (s === 0 && edge(k)) c.style.background = 'rgba(0,173,181,.35)';
+      if (s === 1) c.style.borderColor = 'rgba(0,173,181,.6)';
+      if (s === 2) c.style.background = bug.includes(k) ? 'rgba(238,238,238,.25)' : mix(t);
+      if (s === 3) { c.style.background = mix(t); if (bug.includes(k)) c.classList.add('flash'); }
+      if (s === 4) { c.style.background = mix(t); c.style.boxShadow = `0 0 6px ${mix(t)}`; }
+    });
+    [...list.children].forEach((b, i) => { b.classList.toggle('cur', i === s); b.classList.toggle('past', i < s); b.setAttribute('aria-current', i === s); });
+    document.getElementById('hwT').textContent = `0${s + 1} · ${S[s][0]}`;
+    document.getElementById('hwX').textContent = S[s][1];
+    document.getElementById('hwV').textContent = S[s][2];
+  }
+  set(0);
 })();
 </script>
 </body>
