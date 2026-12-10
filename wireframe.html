@@ -21,7 +21,7 @@ img { max-width: 100%; }
   --green: rgb(0,200,0);
   --muted: rgba(238,238,238,.58);
   --line: rgba(238,238,238,.22);
-  --grad: linear-gradient(90deg, #00ADB5 0%, 65%, rgb(0,200,0) 100%);
+  --grad: linear-gradient(90deg, rgb(0,177,155) 0%, rgb(0,179,138) 20%, rgb(0,182,118) 40%, rgb(0,186,95) 60%, rgb(0,190,70) 80%, rgb(0,194,42) 100%); /* buttons: only the middle part of the page gradient (30% to 85%), the saturated ends lie outside the button */
   --font: Verdana, sans-serif;
   color-scheme: dark;
 }
@@ -171,7 +171,7 @@ section { position: relative; margin-top: 56px; scroll-margin-top: 70px; }
 .slot:hover .tile, .slot:has(:focus-visible) .tile { border-color: var(--detail); }
 .gather { position: absolute; top: 5px; bottom: 5px; right: 0; width: 5px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
 .gather i { width: 5px; height: 5px; background: var(--detail); opacity: 0; transform: translate(var(--x), var(--y)); transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s; }
-.gather i:nth-child(3n) { background: var(--green); }
+/* each row sets its own pixel positions and colours inline (teal, green, cyan) */
 .slot:active .gather i { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) {
   .tile { width: calc(100% - 72px); transition: width .35s cubic-bezier(.2,.8,.2,1), border-color .2s; }
@@ -213,21 +213,16 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   .about .btn { padding: 12px 19px; }
   .controls .btn { padding: 8px 14px; }
 }
-/* 04 How I work: stage list builds a pixel logo */
+/* 04 Process: stage list builds a pixel logo */
 .hw { display: block; }
-.hw-grid { display: grid; grid-template-columns: repeat(var(--hc,20), 1fr); gap: var(--hg,3px); padding: 16px; border: 1px solid var(--line); background: rgba(57,62,70,.25); }
-.hw-grid i { aspect-ratio: 1; background: rgba(57,62,70,.45); border: 1px solid transparent; transition: background .35s, box-shadow .35s, border-color .35s; }
-.hw-grid i.sh { background: transparent; }
-.hw-grid i.flash { animation: hwflash .5s 2; }
-@keyframes hwflash { 50% { background: #fff; } }
+.hw-grid { display: block; width: 100%; height: auto; }
 /* picture, rail and text form one framed block; the rail is the picture's bottom edge */
 .hw { border: 1px solid var(--line); background: rgba(57,62,70,.25); }
-.hw-grid { border: 0; background: transparent; }
 /* one gradient spans the full width (teal about 20%, green about 20%); the bar is uncovered up to the end of the current stage */
 .hw-list { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
 .hw-track { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--secondary); }
 .hw-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #00ADB5 0%, 65%, rgb(0,200,0) 100%); clip-path: inset(0 80% 0 0); transition: clip-path .6s cubic-bezier(.3,.7,.2,1); }
-.hw-wash { position: absolute; top: 0; bottom: 0; left: 0; width: 20%; background: linear-gradient(180deg, transparent, rgba(0,173,181,.22)); transition: left .6s cubic-bezier(.3,.7,.2,1); }
+.hw-wash { position: absolute; top: 0; bottom: 0; left: 0; width: 20%; background: linear-gradient(90deg, #00ADB5 0%, 65%, rgb(0,200,0) 100%); background-size: 500% 100%; opacity: .45; -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000); transition: left .6s cubic-bezier(.3,.7,.2,1); }
 .hw-ptr { position: absolute; bottom: 0; left: 10%; margin-left: -7px; width: 0; height: 0; border: 7px solid transparent; border-bottom-color: var(--highlight); border-top: 0; transition: left .6s cubic-bezier(.3,.7,.2,1); }
 .hw-list button { position: relative; z-index: 1; background: transparent; border: 0; padding: 15px 6px 17px; text-align: center; font: inherit; font-size: 15px; white-space: nowrap; color: var(--muted); cursor: pointer; transition: color .2s; }
 .hw-list button small { display: inline-block; margin: 0 8px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0; }
@@ -245,7 +240,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
 .hw-card .swap { animation: hwswap .35s ease both; }
 @keyframes hwswap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .hw-list button .nm { display: inline; }
-.hw-wash { transition: left .6s cubic-bezier(.3,.7,.2,1), width .6s cubic-bezier(.3,.7,.2,1); }
+.hw-wash { transition: left .6s cubic-bezier(.3,.7,.2,1), width .6s cubic-bezier(.3,.7,.2,1), background-size .6s cubic-bezier(.3,.7,.2,1), background-position .6s cubic-bezier(.3,.7,.2,1); }
 /* phones: the current tab grows and shows its name, the others shrink to their number (no leading zero) */
 @media (max-width: 800px) {
   .hw-list { display: flex; }
@@ -255,9 +250,8 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   .hw-list button.cur { flex-grow: 2.2; }
   .hw-list button.cur .nm { max-height: 22px; opacity: 1; margin-top: 3px; }
 }
-@media (max-width: 480px) { .hw-grid { padding: 10px; gap: 2px; } }
 @media (max-width: 340px) { .nav ul { gap: 5px; } .nav li a { padding: 6px 9px; font-size: 11.5px; letter-spacing: .02em; } .nav li:last-child a { padding: 6px 10px; } }
-@media (prefers-reduced-motion: reduce) { .hw-grid i, .hw-list button, .hw-list button .nm, .hw-fill, .hw-wash, .hw-ptr { transition: none !important; } .hw-grid i.flash, .hw-card .swap { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hw-list button, .hw-list button .nm, .hw-fill, .hw-wash, .hw-ptr { transition: none !important; } .hw-card .swap { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .tile, .tile .arr, .tile .go svg, .gather i, .layer, .about .btn { transition: none !important; } .stage .hint i { animation: none; } }
 </style>
 </head>
@@ -298,7 +292,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     </div>
     <div class="hero-copy" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-top:12px">
       <div class="readout" aria-label="Pixel statistics">
-        <span class="sw" aria-hidden="true"><i style="background:rgb(0,174,175)"></i><i style="background:rgb(0,179,144)"></i><i style="background:rgb(0,186,96)"></i><i style="background:rgb(0,195,35)"></i></span>
+        <span class="sw" aria-hidden="true"><i style="background:rgb(0,175,165)"></i><i style="background:rgb(0,178,147)"></i><i style="background:rgb(0,182,123)"></i><i style="background:rgb(0,186,95)"></i></span>
         <span id="stats"></span>
       </div>
       <div style="text-align:right">
@@ -379,14 +373,14 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
 
   <!-- HOW I WORK -->
   <section id="how">
-    <span class="tag">04 How I work</span>
+    <span class="tag">04 Process</span>
     <h2 style="margin-bottom:16px">From problem to production</h2>
     <div class="hw">
-      <div class="hw-grid" id="hwGrid" role="img" aria-label="Pixel logo that builds up as the stages advance"></div>
+      <canvas class="hw-grid" id="hwGrid" role="img" aria-label="Pixel logo that builds up as the stages advance"></canvas>
       <div class="hw-list" id="hwList"><div class="hw-wash" id="hwWash"></div><div class="hw-track"></div><div class="hw-fill" id="hwFill"></div><div class="hw-ptr" id="hwPtr"></div></div>
       <div class="hw-card" aria-live="polite"><div class="hw-stage"><div class="hw-cap" id="hwC"></div><h3 id="hwT"></h3><p class="sub" id="hwX"></p></div></div>
     </div>
-    <p class="note"><b>Interaction</b>Picture, stage rail and text card form one framed block (the card has a caption "STAGE n OF 5", a title with a teal number, the description and a vertical gradient line on its left; no "Avoid" line). The rail is the picture's bottom edge: five equal tabs with one bar with a single teal-to-green gradient stretched over the full width (the same weighted gradient as everywhere on the page) that is uncovered up to the end of the current stage, a pointer that slides under it and a soft wash behind the current label. The card text fades in. Click a stage to jump to it. Each stage adds to the pixel picture: Understand sketches the outline, Plan lays out the cells, Build fills them (a few stay wrong), Test flashes and fixes the wrong ones, Ship shades the whole shape teal to green. Stepping back removes what that stage added. The picture (40 x 18 pixels, chosen from five sizes) is a stand-in; it would become the site logo. All text is placeholder.</p>
+    <p class="note"><b>Interaction</b>Picture, stage rail and text card form one framed block (the card has a caption "STAGE n OF 5", a title with a teal number, the description and a vertical gradient line on its left; no "Avoid" line). The rail is the picture's bottom edge: five equal tabs with one bar with a single teal-to-green gradient stretched over the full width (the same weighted gradient as everywhere on the page) that is uncovered up to the end of the current stage, a pointer that slides under it and a soft wash behind the current label. The card text fades in. Click a stage to jump to it. Each stage animates on the pixel picture and hands over to the next: Understand scans a white outline in with a beam, Plan draws the cell layout row by row, each cell tinted in its final gradient colour, Build pops the gradient pixels in at random (seven spots stay red), Test makes the seven red bugs glint, then squashes them (wobble, gone, empty tile) and grows new pixels with a green ring, Ship sweeps a shine across the logo and lights it with a glow. The picture (44 x 20 pixels, the logo drawn cell by cell inside it) is a stand-in; it would become the site logo. All text is placeholder.</p>
   </section>
 
 </main>
@@ -407,7 +401,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
             <span class="txt"><span class="label">LinkedIn</span><span class="handle">linkedin.com/in/username</span></span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6.5 9.5l3-3 M7.5 4.5l1.5-1.5a2.8 2.8 0 0 1 4 4l-1.5 1.5 M8.5 11.5L7 13a2.8 2.8 0 0 1-4-4l1.5-1.5"/></svg><span class="arr">→</span></span>
           </a>
-          <span class="gather" aria-hidden="true"><i style="--x:-34px;--y:6px"></i><i style="--x:-58px;--y:-3px"></i><i style="--x:-16px;--y:4px"></i><i style="--x:-47px;--y:8px"></i><i style="--x:-25px;--y:-7px"></i><i style="--x:-60px;--y:2px"></i><i style="--x:-10px;--y:-4px"></i><i style="--x:-40px;--y:-8px"></i></span>
+          <span class="gather" aria-hidden="true"><i style="--x:-34px;--y:6px;background:var(--detail)"></i><i style="--x:-58px;--y:-3px;background:var(--green)"></i><i style="--x:-16px;--y:4px;background:var(--highlight)"></i><i style="--x:-47px;--y:8px;background:var(--detail)"></i><i style="--x:-25px;--y:-7px;background:var(--green)"></i><i style="--x:-60px;--y:2px;background:var(--detail)"></i><i style="--x:-10px;--y:-4px;background:var(--highlight)"></i><i style="--x:-40px;--y:-8px;background:var(--green)"></i></span>
         </div>
         <div class="slot">
           <a class="tile" href="#links">
@@ -415,7 +409,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
             <span class="txt"><span class="label">GitHub</span><span class="handle">github.com/username</span></span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6.5 9.5l3-3 M7.5 4.5l1.5-1.5a2.8 2.8 0 0 1 4 4l-1.5 1.5 M8.5 11.5L7 13a2.8 2.8 0 0 1-4-4l1.5-1.5"/></svg><span class="arr">→</span></span>
           </a>
-          <span class="gather" aria-hidden="true"><i style="--x:-34px;--y:6px"></i><i style="--x:-58px;--y:-3px"></i><i style="--x:-16px;--y:4px"></i><i style="--x:-47px;--y:8px"></i><i style="--x:-25px;--y:-7px"></i><i style="--x:-60px;--y:2px"></i><i style="--x:-10px;--y:-4px"></i><i style="--x:-40px;--y:-8px"></i></span>
+          <span class="gather" aria-hidden="true"><i style="--x:-52px;--y:-5px;background:var(--green)"></i><i style="--x:-20px;--y:7px;background:var(--highlight)"></i><i style="--x:-44px;--y:3px;background:var(--detail)"></i><i style="--x:-12px;--y:-8px;background:var(--green)"></i><i style="--x:-62px;--y:6px;background:var(--detail)"></i><i style="--x:-30px;--y:-2px;background:var(--highlight)"></i><i style="--x:-38px;--y:8px;background:var(--green)"></i><i style="--x:-22px;--y:-6px;background:var(--detail)"></i></span>
         </div>
         <div class="slot">
           <div class="tile">
@@ -423,7 +417,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
             <span class="txt"><span class="label">Email</span><span class="mailline"><a class="stretch handle" href="mailto:name@domain.tld">name@domain.tld</a><button class="copy-btn" id="copyMail" type="button" aria-label="Copy email address" title="Copy address"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8z M10.5 2.5h-8v8"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></button></span></span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 3.5h12v9H2z M2 4l6 5 6-5"/></svg><span class="arr">→</span></span>
           </div>
-          <span class="gather" aria-hidden="true"><i style="--x:-34px;--y:6px"></i><i style="--x:-58px;--y:-3px"></i><i style="--x:-16px;--y:4px"></i><i style="--x:-47px;--y:8px"></i><i style="--x:-25px;--y:-7px"></i><i style="--x:-60px;--y:2px"></i><i style="--x:-10px;--y:-4px"></i><i style="--x:-40px;--y:-8px"></i></span>
+          <span class="gather" aria-hidden="true"><i style="--x:-18px;--y:-7px;background:var(--highlight)"></i><i style="--x:-46px;--y:5px;background:var(--detail)"></i><i style="--x:-60px;--y:-4px;background:var(--green)"></i><i style="--x:-28px;--y:8px;background:var(--detail)"></i><i style="--x:-8px;--y:-3px;background:var(--highlight)"></i><i style="--x:-54px;--y:7px;background:var(--green)"></i><i style="--x:-36px;--y:-8px;background:var(--detail)"></i><i style="--x:-14px;--y:3px;background:var(--green)"></i></span>
         </div>
       </div>
       <div class="sign">
@@ -462,7 +456,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   var NB = 16;                             // gradient variant: more colour steps for a smoother blend
   var bucketStart = []; for (var q0 = 0; q0 <= NB; q0++) bucketStart.push(0);
   var U = function (t) { return Math.pow(t, Math.log(.5) / Math.log(.65)); };
-  var COLORS = []; for (var q1 = 0; q1 < NB; q1++) { var u1 = U((q1 + .5) / NB); COLORS.push('rgb(0,' + Math.round(173 + 27 * u1) + ',' + Math.round(181 - 181 * u1) + ')'); }
+  var COLORS = []; for (var q1 = 0; q1 < NB; q1++) { var u1 = U(0.15 + 0.55 * (q1 + .5) / NB); COLORS.push('rgb(0,' + Math.round(173 + 27 * u1) + ',' + Math.round(181 - 181 * u1) + ')'); }
   var holding = false, px = 0, py = 0, inside = false;
   var INTRO_MS = 2000;                     // fixed time for the pixels to assemble, whatever the load time or frame rate
   var introT = -1, SX = null, SY = null;  // introT: ms into the assembly, -1 when not running
@@ -744,7 +738,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
   }
   build(); start(); loadLogo();
 })();
-/* 04 How I work */
+/* 04 Process */
 (function () {
   const S = [
     ['Understand', 'Ask until the real problem is clear: who uses it, what hurts today, what done looks like.'],
@@ -753,45 +747,116 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     ['Test', 'Automated checks for what must never break, real users for what feels wrong.'],
     ['Ship', 'Small releases, monitored, easy to roll back. Then listen and iterate.']
   ];
-  const GAP = { 2: '2px' };
-  const U = t => Math.pow(t, Math.log(.5) / Math.log(.65));
-  const mix = t => { const u = U(t); return `rgb(0,${Math.round(173 + 27 * u)},${Math.round(181 - 181 * u)})`; };
   const mq = window.matchMedia('(max-width: 800px)');
-  const grid = document.getElementById('hwGrid'), list = document.getElementById('hwList');
-  let F = 1, R, C, shape, cells, bug, current = 0;
-  /* the logo is defined once in 20 x 9 units; finer grids sample the same shape */
-  const inShape = (x, y) => { const d = Math.abs(y - 4.5); return (x >= d && x < d + 2) || (20 - x > d && 20 - x <= d + 2) || (Math.abs(x - (11 - (y - 0.5) / 2) - 1) <= 1); };
-  const edge = k => { const r = (k / C) | 0, c = k % C; return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].some(([a, b]) => a < 0 || b < 0 || a >= R || b >= C || !shape.has(a * C + b)); };
-  const coarse = k => Math.floor(((k / (20 * F)) | 0) / F) * 20 + Math.floor((k % (20 * F)) / F);
-  function build(f) {
-    F = f; R = 9 * f; C = 20 * f; shape = new Set(); cells = []; grid.innerHTML = '';
-    grid.style.setProperty('--hc', C); grid.style.setProperty('--hg', GAP[f]);
-    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (inShape((c + .5) / f, (r + .5) / f)) shape.add(r * C + c);
-    for (let k = 0; k < R * C; k++) { const c = document.createElement('i'); if (shape.has(k)) c.className = 'sh'; grid.appendChild(c); cells.push(c); }
-    /* four wrong spots: one block of cells in the same four places at every size */
-    const spots = [0.07, 0.25, 0.5, 0.78].map(q => coarse([...shape][Math.floor(q * shape.size)]));
-    bug = new Set([...shape].filter(k => spots.includes(coarse(k))));
-    set(current, true);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const cv = document.getElementById('hwGrid'), g = cv.getContext('2d'), list = document.getElementById('hwList');
+  /* picture: 44 x 20 cells drawn on a canvas, logical size W x H, scaled to the container */
+  const C = 44, R = 20, CS = 10, PAD = 10, W = C * CS + 2 * PAD, H = R * CS + 2 * PAD;
+  const shape = new Set(), cellsIn = [];
+  /* the </> logo is drawn cell by cell: 18 rows tall, 42 wide, one empty cell on every side.
+     Brackets run at 45 degrees with a flat two-row tip, the slash steps one cell every two rows; all strokes are 4 cells wide. */
+  const LH = 18, LT = 4, LGAP = 3, LML = 1, LMT = 1, DMAX = (LH - 2) / 2, WB = DMAX + LT, WS = (LH / 2 - 1) + LT;
+  for (let i = 0; i < LH; i++) {
+    const d = Math.max(0, Math.abs(i - (LH - 1) / 2) - .5), so = Math.floor((LH - 1 - i) / 2), r = LMT + i;
+    [[LML + d, LT], [LML + WB + LGAP + so, LT], [LML + WB + LGAP + WS + LGAP + (DMAX - d), LT]].forEach(([x0, n]) => { for (let x = 0; x < n; x++) { const k = r * C + x0 + x; shape.add(k); cellsIn.push(k); } });
   }
+  const rr = k => (k / C) | 0, cc = k => k % C;
+  const coarse = k => Math.floor(rr(k) / 2) * C + Math.floor(cc(k) / 2);
+  /* four wrong spots: one block of cells in four places */
+  const rightStart = LML + WB + LGAP + WS + LGAP, rightCells = cellsIn.filter(k => cc(k) >= rightStart);
+  const spots = [.07, .25, .5, .78].map(q => coarse(cellsIn[Math.floor(q * cellsIn.length)])).concat([.22, .68].map(q => coarse(rightCells[Math.floor(q * rightCells.length)]))); /* two more on the right bracket */
+  const bug = new Set(cellsIn.filter(k => spots.includes(coarse(k))));
+  bug.add(15 * C + 18); /* one single-cell bug low on the slash, 4th row from the bottom of the logo */
+  const edge = k => { const r = rr(k), c = cc(k); return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].some(([a, b]) => a < 0 || b < 0 || a >= R || b >= C || !shape.has(a * C + b)); };
+  const edgeList = cellsIn.filter(edge);
+  const WH = [238, 238, 238], CY = [0, 244, 255], RED = [255, 92, 92], GR = [0, 200, 0];
+  const cl = x => Math.max(0, Math.min(1, x));
+  const eo = x => 1 - Math.pow(1 - cl(x), 3);
+  const rnd = (k, s) => { const v = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const gc = c => { const u = Math.pow(cl((c - LML) / (C - 2 * LML - 1)), Math.log(.5) / Math.log(.65)); return [0, Math.round(173 + 27 * u), Math.round(181 - 181 * u)]; };
+  const mixc = (a, b, u) => a.map((v, i) => Math.round(v + (b[i] - v) * u));
+  const col = (a, al) => `rgba(${a[0]},${a[1]},${a[2]},${al == null ? 1 : al})`;
+  function sq(k, color, o) {
+    o = o || {}; const s = o.s == null ? 1 : o.s; if (s <= 0) return;
+    const x = PAD + cc(k) * CS + (o.dx || 0), y = PAD + rr(k) * CS + (o.dy || 0), sz = (CS - 2) * s, off = (CS - 2 - sz) / 2;
+    if (o.halo) { g.fillStyle = o.halo; g.fillRect(x - 2, y - 2, CS + 2, CS + 2); }
+    g.fillStyle = color; g.fillRect(x + off, y + off, sz, sz);
+  }
+  function outline(k, color, s) {
+    s = s == null ? 1 : s; const sz = (CS - 2) * s, off = (CS - 2 - sz) / 2;
+    g.strokeStyle = color; g.lineWidth = 1; g.strokeRect(PAD + cc(k) * CS + off + .5, PAD + rr(k) * CS + off + .5, sz - 1, sz - 1);
+  }
+  const fillc = (k, o, white) => sq(k, col(white ? mixc(gc(cc(k)), WH, white) : gc(cc(k))), o);
+  const hole = (k, o) => sq(k, 'rgba(238,238,238,.25)', o);
+  /* the five stage animations; each draws its own stage (t in seconds), later stages draw over the finished earlier ones */
+  const STG = [
+    { dur: 2.4, fn(t) { /* Understand: a soft white beam sweeps left to right and leaves the outline lit */
+      const beam = t / 1.9 * (C + 6) - 3;
+      const bc = Math.round(beam); /* the beam column; rounding 39.5+ gives column 40, which would wrap to the next row */
+      if (bc >= 0 && bc < C) for (let r = 0; r < R; r++) { const k = r * C + bc; if (!shape.has(k)) sq(k, 'rgba(238,238,238,.07)'); }
+      cellsIn.forEach(k => { if (Math.abs(cc(k) - beam) < 1.5 && !edge(k)) sq(k, 'rgba(238,238,238,.14)'); });
+      edgeList.forEach(k => { if (cc(k) > beam) return; sq(k, col(WH, .6 + .4 * cl(1 - (beam - cc(k)) / 7))); });
+    } },
+    { dur: 2.2 / 1.2, fn(t) { /* Plan: every cell is tinted in the colour it gets in Build, outlines draw in row by row (20% faster than first drafted) */
+      t *= 1.2;
+      cellsIn.forEach(k => { const rt = rr(k) * .09; if (t < rt) return; const l = 1 - cl((t - rt) / .35), c = gc(cc(k)); sq(k, col(mixc(c, WH, l * .5), .2 + .35 * l)); outline(k, col(c, .75)); });
+    } },
+    { dur: 2.6, fn(t) { /* Build: pixels pop in at random, oversized and cyan first; seven spots stay red (the bugs) */
+      cellsIn.forEach(k => { const ft = rnd(k, 6) * 1.9, u = cl((t - ft) / .4); if (u <= 0) return; const o = { s: 1 + .7 * (1 - eo(u)) }; if (bug.has(k)) sq(k, col(RED, cl(u * 3)), o); else sq(k, col(mixc(CY, gc(cc(k)), eo(u)), cl(u * 3)), o); });
+    } },
+    { dur: 4.1, fn(t) { /* Test: the red bugs glint twice to draw the eye, then wobble, shrink away; the tile is left empty and a new pixel grows with a green ring */
+      const GL = 1.15; /* glint time before the squash starts */
+      cellsIn.forEach(k => {
+        if (!bug.has(k)) return fillc(k);
+        if (t < GL) { const f = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 / .575 - .6)), 2); return sq(k, col(mixc(RED, WH, f * .7)), { s: 1 + .3 * f, halo: col(RED, .55 * f) }); }
+        const tb = GL + cc(k) / C * 1.1;
+        if (t < tb) return sq(k, col(RED, 1));
+        if (t < tb + .6) { const u = (t - tb) / .6; return sq(k, col(RED, 1), { dx: Math.sin(t * 45) * 1.6 * (1 - u), s: 1 - u * .6 }); }
+        if (t < tb + .75) return;
+        const u = cl((t - tb - .75) / .4); fillc(k, { s: eo(u) });
+        if (u < 1) outline(k, col(GR, 1 - u), 1 + u * 1.2);
+      });
+    } },
+    { dur: 3, fn(t) { /* Ship: a shine sweeps diagonally across the logo, then it lights up with a glow */
+      const gl = eo((t - 1.4) / .8), s = t / 1.3 * 1.5 - .25;
+      cellsIn.forEach(k => { const p = (cc(k) + rr(k)) / (C + R), w = Math.exp(-Math.pow((p - s) / .07, 2)), white = Math.min(.95, w * .95 + .12 * gl); fillc(k, gl > 0 ? { halo: col(gc(cc(k)), .3 * gl) } : null, white); });
+    } }
+  ];
+  let current = 0, t0 = performance.now() / 1000, vis = false, started = false, raf = 0;
+  function draw(s, t) {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(57,62,70,.45)';
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (!shape.has(r * C + c)) g.fillRect(PAD + c * CS, PAD + r * CS, CS - 2, CS - 2);
+    if (s === 1 || s === 2) STG[0].fn(STG[0].dur); /* Test and Ship redraw every cell, so no earlier layer shows through */
+    if (s === 2) STG[1].fn(STG[1].dur);
+    STG[s].fn(Math.min(t, STG[s].dur));
+  }
+  function frame() {
+    raf = 0; if (!vis) return;
+    const t = reduce.matches ? STG[current].dur : performance.now() / 1000 - t0;
+    draw(current, t);
+    if (t < STG[current].dur) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  function fit() {
+    const w = cv.clientWidth || W, d = Math.min(2, window.devicePixelRatio || 1), k = w * d / W;
+    cv.width = Math.round(w * d); cv.height = Math.round(H * k); g.setTransform(k, 0, 0, k, 0, 0); kick();
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(cv); else window.addEventListener('resize', fit);
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !started) { started = true; t0 = performance.now() / 1000; } kick(); }).observe(cv); else { vis = true; kick(); }
   S.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<small>${i + 1}</small><span class="nm">${s[0]}</span>`; b.onclick = () => set(i); list.appendChild(b); });
   function set(s, first) {
-    current = s;
-    cells.forEach((c, k) => {
-      c.classList.remove('flash'); c.style.background = ''; c.style.borderColor = ''; c.style.boxShadow = '';
-      if (!shape.has(k)) return;
-      const t = (k % C) / (C - 1), g = 6 / F;
-      if (s === 0 && edge(k)) c.style.background = 'rgba(0,173,181,.35)';
-      if (s === 1) c.style.borderColor = 'rgba(0,173,181,.6)';
-      if (s === 2) c.style.background = bug.has(k) ? 'rgba(238,238,238,.25)' : mix(t);
-      if (s === 3) { c.style.background = mix(t); if (bug.has(k)) c.classList.add('flash'); }
-      if (s === 4) { c.style.background = mix(t); c.style.boxShadow = `0 0 ${g}px ${mix(t)}`; }
-    });
+    if (!first) { t0 = performance.now() / 1000; started = true; }
+    current = s; kick();
     /* desktop: five equal tabs. phones: the current tab is 2.2 times wider (see the max-width 800 rule) */
     const m = mq.matches, tot = m ? 6.2 : 5, w = m ? 2.2 : 1, end = (s + w) / tot, mid = (s + w / 2) / tot;
     document.getElementById('hwFill').style.clipPath = `inset(0 ${100 - end * 100}% 0 0)`;
     document.getElementById('hwPtr').style.left = (mid * 100) + '%';
     document.getElementById('hwWash').style.left = (s / tot * 100) + '%';
     document.getElementById('hwWash').style.width = (w / tot * 100) + '%';
+    /* the wash shows the slice of the bar gradient that lies under the current tab */
+    document.getElementById('hwWash').style.backgroundSize = (tot / w * 100) + '% 100%';
+    document.getElementById('hwWash').style.backgroundPosition = (w < tot ? (s / tot) / (1 - w / tot) * 100 : 0) + '% 0';
     [...list.querySelectorAll('button')].forEach((b, i) => { b.classList.toggle('cur', i === s); b.classList.toggle('past', i < s); b.setAttribute('aria-current', i === s); });
     document.getElementById('hwT').innerHTML = `<span class="n">${s + 1}</span> · ${S[s][0]}`;
     document.getElementById('hwX').textContent = S[s][1];
@@ -799,7 +864,7 @@ footer { margin-top: 56px; scroll-margin-top: 70px; border-top: 1px solid var(--
     if (!first) ['hwC', 'hwT', 'hwX'].forEach(id => { const e = document.getElementById(id); e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); });
   }
   (mq.addEventListener ? mq.addEventListener('change', () => set(current, true)) : mq.addListener(() => set(current, true)));
-  build(2); /* Medium: 40 x 18 pixels */
+  set(0, true);
 })();
 </script>
 </body>
