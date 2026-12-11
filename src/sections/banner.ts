@@ -1,8 +1,8 @@
 import { site } from '../content/site';
 import { PixelBanner, type BannerStats, type DensityMode } from '../pixel/engine';
-import { loadLogo } from '../pixel/logo';
+import { loadLogoShapes } from '../pixel/shapes';
 
-/** Starts the pixel banner: loads the logo (same origin), then hands it to the engine. */
+/** Starts the pixel banner: reads the logo SVG's shapes (same origin), then hands them to the engine. */
 export function initBanner(): PixelBanner | null {
   const canvas = document.querySelector<HTMLCanvasElement>('.banner-canvas');
   const hint = document.querySelector<HTMLElement>('.hint');
@@ -34,8 +34,8 @@ export function initBanner(): PixelBanner | null {
     });
   });
 
-  void loadLogo(`${import.meta.env.BASE_URL}${site.banner.logoSrc}`).then((img) =>
-    banner.setLogo(img),
+  void loadLogoShapes(`${import.meta.env.BASE_URL}${site.banner.logoSrc}`).then((shapes) =>
+    banner.setLogo(shapes),
   );
   return banner;
 }

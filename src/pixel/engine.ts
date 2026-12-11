@@ -1,5 +1,6 @@
 import { bannerConfig, type AttractorProfile, type BannerConfig } from './config';
-import { rasterizeLogo } from './logo';
+import { sample } from './sampling';
+import type { LogoShapes } from './shapes';
 import { queries } from '../util/media';
 
 export interface BannerOptions {
@@ -21,7 +22,7 @@ export interface BannerStats {
 /** Auto picks the particle budget itself; the others are fixed budgets from the config. */
 export type DensityMode = 'auto' | 'low' | 'med' | 'high';
 
-/** Interactive pixel logo. Own canvas, no framework. Call setLogo() once the logo has loaded (or failed). */
+/** Interactive pixel logo. Own canvas, no framework. Call setLogo() once the logo shapes have loaded (or failed). */
 export class PixelBanner {
   private readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D;
@@ -36,7 +37,7 @@ export class PixelBanner {
   private readonly resizeObserver?: ResizeObserver;
   private readonly intersectionObserver?: IntersectionObserver;
 
-  private logo: HTMLImageElement | null = null;
+  private shapes: LogoShapes | null = null;
   private ready = false;
   private mode: DensityMode = 'auto';
   private adaptive = 1; // Auto only: multiplier that drops when frames stay slow
@@ -44,7 +45,6 @@ export class PixelBanner {
   // geometry
   private W = 0;
   private H = 0;
-  private size = 3;
   private N = 0;
 
   // per particle state (typed arrays, allocated once per build)
@@ -56,6 +56,7 @@ export class PixelBanner {
   private SY = new Float32Array(0);
   private OX = new Float32Array(0); // home position in the logo
   private OY = new Float32Array(0);
+  private SZ = new Float32Array(0); // square size
   private RO = new Float32Array(0); // individual inner ring
   private SG = new Float32Array(0); // individual speed factor
   private BK = new Uint8Array(0); // colour bucket
@@ -127,8 +128,8 @@ export class PixelBanner {
   }
 
   /** Gives the engine its logo (null = use the fallback text) and starts it. */
-  setLogo(image: HTMLImageElement | null): void {
-    this.logo = image;
+  setLogo(shapes: LogoShapes | null): void {
+    this.shapes = shapes;
     this.ready = true;
     this.build();
     this.updateRunning();
@@ -190,44 +191,19 @@ export class PixelBanner {
     this.canvas.height = Math.round(H * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const data = rasterizeLogo(this.logo, W, H, this.cfg.logo, this.fallbackText);
-    const alphaAt = (x: number, y: number): boolean => {
-      x |= 0;
-      y |= 0;
-      return x < W && y < H && data[(y * W + x) * 4 + 3] > this.cfg.logo.alphaThreshold;
-    };
-
-    const s = this.cfg.sampling;
-    const budget = this.currentBudget();
-    // the step grows in whole device pixels, so every square and gap has the same size on screen
-    let stepDev = Math.ceil(s.startStep * dpr);
-    let step: number;
-    let pts: number[] = [];
-    for (; ; stepDev++) {
-      step = stepDev / dpr;
-      pts = [];
-      for (let y = 0; y < H; y += step) {
-        for (let x = 0; x < W; x += step) {
-          // a cell is filled when its centre, or at least two of its four quarter points, fall inside
-          // the logo, so thin corners are not dropped by an unlucky grid alignment
-          let hit = 0;
-          const h = step / 2;
-          const q = step / 4;
-          if (alphaAt(x + h, y + h)) hit += 2;
-          if (alphaAt(x + q, y + q)) hit++;
-          if (alphaAt(x + 3 * q, y + q)) hit++;
-          if (alphaAt(x + q, y + 3 * q)) hit++;
-          if (alphaAt(x + 3 * q, y + 3 * q)) hit++;
-          if (hit >= 2) pts.push(x, y);
-        }
-      }
-      if (pts.length / 2 <= budget || step > s.maxStep) break;
-    }
-    const sizeDev = Math.max(1, Math.min(stepDev - 1, Math.round(stepDev * s.sizeFactor)));
-    this.size = Math.min(step - 1 / dpr, Math.max(s.minSize, sizeDev / dpr)); // whole device pixels: crisp squares
+    const { pts, sizes } = sample({
+      W,
+      H,
+      dpr,
+      budget: this.currentBudget(),
+      cfg: this.cfg,
+      shapes: this.shapes,
+      fallbackText: this.fallbackText,
+    });
 
     const N = pts.length / 2;
     this.N = N;
+    this.SZ = new Float32Array(N);
     this.X = new Float32Array(N);
     this.Y = new Float32Array(N);
     this.VX = new Float32Array(N);
@@ -251,6 +227,7 @@ export class PixelBanner {
       const src = order[j];
       this.OX[j] = Math.round(pts[src * 2] * dpr) / dpr; // resting spots on the device pixel grid
       this.OY[j] = Math.round(pts[src * 2 + 1] * dpr) / dpr;
+      this.SZ[j] = sizes[src];
       this.BK[j] = Math.min(NB - 1, ((j / N) * NB) | 0);
       this.RO[j] =
         r.ringMin + Math.random() * Math.min(r.ringMax, Math.min(W, H) * r.ringShareOfSide);
@@ -466,7 +443,7 @@ export class PixelBanner {
       ctx.fillStyle = this.colors[b];
       for (let i = this.bucketStart[b]; i < this.bucketStart[b + 1]; i++) {
         if (this.DEAD[i]) continue;
-        let sz = this.size;
+        let sz = this.SZ[i];
         // shrink on the way in
         if (this.phase) {
           sz *= Math.min(
