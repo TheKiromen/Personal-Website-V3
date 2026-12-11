@@ -103,8 +103,8 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 | Styling | [DECIDED] plain CSS with custom properties | No CSS framework. Design tokens below. |
 | Hosting | [DECIDED] GitHub Pages, public repo, deployed by GitHub Actions | Pages source is set to "GitHub Actions" (not "Deploy from a branch"). The workflow builds, uploads `dist/` as the Pages artifact and deploys it. Built files are never committed. |
 | Deploy triggers | [DECIDED] push to `main` plus manual `workflow_dispatch` | Workflow file `.github/workflows/deploy.yml`. Free plan and public repo: no minute limits apply. |
-| Repository name and URL | [DECIDED] `TheKiromen.github.io` (user site) | GitHub account: https://github.com/TheKiromen. The repo must be named exactly `TheKiromen.github.io`. |
-| User site vs project site | [DECIDED] user site | Vite `base` is `/`. |
+| Repository name and URL | [DECIDED] repo `Personal-Website-V3` (project site) | GitHub account: https://github.com/TheKiromen. Live URL until the custom domain works: `https://thekiromen.github.io/Personal-Website-V3/`. The owner chose to keep this repo name instead of `TheKiromen.github.io`. |
+| User site vs project site | [DECIDED] project site | Vite `base` is `/Personal-Website-V3/` until the custom domain is live, then it must change to `/` (on `dkrucze.com` the site is served from the root). |
 | Custom domain | [DECIDED] `dkrucze.com` (registrar and DNS: Porkbun), hooked up later | Needs `public/CNAME` containing `dkrucze.com`, DNS records at Porkbun pointing to GitHub Pages, "Enforce HTTPS" in the Pages settings, and canonical URL and Open Graph tags set to `https://dkrucze.com/`. Until then the site lives at `TheKiromen.github.io`. Both `dkrucze.com` and `www.dkrucze.com` must work: `public/CNAME` holds `dkrucze.com` (canonical), GitHub redirects `www` to it automatically once DNS has a `www` CNAME record pointing to `TheKiromen.github.io` plus the apex records from GitHub's current docs (check them at setup time, do not copy IPs from memory). |
 | Package manager | [DECIDED] npm | Commit `package-lock.json`, use `npm ci` in CI. |
 | Node version | [DECIDED] current LTS | Pin the major version in `.nvmrc` and `engines`, and use the same in CI. Check the locally installed version during the scaffold. |
@@ -119,7 +119,7 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 | `robots.txt` | [DECIDED] allow all | It is only a polite request: spam scrapers ignore it, and neither GitHub Pages nor Porkbun (registrar and DNS only) filters bots. Other bots are not a real risk for a static page. The real protection against email harvesting is the email protection in the `footer-contact` skill. Do not add a CDN or proxy to filter bots unless asked. No `Disallow` entries for AI-training crawlers [DECIDED, skipped]. |
 | Sitemap | [DECIDED] none | One page. |
 
-Hosting rules [DECIDED]: Vite `base` is `/` (user site, later a custom domain). Still use base-aware asset paths (logo, images, favicon) so a path change would not break anything, and **check the built output** with `vite preview`, not only the dev server. The banner logo image must be same-origin with the page, because the pixel sampler reads its pixels from a canvas (cross-origin images taint the canvas).
+Hosting rules [DECIDED]: Vite `base` is `/Personal-Website-V3/` for now (project site) and becomes `/` when the custom domain is hooked up (change it in `vite.config.ts` in the same step as adding `public/CNAME`). Always use base-aware asset paths (`import.meta.env.BASE_URL` in TS, relative or Vite-processed paths in HTML and CSS; never a hard-coded leading `/`), because the base changes, and **check the built output** with `vite preview`, not only the dev server. The banner logo image must be same-origin with the page, because the pixel sampler reads its pixels from a canvas (cross-origin images taint the canvas).
 
 ### Design tokens [DECIDED]
 

@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 
-// User site (TheKiromen.github.io) and later a custom domain: served from the root.
+// Project site at https://thekiromen.github.io/Personal-Website-V3/.
+// Switch to '/' when the custom domain (public/CNAME) goes live.
 export default defineConfig({
-  base: '/',
+  base: '/Personal-Website-V3/',
 });
