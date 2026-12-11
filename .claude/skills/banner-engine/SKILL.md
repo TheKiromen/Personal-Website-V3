@@ -15,14 +15,14 @@ Reference: `.hero`, `#px` and the first IIFE in `reference/wireframe.html`, plus
 - The tag wording: "01 Banner" must be renamed (see cross-cutting open items in `CLAUDE.md`).
 - Inside: the canvas and a hint in the bottom-left corner: a small pulsing gradient square (8 px, 1.8 s pulse) and the text "Press and hold to attract the pixels" (11 px, muted). The hint fades out (0.4 s) on the first press, and the pulse stops with reduced motion.
 - Canvas height: `clamp(300px, 56vh, 520px)` on desktop and tablet. At 600 px and below: `max(160px, calc((100vw - 34px) * .5))`. `touch-action: pan-y`, cursor `crosshair`.
-- Do not ship the readout, density buttons, density caption or the interaction note.
+- Ship the density buttons (Low, Medium, High, Auto) and the pixel and FPS readout under the frame, with the label "Pixel density" (owner's decision, they stay on the page). Do not ship the "prototype control" caption or the interaction note.
 
 ## Engine
 
 Own module in `src/pixel/` (`engine.ts`, `config.ts`, `logo.ts`), framework-free, small public API: create with a canvas and a config, then `setLogo(image)`, `resize()`, `pause()`, `resume()`, `destroy()`.
 
 - Logo: a PNG with a transparent background, same origin as the page (e.g. `public/logo.png` referenced with a base-aware path). Only the alpha channel is read (transparent = no pixel). Draw it centred to an offscreen canvas, scaled to fit inside 80% of the banner width and 70% of its height with the aspect ratio kept. A grid cell is filled if its centre, or at least two of its four quarter points, fall on the logo (stops thin corners being dropped). If loading or pixel reading fails, show a visible fallback (for example the logo image or wordmark text) and keep the page usable. Opening the HTML from disk (`file://`) blocks pixel reading, so always test through the Vite dev server or `vite preview`.
-- Particles: one per sampled point; the sampling step grows until the count fits the budget. Budgets: about 1500, 3500 and 7000; default about 3500 on desktop, lower on phones. If the average frame time stays above 24 ms, lower the budget by 25% (adaptive "Auto" mode, internal only, no UI).
+- Particles: one per sampled point; the sampling step grows until the count fits the budget. Budgets: Low 1500, Medium 3500, High 7000. Auto starts at 3500 on desktop (1500 on phones), scaled up with the banner area (reference 800 x 400 px, capped at 2.5x) so a big banner does not get large pixels, and drops by 25% each time the average frame time stays above 24 ms. The sampling step grows in whole device pixels (so spacing and square size are uniform, no moire), which also makes the counts land close to the budget on high-DPR screens; at devicePixelRatio 1 the steps are whole CSS pixels, so the counts jump more.
 - Colour: 16 gradient buckets from teal to green, left to right across the logo, using the window of the page gradient at 15% to 70% (more blue than the buttons). Draw batched by colour bucket.
 - Assembly on load: pixels start scattered outside the banner and assemble in a fixed 2000 ms regardless of load time or frame rate.
 - Attractor (press and hold with mouse or touch): radius `R = max(88, min(187, min(W,H) * 0.33))` on desktop and tablet. On phones (600 px and below): `R = max(44, 0.15 * W)`, spin speed scaled with the radius (`sc = R / 112`, `spin = 0.8`), pull `pullK = 0.15`, release at `2.8 * R`. Desktop release distance is `2.16 * R` and pull gain `0.12`. Pixels within `1.1 * R` are caught. The attractor only changes velocity, never position, so moving it makes pixels lag and curve, never follow rigidly.
@@ -42,7 +42,8 @@ The canvas gets an accessible name ("Interactive pixel logo. Press and hold to a
 
 ## Open
 
-- [OPEN] Final logo file (PNG, transparent, recommended size and aspect) and the fallback you want.
+- [DECIDED] Logo file: `public/logo.svg` (owner's design: two chevrons around a grid of squares, 800 x 320, aspect 2.5). Only transparency is read, so the file must not contain a background rectangle; keep `width`, `height` and `viewBox`. The path is `site.banner.logoSrc` in `src/content/site.ts`; a PNG works too. Squares with opacity below 0.5 would be dropped by the alpha threshold (128), so keep logo shapes above that.
+- [OPEN] The fallback you want if the logo fails to load.
 - [OPEN] Starting particle budget on phones.
 - The page `h1` is in the navbar (decided), not here. The logo image's alt text is not drawn as pixels: it only names the canvas for screen readers (`aria-label`) and, if the image fails to load, can be shown as plain text instead. [OPEN] what the fallback looks like.
 

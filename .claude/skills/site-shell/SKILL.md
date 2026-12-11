@@ -40,7 +40,7 @@ What it is: the sticky top bar with the logo mark and name on the left and four 
 
 Content and behaviour
 
-- Left: the brand link to `#top`: a small logo mark made of a 4 x 3 grid of 5 px squares with 2 px gaps (the wireframe's pattern: on/on/off/on, on/on/on/off, off/on/on/on; squares are teal, every third one green; `off` squares are transparent) followed by the wordmark text, bold, letter spacing .08em, 13 px (12 px at 480 px and below). The same mark is reused in the footer, so build it once as a small component or SVG.
+- Left: the brand link to `#top`: the owner's SVG logo (`/logo.svg`, the same file as the banner, 2.5 : 1) shown as a decorative `<img>` 30 px tall (75 px wide, `alt=""` because the brand text names the link), followed by the wordmark text, bold, letter spacing .08em, 13 px (12 px at 480 px and below). [DECIDED, replaced the wireframe's 4 x 3 pixel mark in the nav; the footer signature can reuse the same image.] The `.mark` pixel-grid CSS is kept in `nav.css` only in case the footer still wants it.
 - Right: four buttons in this order: About (`#about`), Skills (`#skills`), Process (`#how`), Contact (`#links`).
   - About, Skills, Process: 12 px text, letter spacing .06em, padding 6 x 14 px, 1 px teal border, transparent background. Hover and keyboard focus: border turns cyan, background teal at 25%.
   - Contact: the gradient fill (`--grad`), no border, bold dark text, padding 6 x 15 px. Hover and focus: cyan overlay at 88%, text stays dark. It must stay exactly as tall as the bordered buttons at any zoom (make the `li` items flex and stretch).

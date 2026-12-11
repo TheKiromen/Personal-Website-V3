@@ -1,0 +1,41 @@
+import { site } from '../content/site';
+import { PixelBanner, type BannerStats, type DensityMode } from '../pixel/engine';
+import { loadLogo } from '../pixel/logo';
+
+/** Starts the pixel banner: loads the logo (same origin), then hands it to the engine. */
+export function initBanner(): PixelBanner | null {
+  const canvas = document.querySelector<HTMLCanvasElement>('.banner-canvas');
+  const hint = document.querySelector<HTMLElement>('.hint');
+  const readout = document.querySelector<HTMLElement>('.readout-text');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.controls .btn');
+  if (!canvas) return null;
+
+  canvas.setAttribute('aria-label', site.banner.canvasLabel);
+  const hintText = hint?.querySelector('.hint-text');
+  if (hintText) hintText.textContent = site.banner.hint;
+
+  const onStats = ({ pixels, fps }: BannerStats): void => {
+    if (!readout) return;
+    const count = `${pixels.toLocaleString('en-US')} pixels`;
+    readout.textContent = fps === null ? count : `${count} · ${fps} fps`;
+  };
+
+  const banner = new PixelBanner({
+    canvas,
+    fallbackText: site.name,
+    onPress: () => hint?.classList.add('gone'),
+    onStats,
+  });
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      banner.setDensity(button.dataset.d as DensityMode);
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    });
+  });
+
+  void loadLogo(`${import.meta.env.BASE_URL}${site.banner.logoSrc}`).then((img) =>
+    banner.setLogo(img),
+  );
+  return banner;
+}

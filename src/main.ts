@@ -2,7 +2,10 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/nav.css';
+import './styles/banner.css';
 
 import { initNav } from './sections/nav';
+import { initBanner } from './sections/banner';
 
 initNav();
+initBanner();

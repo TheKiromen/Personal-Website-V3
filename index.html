@@ -17,11 +17,7 @@
       <div class="wrap">
         <h1 class="brand-title">
           <a class="brand" href="#top">
-            <span class="mark" aria-hidden="true"
-              ><span></span><span></span><span class="off"></span><span></span><span></span
-              ><span></span><span></span><span class="off"></span><span class="off"></span
-              ><span></span><span></span><span></span
-            ></span>
+            <img class="brand-logo" src="/logo.svg" alt="" width="75" height="30" />
             <span class="brand-text">
               <span class="brand-name">Dominik Kruczek</span>
               <span class="brand-sep" aria-hidden="true">|</span>
@@ -38,7 +34,28 @@
       </div>
     </nav>
     <main class="wrap" id="top">
-      <section class="hero" aria-label="Banner"></section>
+      <section class="hero" aria-label="Playground">
+        <span class="tag">01 Playground</span>
+        <div class="stage">
+          <canvas class="banner-canvas" role="img"></canvas>
+          <div class="hint"><i aria-hidden="true"></i><span class="hint-text"></span></div>
+        </div>
+        <div class="hero-copy">
+          <div class="readout">
+            <span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="readout-text"></span>
+          </div>
+          <div class="density">
+            <div class="density-label">Pixel density</div>
+            <div class="controls" role="group" aria-label="Pixel density">
+              <button class="btn" type="button" data-d="low" aria-pressed="false">Low</button>
+              <button class="btn" type="button" data-d="med" aria-pressed="false">Medium</button>
+              <button class="btn" type="button" data-d="high" aria-pressed="false">High</button>
+              <button class="btn" type="button" data-d="auto" aria-pressed="true">Auto</button>
+            </div>
+          </div>
+        </div>
+      </section>
       <section id="about"></section>
       <section id="skills"></section>
       <section id="how"></section>

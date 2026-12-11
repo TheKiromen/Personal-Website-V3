@@ -34,6 +34,7 @@ Before working on an area, load its skill (use the Skill tool or `/skill-name`).
 ### Do not forget
 
 - **Custom domain switch (step 9):** when `dkrucze.com` goes live, in one step: add `public/CNAME` containing `dkrucze.com`, change `base` in `vite.config.ts` from `/Personal-Website-V3/` back to `/`, set the DNS records at Porkbun (apex plus `www` CNAME), enable "Enforce HTTPS" in Pages settings, and check both `dkrucze.com` and `www.dkrucze.com`. If `base` is not changed, the site loads without CSS and JS.
+- **Banner logo (step 9, finalization):** `public/logo.svg` is the owner's SVG (800 x 320, 2.5 : 1). The engine reads only transparency, so the SVG must have no background rectangle (the original export had an opaque `#222831` full-size rect, which was removed; any new export must be checked for this) and must have explicit `width`, `height` and `viewBox` and plain paths and rects only. In step 9: confirm this is the final logo, test it in Chrome, Firefox and Safari, and re-check the sampling and the banner from 320 to 3000 px.
 
 ### Build order and progress
 
@@ -41,9 +42,9 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 
 | # | Piece | Skill | Status |
 |---|-------|-------|--------|
-| 1 | Scaffold, global styles, deploy | `site-shell` | in progress. Done: project config (Node 26, Vite 8, TypeScript 6.0, ESLint 10, Prettier), folder structure, minimal skeleton `index.html`, tokens/base/layout CSS, `deploy.yml`; lint, build and `vite preview` pass locally. First deploy to Pages works at `https://thekiromen.github.io/Personal-Website-V3/` (dark empty skeleton, owner confirmed). Shared `.wrap`, `.tag`, `.btn`, `.btn--solid`, `--grad` and `src/util/media.ts` helpers added (lint and build pass; not yet seen in a browser because no markup uses them). Not done, deferred to finalization by the owner: favicon, Open Graph tags. |
-| 2 | Navbar | `site-shell` | built: static nav in `index.html` (works without JS), `nav.css`, `src/sections/nav.ts` fills the brand text from `site.ts` (placeholder `[Name]`). Checked in the dev server at 320, 375 and 1280 px: no horizontal scroll, all four buttons equal height and on one row. The brand wraps above the buttons at 320 and 375 px (allowed, bar is 88 px tall there). Not checked: 768 px, keyboard focus and hover visually, anchor scrolling (sections are empty), real phone. h1 decided: visible name and role in the navbar (see cross-cutting items). Open: current-section highlight (default none). At 320 px the bar is about 107 px tall. |
-| 3 | Banner | `banner-engine` | not started |
+| 1 | Scaffold, global styles, deploy | `site-shell` | done apart from favicon and Open Graph (deferred to finalization by the owner). Node 26, Vite 8, TypeScript 6.0, ESLint 10, Prettier; folder structure; `index.html`; tokens, base, layout CSS; shared `.wrap`, `.tag`, `.btn`, `.btn--solid`, `src/util/media.ts`; `deploy.yml`. First deploy works at `https://thekiromen.github.io/Personal-Website-V3/` (project site, Vite `base` is `/Personal-Website-V3/`, see "Do not forget"). Content width grows from 1040 px to 1440 px on big screens (`clamp(1040px, 62vw, 1440px)`), owner confirmed it looks good. |
+| 2 | Navbar | `site-shell` | done, owner approved. Static nav in `index.html` (works without JS); the brand is the page `h1`: SVG logo (30 x 75 px, `/logo.svg`), name, `|`, role; text from `site.ts`. Two-line brand (name above role) at 400 px and below; buttons shrink at 360 px and below so all four stay on one row down to 320 px (wireframe said 340 px). Bar height: 57 px desktop, about 99 px at 420 px, about 108 px at 400 px and below. Checked in the dev server at 320, 360, 375, 400, 420 and desktop widths. Not checked: 768 px, keyboard focus and hover visuals, anchor scrolling (sections empty), real phone. Open: current-section highlight (default none). |
+| 3 | Banner | `banner-engine` | working, approach to be reworked in the next session. Built: `src/pixel/` (config, logo, engine), `src/sections/banner.ts`, `banner.css`, tag "01 Playground", hint, density buttons and pixel/FPS readout (owner decision, they ship), logo `public/logo.svg` (owner's SVG, background rect removed). Layout under the banner approved by the owner (centred and stacked at 600 px and below, one button size down to 320 px). Checked in a throttled preview pane (about 2 fps, so timing is not representative): assembly, press and hold, release, 375 px layout. **Next session: the owner sees misaligned pixels that come from sampling the logo from the image (grid sampling of the rasterised SVG); the pixel engine approach will be updated.** Not checked: vanish effect, touch (hold, drag, page scroll), reduced motion, real frame rate, real phone, SVG in Firefox and Safari. Open: fallback look if the logo fails (currently the name drawn as pixels), phone particle budget (starts at 1500). |
 | 4 | About | `about-skills` | not started |
 | 5 | Skills | `about-skills` | not started |
 | 6 | Process | `process-picture` | not started |
@@ -81,16 +82,15 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 - The top legend bar ("Wireframe v0.1", placeholder/interactive keys).
 - The `Interaction` notes (`.note`) under each section are documentation. The small numbered section tags are part of the look and stay [DECIDED, keep for now]: "02 About", "03 Skills", "04 Process". The banner tag "01 Banner" must be renamed (see cross-cutting open items).
 - Dashed placeholder boxes (`.ph`) and grey placeholder bars (`.bar`): replace with real content.
-- The banner's pixel-density buttons, FPS/pixel readout, "prototype control" caption.
-- The `Auto/Low/Medium/High` density logic can stay as an internal adaptive budget, not as UI.
+- The banner's "prototype control" caption. [DECIDED by the owner, overrides the wireframe] The pixel-density buttons (Low, Medium, High, Auto) and the pixel count and FPS readout stay on the page, with the label "Pixel density".
 
 ### Cross-cutting open items
 
 - Banner tag wording [DECIDED]: the banner tag is "01 Playground" (replaces the wireframe's "01 Banner").
-- Page `h1` [DECIDED]: in the navbar, wrapping the brand link: logo mark, then name, a muted `|` separator (aria-hidden) and the role "Software Engineer" (muted, regular weight), all visible. The wording is in `src/content/site.ts`. There is no second `h1` in the banner. At 360 px and below the name and role stack on two lines next to the mark (separator hidden), the bar is about 107 px tall; above that they share one line and the bar is 88 px. Banner tag "01 Banner" can be renamed freely (it no longer has to avoid duplicating an `h1`).
+- Page `h1` [DECIDED]: in the navbar, wrapping the brand link: logo mark, then name, a muted `|` separator (aria-hidden) and the role "Software Engineer" (muted, regular weight), all visible. The wording is in `src/content/site.ts`. There is no second `h1` in the banner. At 400 px and below the name and role stack on two lines next to the logo (separator hidden) and the bar is about 108 px tall; above that they share one line (logo 30 px tall) and the bar is about 99 px tall until the brand fits beside the buttons. Banner tag "01 Banner" can be renamed freely (it no longer has to avoid duplicating an `h1`).
 - Page title and description [DECIDED, `[Name]` is filled in from `src/content/site.ts` and `index.html`]. Title: `[Name] | Software Engineer`. Description: `Hi, I'm [Name], a software engineer. Here's what I work with, how I approach design, and how to get in touch.`
 - Open Graph and Twitter card, share image [OPEN, discuss and do before finalization].
-- Favicon [DEFAULT, may change]: derived from the 4 x 3 logo mark; ask again before finalizing.
+- Favicon [DEFAULT, may change]: derived from the 4 x 3 pixel mark of the wireframe; the navbar now uses the SVG logo instead, so decide the favicon source again before finalizing.
 - Custom 404 page and licence [OPEN, decide before finalization].
 - Real content (see "Content and configuration").
 

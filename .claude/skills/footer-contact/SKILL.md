@@ -12,7 +12,7 @@ Read `CLAUDE.md` first (tokens, breakpoints). What it is: the closing band that 
 - Full-bleed band: background `#1b2027`, 1 px top border, 56 px margin above, padding 28 px (plus `env(safe-area-inset-bottom)` at the bottom). It cancels the body's side padding so it spans the viewport, with the content in the normal `.wrap`.
 - Two columns, `minmax(0, 1fr)` and `minmax(0, 1.1fr)`, 24 x 28 px gap. Left: the intro on top and the signature at the bottom; right: the link rows spanning both rows. At 900 px and below: one column in the order intro, link rows, signature.
 - Intro: `h2` "Find me online" and a short line of text (replace the placeholder bars).
-- Signature: the logo mark and wordmark (the same component as the nav), a strip of 10 small squares (6 px, 3 px gap; every third green, every fifth at 25% opacity), and "© YEAR Name" where the year is set by script from the current date.
+- Signature: the logo and wordmark (the same SVG image and text as the nav; ask the owner whether the footer keeps the pixel mark), a strip of 10 small squares (6 px, 3 px gap; every third green, every fifth at 25% opacity), and "© YEAR Name" where the year is set by script from the current date.
 
 ## Link rows, in this order: LinkedIn, GitHub, Email
 
