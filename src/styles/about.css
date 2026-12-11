@@ -1,0 +1,152 @@
+.about {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Neutral placeholder until the real photo exists */
+.portrait {
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(180deg, rgba(0, 173, 181, 0.18), rgba(0, 173, 181, 0.04));
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.rows > .btn {
+  align-self: flex-start;
+  padding: 10px 19px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 16px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.row--mid {
+  align-items: center;
+}
+
+.row p {
+  margin: 0;
+}
+
+.row-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--detail);
+}
+
+.years b {
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--detail);
+}
+
+.years small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interests li {
+  padding: 2px 10px;
+  border: 1px solid rgba(0, 173, 181, 0.55);
+  font-size: 12px;
+}
+
+/* Desktop: the intro wrapper is transparent so the rows keep spreading over the portrait height */
+.intro {
+  display: contents;
+}
+
+/* 720px and below: portrait beside the headline and "What I do", the other rows run full width below */
+@media (max-width: 720px) {
+  .about {
+    grid-template-columns: clamp(110px, 34vw, 220px) 1fr;
+    gap: 14px;
+  }
+
+  .rows {
+    display: contents;
+  }
+
+  .portrait {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  /* Narrow column beside the portrait: label above the text */
+  .intro .row {
+    grid-template-columns: 1fr;
+  }
+
+  .rows > .row,
+  .rows > .btn {
+    grid-column: 1 / -1;
+  }
+
+  .rows > .btn {
+    justify-self: start;
+  }
+}
+
+/* Small phones: not enough room beside the portrait, so it becomes a full-width crop on top */
+@media (max-width: 400px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait,
+  .intro {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .portrait {
+    /* Fixed ratio (not fixed height) so the same slice of the body shows at every width */
+    aspect-ratio: 4 / 5;
+    object-position: top;
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .rows > .btn {
+    padding: 12px 19px;
+  }
+}

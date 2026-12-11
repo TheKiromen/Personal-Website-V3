@@ -11,4 +11,16 @@ export const site = {
     canvasLabel: 'Interactive pixel logo. Press and hold to attract the pixels.',
     hint: 'Press and hold to attract the pixels',
   },
+  /** PLACEHOLDER copy, replace with the real text. */
+  about: {
+    headline: 'Assembling software, piece by piece',
+    whatIDo:
+      'Placeholder: a short paragraph about what I build and the kind of problems I enjoy solving.',
+    howIWork:
+      'Placeholder: a short paragraph about how I approach a task, from first question to shipped result.',
+    years: 5,
+    yearsCaption: 'years building software',
+    interests: ['Hobby one', 'Hobby two', 'Interest one', 'Interest two'],
+    portraitAlt: 'Placeholder portrait photo',
+  },
 } as const;

@@ -26,7 +26,8 @@ Layout
 
 Responsiveness
 
-- At 720 px and below: single column. Portrait first, max 240 px wide and centred, then the text column.
+- At 720 px and below [DECIDED by the owner, overrides the wireframe's stacked and centred portrait, which left an empty strip beside it]: the portrait shrinks (`clamp(110px, 34vw, 220px)`, still 9:16) and stays on the left, with the headline and "What I do" (wrapped in `.intro`) to its right, label above text. The other rows and the button run full width below. `.rows` becomes `display: contents` and `.intro` is `display: contents` on desktop, so the desktop layout is unchanged.
+- At 400 px and below: not enough room beside the portrait, so it becomes a full-width crop on top (`aspect-ratio: 4 / 5`, about 56% of the 9:16 photo, `object-position: top`; a ratio and not a fixed height so the same slice shows at every width; the page may grow taller, owner is fine with that), then the text. [OPEN] Tune the ratio and anchor with the real photo.
 - At 480 px and below: each row stacks (label above content); the button gets more padding (12 x 19 px) for a bigger tap target.
 
 Behaviour
