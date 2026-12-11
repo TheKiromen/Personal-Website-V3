@@ -22,7 +22,8 @@ main > section.hero {
 }
 
 .wrap {
-  max-width: 1040px;
+  /* Wireframe width (1040px) on laptops, grows on big screens, capped at 1440px */
+  max-width: clamp(1040px, 62vw, 1440px);
   margin: 0 auto;
 }
 

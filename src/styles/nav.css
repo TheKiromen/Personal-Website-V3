@@ -112,7 +112,17 @@
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 360px) {
+  /* Name and role on two clean lines, next to the mark, instead of a random wrap */
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-sep {
+    display: none;
+  }
+
   .nav ul {
     gap: 5px;
   }
@@ -145,6 +155,10 @@
   color: var(--muted);
   font-weight: normal;
   letter-spacing: 0.04em;
+}
+
+.brand-role {
+  white-space: nowrap;
 }
 
 .brand-sep {

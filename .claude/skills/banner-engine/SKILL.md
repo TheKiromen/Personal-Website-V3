@@ -44,7 +44,7 @@ The canvas gets an accessible name ("Interactive pixel logo. Press and hold to a
 
 - [OPEN] Final logo file (PNG, transparent, recommended size and aspect) and the fallback you want.
 - [OPEN] Starting particle budget on phones.
-- The page `h1` may live inside this section (visually hidden, doubling as the fallback text if the logo image fails). See "Page `h1`" in `CLAUDE.md`.
+- The page `h1` is in the navbar (decided), not here. The logo image's alt text is not drawn as pixels: it only names the canvas for screen readers (`aria-label`) and, if the image fails to load, can be shown as plain text instead. [OPEN] what the fallback looks like.
 
 ## Done when
 

@@ -86,8 +86,8 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 
 ### Cross-cutting open items
 
-- Banner tag wording [OPEN: pick the word]. "01 Banner" must be renamed to something that describes the interactive pixel logo, not a generic "Home" or "Intro", for example Pixels, Playground, Interact or Play. Ask when building the banner. If the `h1` ends up in the navbar, rename then.
-- Page `h1` [DECIDED]: in the navbar, wrapping the brand link: logo mark, then name, a muted `|` separator (aria-hidden) and the role "Software Engineer" (muted, regular weight), all visible. The wording is in `src/content/site.ts`. There is no second `h1` in the banner. At 320 px the brand wraps onto two lines and the bar is about 107 px tall, at 375 px it is 88 px (see Navbar status). Banner tag "01 Banner" can be renamed freely (it no longer has to avoid duplicating an `h1`).
+- Banner tag wording [DECIDED]: the banner tag is "01 Playground" (replaces the wireframe's "01 Banner").
+- Page `h1` [DECIDED]: in the navbar, wrapping the brand link: logo mark, then name, a muted `|` separator (aria-hidden) and the role "Software Engineer" (muted, regular weight), all visible. The wording is in `src/content/site.ts`. There is no second `h1` in the banner. At 360 px and below the name and role stack on two lines next to the mark (separator hidden), the bar is about 107 px tall; above that they share one line and the bar is 88 px. Banner tag "01 Banner" can be renamed freely (it no longer has to avoid duplicating an `h1`).
 - Page title and description [DECIDED, `[Name]` is filled in from `src/content/site.ts` and `index.html`]. Title: `[Name] | Software Engineer`. Description: `Hi, I'm [Name], a software engineer. Here's what I work with, how I approach design, and how to get in touch.`
 - Open Graph and Twitter card, share image [OPEN, discuss and do before finalization].
 - Favicon [DEFAULT, may change]: derived from the 4 x 3 logo mark; ask again before finalizing.
@@ -156,7 +156,7 @@ Put these in one `tokens.css` as custom properties.
 | <= 720 px | About stacks: portrait on top (max 240 px, centred), then text. |
 | <= 600 px | Banner canvas is shorter (height about half its width, minimum 160 px) and the attractor is smaller. |
 | <= 480 px | Body font 13px; About rows and Skills layers stack label over content; smaller nav padding. |
-| <= 340 px | Nav buttons get smaller padding and font so all four stay on one row at 320 px. |
+| <= 360 px | Nav buttons get smaller padding and font so all four stay on one row down to 320 px (was 340 px in the wireframe, moved up because the Contact button wrapped between 340 and 360 px). |
 
 Support from 320 px up with no horizontal page scroll. Nothing here was verified on a real phone yet. Do that during the polish step and say plainly what was and was not checked.
 
