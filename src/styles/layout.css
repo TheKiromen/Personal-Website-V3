@@ -1,0 +1,22 @@
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  padding: 8px 12px;
+  background: var(--secondary);
+  z-index: 30;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+main > section {
+  margin-top: 56px;
+  scroll-margin-top: 70px;
+}
+
+main > section.hero {
+  margin-top: 0;
+  padding-top: 28px;
+}

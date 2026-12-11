@@ -37,7 +37,7 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 
 | # | Piece | Skill | Status |
 |---|-------|-------|--------|
-| 1 | Scaffold, global styles, deploy | `site-shell` | not started |
+| 1 | Scaffold, global styles, deploy | `site-shell` | in progress. Done: project config (Node 26, Vite 8, TypeScript 6.0, ESLint 10, Prettier), folder structure, minimal skeleton `index.html`, tokens/base/layout CSS, `deploy.yml`; lint, build and `vite preview` pass locally. Not done: shared buttons and section tag CSS, `src/util` helpers, favicon, Open Graph tags, first real deploy to Pages (owner sets Pages source to GitHub Actions and pushes). |
 | 2 | Navbar | `site-shell` | not started |
 | 3 | Banner | `banner-engine` | not started |
 | 4 | About | `about-skills` | not started |
@@ -87,7 +87,7 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
   1. In the navbar, as the brand text next to the logo mark (visible). Check that it fits: at 320 px the brand may wrap onto its own row above the buttons, which is allowed, but it must not make the sticky bar too tall. A heading inside `<nav>` is valid HTML.
   2. Visually hidden inside the banner section, with the same text also used as the visible fallback if the logo image fails to load.
   Whichever is picked, there must be exactly one `h1`, and the nav and banner tags must not duplicate it.
-- Page title and description wording [OPEN, discuss when starting the scaffold].
+- Page title and description [DECIDED, placeholders until the real name is given]. Title: `[Name] | Software Engineer`. Description: `Hi, I'm [Name], a software engineer. Here's what I work with, how I approach design, and how to get in touch.` The role word "Software Engineer" is also the leading candidate for the `h1` role wording (still to be confirmed there).
 - Open Graph and Twitter card, share image [OPEN, discuss and do before finalization].
 - Favicon [DEFAULT, may change]: derived from the 4 x 3 logo mark; ask again before finalizing.
 - Custom 404 page and licence [OPEN, decide before finalization].

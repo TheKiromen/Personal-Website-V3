@@ -37,6 +37,8 @@ Behaviour
 
 Open: [OPEN] all copy, the photo, the years figure, hobby and interest list.
 
+Copy idea saved by the owner [DECIDED to keep, placement open]: "Assembling software, piece by piece" as a possible About headline or line.
+
 Done when: the layout matches at 1280, 768 and 375 px, the text column aligns with the portrait height on desktop, and the button scrolls to the footer links.
 
 ## Step 5: Skills (03)

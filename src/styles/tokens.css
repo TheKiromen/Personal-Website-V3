@@ -1,0 +1,11 @@
+:root {
+  --primary: #222831;
+  --secondary: #393e46;
+  --text: #eeeeee;
+  --detail: #00adb5;
+  --highlight: #00f4ff;
+  --green: rgb(0, 200, 0);
+  --muted: rgba(238, 238, 238, 0.58);
+  --line: rgba(238, 238, 238, 0.22);
+  --font: Verdana, sans-serif;
+}
