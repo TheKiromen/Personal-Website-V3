@@ -43,12 +43,14 @@ export const bannerConfig = {
   /**
    * Sampling grid. The step is whole device pixels (so spacing and square size are uniform, no moire)
    * and grows until the count fits the budget; with a logo it is also locked to the squares' lattice
-   * (see sampling.ts). A path cell is filled when its centre or two of its four quarter points hit.
+   * (see sampling.ts), which may resize the logo by up to maxNudge (share of its fitted size). A path
+   * cell is filled when its centre or two of its four quarter points hit.
    */
-  sampling: { startStep: 2, maxStep: 30, sizeFactor: 0.78, minSize: 1.5 },
+  sampling: { startStep: 2, maxStep: 30, sizeFactor: 0.78, minSize: 1.5, maxNudge: 0.15 },
 
   /**
-   * The logo is scaled to fit inside this share of the banner (nudged slightly to fit the lattice).
+   * The drawn logo (its shapes' bounding box, not the SVG canvas with its empty margins) is scaled to
+   * fit inside this share of the banner, then nudged by up to sampling.maxNudge to fit the lattice.
    * alphaThreshold applies only to the fallback text.
    */
   logo: { fitW: 0.8, fitH: 0.7, alphaThreshold: 128 },

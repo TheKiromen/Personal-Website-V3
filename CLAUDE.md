@@ -34,7 +34,7 @@ Before working on an area, load its skill (use the Skill tool or `/skill-name`).
 ### Do not forget
 
 - **Custom domain switch (step 9):** when `dkrucze.com` goes live, in one step: add `public/CNAME` containing `dkrucze.com`, change `base` in `vite.config.ts` from `/Personal-Website-V3/` back to `/`, set the DNS records at Porkbun (apex plus `www` CNAME), enable "Enforce HTTPS" in Pages settings, and check both `dkrucze.com` and `www.dkrucze.com`. If `base` is not changed, the site loads without CSS and JS.
-- **Banner logo (step 9, finalization):** `public/logo.svg` is the owner's SVG (800 x 320, 2.5 : 1). The engine reads only transparency, so the SVG must have no background rectangle (the original export had an opaque `#222831` full-size rect, which was removed; any new export must be checked for this) and must have explicit `width`, `height` and `viewBox` and plain paths and rects only. In step 9: confirm this is the final logo, test it in Chrome, Firefox and Safari, and re-check the sampling and the banner from 320 to 3000 px.
+- **Banner logo (step 9, finalization):** `public/logo.svg` is the owner's SVG (800 x 320, 2.5 : 1). The engine reads its shapes (rects become pixel blocks, paths are filled), so the SVG must have explicit `width`, `height` and `viewBox`, plain paths and rects only, and no background rectangle (the original export had an opaque `#222831` full-size rect, which was removed; the engine now ignores such a rect with a warning, but check new exports anyway). In step 9: confirm this is the final logo, test it in Chrome, Firefox and Safari, and re-check the banner from 320 to 3000 px.
 
 ### Build order and progress
 
@@ -44,7 +44,7 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 |---|-------|-------|--------|
 | 1 | Scaffold, global styles, deploy | `site-shell` | done apart from favicon and Open Graph (deferred to finalization by the owner). Node 26, Vite 8, TypeScript 6.0, ESLint 10, Prettier; folder structure; `index.html`; tokens, base, layout CSS; shared `.wrap`, `.tag`, `.btn`, `.btn--solid`, `src/util/media.ts`; `deploy.yml`. First deploy works at `https://thekiromen.github.io/Personal-Website-V3/` (project site, Vite `base` is `/Personal-Website-V3/`, see "Do not forget"). Content width grows from 1040 px to 1440 px on big screens (`clamp(1040px, 62vw, 1440px)`), owner confirmed it looks good. |
 | 2 | Navbar | `site-shell` | done, owner approved. Static nav in `index.html` (works without JS); the brand is the page `h1`: SVG logo (30 x 75 px, `/logo.svg`), name, `|`, role; text from `site.ts`. Two-line brand (name above role) at 400 px and below; buttons shrink at 360 px and below so all four stay on one row down to 320 px (wireframe said 340 px). Bar height: 57 px desktop, about 99 px at 420 px, about 108 px at 400 px and below. Checked in the dev server at 320, 360, 375, 400, 420 and desktop widths. Not checked: 768 px, keyboard focus and hover visuals, anchor scrolling (sections empty), real phone. Open: current-section highlight (default none). |
-| 3 | Banner | `banner-engine` | working, approach to be reworked in the next session. Built: `src/pixel/` (config, logo, engine), `src/sections/banner.ts`, `banner.css`, tag "01 Playground", hint, density buttons and pixel/FPS readout (owner decision, they ship), logo `public/logo.svg` (owner's SVG, background rect removed). Layout under the banner approved by the owner (centred and stacked at 600 px and below, one button size down to 320 px). Checked in a throttled preview pane (about 2 fps, so timing is not representative): assembly, press and hold, release, 375 px layout. **Next session: the owner sees misaligned pixels that come from sampling the logo from the image (grid sampling of the rasterised SVG); the pixel engine approach will be updated.** Not checked: vanish effect, touch (hold, drag, page scroll), reduced motion, real frame rate, real phone, SVG in Firefox and Safari. Open: fallback look if the logo fails (currently the name drawn as pixels), phone particle budget (starts at 1500). |
+| 3 | Banner | `banner-engine` | working. Built: `src/pixel/` (config, shapes, sampling, logo fallback, engine), `src/sections/banner.ts`, `banner.css`, tag "01 Playground", hint, density buttons and pixel/FPS readout (owner decision, they ship), logo `public/logo.svg` (owner's SVG, background rect removed). Layout under the banner approved by the owner (centred and stacked at 600 px and below, one button size down to 320 px). 2026-12-11: sampling reworked, owner chose reading the SVG shapes (squares become even pixel blocks, grid locked to the logo's lattice) over the image-pixel grid, which made identical squares come out different. Measured in the page from 320 to 3000 px, devicePixelRatio 1 to 2, all densities: no broken squares and exactly mirror symmetric. Checked in a throttled preview pane (about 2 fps, so timing is not representative): assembly, press and hold, release, 375 px layout. Not checked: vanish effect, touch (hold, drag, page scroll), reduced motion, real frame rate, real phone, Firefox and Safari. Open: fallback look if the logo fails (currently the name drawn as pixels), phone particle budget (starts at 1500). |
 | 4 | About | `about-skills` | not started |
 | 5 | Skills | `about-skills` | not started |
 | 6 | Process | `process-picture` | not started |
@@ -120,7 +120,7 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 | `robots.txt` | [DECIDED] allow all | It is only a polite request: spam scrapers ignore it, and neither GitHub Pages nor Porkbun (registrar and DNS only) filters bots. Other bots are not a real risk for a static page. The real protection against email harvesting is the email protection in the `footer-contact` skill. Do not add a CDN or proxy to filter bots unless asked. No `Disallow` entries for AI-training crawlers [DECIDED, skipped]. |
 | Sitemap | [DECIDED] none | One page. |
 
-Hosting rules [DECIDED]: Vite `base` is `/Personal-Website-V3/` for now (project site) and becomes `/` when the custom domain is hooked up (change it in `vite.config.ts` in the same step as adding `public/CNAME`). Always use base-aware asset paths (`import.meta.env.BASE_URL` in TS, relative or Vite-processed paths in HTML and CSS; never a hard-coded leading `/`), because the base changes, and **check the built output** with `vite preview`, not only the dev server. The banner logo image must be same-origin with the page, because the pixel sampler reads its pixels from a canvas (cross-origin images taint the canvas).
+Hosting rules [DECIDED]: Vite `base` is `/Personal-Website-V3/` for now (project site) and becomes `/` when the custom domain is hooked up (change it in `vite.config.ts` in the same step as adding `public/CNAME`). Always use base-aware asset paths (`import.meta.env.BASE_URL` in TS, relative or Vite-processed paths in HTML and CSS; never a hard-coded leading `/`), because the base changes, and **check the built output** with `vite preview`, not only the dev server. The banner logo SVG must be same-origin with the page, because the engine fetches it to read its shapes.
 
 ### Design tokens [DECIDED]
 
@@ -170,7 +170,7 @@ repo-root/
   index.html                    page skeleton, landmarks, meta tags
   package.json, tsconfig.json, vite.config.ts, eslint/prettier config
   .github/workflows/deploy.yml  build, upload artifact, deploy to Pages
-  public/                       favicon set, logo.png (banner logo), og-image, robots.txt, CNAME (later)
+  public/                       favicon set, logo.svg (banner logo), og-image, robots.txt, CNAME (later)
   src/
     main.ts                     bootstraps each section module
     content/site.ts             ALL real text, links, handles, stage texts (single place)
@@ -180,7 +180,7 @@ repo-root/
     sections/
       nav.ts  about.ts  process.ts  footer.ts   (each exports an init function)
     pixel/                      banner engine (framework-free module)
-      engine.ts  config.ts  logo.ts
+      engine.ts  config.ts  shapes.ts  sampling.ts  logo.ts
     process/                    Process picture
       logoShape.ts  stages.ts  renderer.ts
     util/                       media queries, reduced-motion helper, clipboard

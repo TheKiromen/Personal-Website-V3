@@ -13,12 +13,14 @@ export interface LogoRect {
 }
 
 export interface LogoShapes {
-  /** Size from the SVG's width and height attributes; every coordinate below uses these units. */
+  /** SVG canvas size (width and height attributes); every coordinate below uses these units. */
   width: number;
   height: number;
   rects: LogoRect[];
   /** Every non-rect shape, already transformed into the units above. */
   paths: Path2D[];
+  /** Bounding box of everything drawn (the SVG canvas may have empty margins around it). */
+  box: { x: number; y: number; w: number; h: number };
   /**
    * The lattice the squares sit on: their spacing and the centre of one square. Null when the logo has
    * fewer than two squares in a row.
@@ -70,6 +72,24 @@ function measure(svg: SVGSVGElement): LogoShapes | null {
     );
     const rects: LogoRect[] = [];
     const paths: Path2D[] = [];
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    const grow = (m: DOMMatrix, b: DOMRect): void => {
+      for (const [px, py] of [
+        [b.x, b.y],
+        [b.x + b.width, b.y],
+        [b.x, b.y + b.height],
+        [b.x + b.width, b.y + b.height],
+      ]) {
+        const p = m.transformPoint(new DOMPoint(px, py));
+        x0 = Math.min(x0, p.x);
+        y0 = Math.min(y0, p.y);
+        x1 = Math.max(x1, p.x);
+        y1 = Math.max(y1, p.y);
+      }
+    };
     if (svg.querySelector('circle, ellipse, line, polygon, polyline, text, image, use')) {
       warn('logo SVG has shapes other than rect and path; they are ignored');
     }
@@ -100,8 +120,14 @@ function measure(svg: SVGSVGElement): LogoShapes | null {
         p.addPath(new Path2D(d), m);
         paths.push(p);
       }
+      grow(m, el.getBBox());
     });
-    return { width, height, rects, paths, lattice: findLattice(rects) };
+    if (!isFinite(x0)) {
+      warn('logo SVG has no rect or path');
+      return null;
+    }
+    const box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    return { width, height, rects, paths, box, lattice: findLattice(rects) };
   } finally {
     host.remove();
   }
