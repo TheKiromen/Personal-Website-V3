@@ -1,5 +1,8 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
+import './styles/nav.css';
 
-console.info('Pixel portfolio scaffold ready');
+import { initNav } from './sections/nav';
+
+initNav();

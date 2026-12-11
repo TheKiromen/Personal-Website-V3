@@ -20,3 +20,74 @@ main > section.hero {
   margin-top: 0;
   padding-top: 28px;
 }
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Small numbered section tag ("02 About") */
+.tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 1px 8px;
+  border: 1px solid var(--detail);
+  color: var(--detail);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Shared buttons */
+.btn {
+  padding: 9px 18px;
+  border: 1px solid var(--detail);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--highlight);
+  background-color: rgba(0, 173, 181, 0.25);
+}
+
+/* Gradient fill; hover turns into a cyan overlay, text stays dark */
+.btn--solid {
+  border: 0;
+  background: var(--grad);
+  color: #0d1117;
+  font-weight: bold;
+  box-shadow: inset 0 0 0 40px rgba(0, 244, 255, 0);
+  transition:
+    box-shadow 0.2s,
+    color 0.2s;
+}
+
+.btn--solid:hover,
+.btn--solid:focus-visible {
+  background: var(--grad);
+  box-shadow: inset 0 0 0 40px rgba(0, 244, 255, 0.88);
+  color: #0d1117;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 11px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn--solid {
+    transition: none;
+  }
+}

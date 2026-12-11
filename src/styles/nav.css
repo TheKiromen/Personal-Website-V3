@@ -1,0 +1,152 @@
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: rgba(34, 40, 49, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+/* Logo mark: 4 x 3 grid of pixels, reused in the footer */
+.mark {
+  display: grid;
+  grid-template-columns: repeat(4, 5px);
+  gap: 2px;
+}
+
+.mark span {
+  width: 5px;
+  height: 5px;
+  background: var(--detail);
+}
+
+.mark span:nth-child(3n) {
+  background: var(--green);
+}
+
+.mark span.off {
+  background: transparent;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* li stretch keeps the borderless Contact button as tall as the bordered ones at any zoom */
+.nav li {
+  display: flex;
+}
+
+.nav li a {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid var(--detail);
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.nav li a:hover,
+.nav li a:focus-visible {
+  border-color: var(--highlight);
+  background-color: rgba(0, 173, 181, 0.25);
+}
+
+.nav li:last-child a {
+  padding: 6px 15px;
+  border: 0;
+  background: var(--grad);
+  color: #0d1117;
+  font-weight: bold;
+  box-shadow: inset 0 0 0 40px rgba(0, 244, 255, 0);
+  transition:
+    box-shadow 0.2s,
+    color 0.2s;
+}
+
+.nav li:last-child a:hover,
+.nav li:last-child a:focus-visible {
+  background: var(--grad);
+  box-shadow: inset 0 0 0 40px rgba(0, 244, 255, 0.88);
+  color: #0d1117;
+}
+
+@media (max-width: 480px) {
+  .nav .wrap {
+    padding: 10px 0;
+  }
+
+  .brand {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .nav ul {
+    gap: 5px;
+  }
+
+  .nav li a {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .nav li:last-child a {
+    padding: 6px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav li a,
+  .nav li:last-child a {
+    transition: none;
+  }
+}
+
+/* The h1 wraps the brand link; reset the heading look so it matches the plain link */
+.brand-title {
+  font: inherit;
+}
+
+.brand-sep,
+.brand-role {
+  color: var(--muted);
+  font-weight: normal;
+  letter-spacing: 0.04em;
+}
+
+.brand-sep {
+  margin: 0 4px;
+}

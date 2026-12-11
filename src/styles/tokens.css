@@ -8,4 +8,13 @@
   --muted: rgba(238, 238, 238, 0.58);
   --line: rgba(238, 238, 238, 0.22);
   --font: Verdana, sans-serif;
+  --grad: linear-gradient(
+    90deg,
+    rgb(0, 177, 155) 0%,
+    rgb(0, 179, 138) 20%,
+    rgb(0, 182, 118) 40%,
+    rgb(0, 186, 95) 60%,
+    rgb(0, 190, 70) 80%,
+    rgb(0, 194, 42) 100%
+  );
 }

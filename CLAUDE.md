@@ -31,14 +31,18 @@ Before working on an area, load its skill (use the Skill tool or `/skill-name`).
 | `footer-contact` | `.claude/skills/footer-contact/SKILL.md` | Footer and contact links | Footer band, link rows, hover and touch pixel effects, copy button, email scraper protection. |
 | `page-review` | `.claude/skills/page-review/SKILL.md` | Whole-page consistency check | Read-only checklist for looking at all pieces together (anchors, headings, spacing, tokens, motion, placeholders). Run when asked, or after a piece that changed shared things. |
 
+### Do not forget
+
+- **Custom domain switch (step 9):** when `dkrucze.com` goes live, in one step: add `public/CNAME` containing `dkrucze.com`, change `base` in `vite.config.ts` from `/Personal-Website-V3/` back to `/`, set the DNS records at Porkbun (apex plus `www` CNAME), enable "Enforce HTTPS" in Pages settings, and check both `dkrucze.com` and `www.dkrucze.com`. If `base` is not changed, the site loads without CSS and JS.
+
 ### Build order and progress
 
 Work piece by piece in this order. Update the status here when a piece is done, with what was verified and what was not.
 
 | # | Piece | Skill | Status |
 |---|-------|-------|--------|
-| 1 | Scaffold, global styles, deploy | `site-shell` | in progress. Done: project config (Node 26, Vite 8, TypeScript 6.0, ESLint 10, Prettier), folder structure, minimal skeleton `index.html`, tokens/base/layout CSS, `deploy.yml`; lint, build and `vite preview` pass locally. Not done: shared buttons and section tag CSS, `src/util` helpers, favicon, Open Graph tags, first real deploy to Pages (owner sets Pages source to GitHub Actions and pushes). |
-| 2 | Navbar | `site-shell` | not started |
+| 1 | Scaffold, global styles, deploy | `site-shell` | in progress. Done: project config (Node 26, Vite 8, TypeScript 6.0, ESLint 10, Prettier), folder structure, minimal skeleton `index.html`, tokens/base/layout CSS, `deploy.yml`; lint, build and `vite preview` pass locally. First deploy to Pages works at `https://thekiromen.github.io/Personal-Website-V3/` (dark empty skeleton, owner confirmed). Shared `.wrap`, `.tag`, `.btn`, `.btn--solid`, `--grad` and `src/util/media.ts` helpers added (lint and build pass; not yet seen in a browser because no markup uses them). Not done, deferred to finalization by the owner: favicon, Open Graph tags. |
+| 2 | Navbar | `site-shell` | built: static nav in `index.html` (works without JS), `nav.css`, `src/sections/nav.ts` fills the brand text from `site.ts` (placeholder `[Name]`). Checked in the dev server at 320, 375 and 1280 px: no horizontal scroll, all four buttons equal height and on one row. The brand wraps above the buttons at 320 and 375 px (allowed, bar is 88 px tall there). Not checked: 768 px, keyboard focus and hover visually, anchor scrolling (sections are empty), real phone. h1 decided: visible name and role in the navbar (see cross-cutting items). Open: current-section highlight (default none). At 320 px the bar is about 107 px tall. |
 | 3 | Banner | `banner-engine` | not started |
 | 4 | About | `about-skills` | not started |
 | 5 | Skills | `about-skills` | not started |
@@ -83,11 +87,8 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 ### Cross-cutting open items
 
 - Banner tag wording [OPEN: pick the word]. "01 Banner" must be renamed to something that describes the interactive pixel logo, not a generic "Home" or "Intro", for example Pixels, Playground, Interact or Play. Ask when building the banner. If the `h1` ends up in the navbar, rename then.
-- Page `h1` [OPEN, decide by trying it while building the navbar and the banner]: the content is "Name + Role" [DECIDED], but the role wording is not chosen (for example Software Developer, or something more specific) and the owner wants to try options and pick the best fit. Two placements to compare:
-  1. In the navbar, as the brand text next to the logo mark (visible). Check that it fits: at 320 px the brand may wrap onto its own row above the buttons, which is allowed, but it must not make the sticky bar too tall. A heading inside `<nav>` is valid HTML.
-  2. Visually hidden inside the banner section, with the same text also used as the visible fallback if the logo image fails to load.
-  Whichever is picked, there must be exactly one `h1`, and the nav and banner tags must not duplicate it.
-- Page title and description [DECIDED, placeholders until the real name is given]. Title: `[Name] | Software Engineer`. Description: `Hi, I'm [Name], a software engineer. Here's what I work with, how I approach design, and how to get in touch.` The role word "Software Engineer" is also the leading candidate for the `h1` role wording (still to be confirmed there).
+- Page `h1` [DECIDED]: in the navbar, wrapping the brand link: logo mark, then name, a muted `|` separator (aria-hidden) and the role "Software Engineer" (muted, regular weight), all visible. The wording is in `src/content/site.ts`. There is no second `h1` in the banner. At 320 px the brand wraps onto two lines and the bar is about 107 px tall, at 375 px it is 88 px (see Navbar status). Banner tag "01 Banner" can be renamed freely (it no longer has to avoid duplicating an `h1`).
+- Page title and description [DECIDED, `[Name]` is filled in from `src/content/site.ts` and `index.html`]. Title: `[Name] | Software Engineer`. Description: `Hi, I'm [Name], a software engineer. Here's what I work with, how I approach design, and how to get in touch.`
 - Open Graph and Twitter card, share image [OPEN, discuss and do before finalization].
 - Favicon [DEFAULT, may change]: derived from the 4 x 3 logo mark; ask again before finalizing.
 - Custom 404 page and licence [OPEN, decide before finalization].
