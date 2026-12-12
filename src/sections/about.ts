@@ -1,5 +1,6 @@
 import { site } from '../content/site';
 import { prefersReducedMotion } from '../util/media';
+import { initPortrait } from './portrait';
 
 /** About is static HTML (readable without JS); this fills the text from content. */
 export function initAbout(): void {
@@ -24,10 +25,12 @@ export function initAbout(): void {
       }),
     );
   }
-  document.querySelector('.portrait')?.setAttribute('alt', a.portraitAlt);
+  document.querySelector('.portrait img')?.setAttribute('alt', a.portraitAlt);
 
   const figure = document.querySelector<HTMLElement>('[data-about="years"]');
   if (figure) countUp(figure, a.years);
+
+  initPortrait();
 }
 
 /** Counts from 0 to the target once, when the figure first scrolls into view. */
