@@ -5,10 +5,11 @@
   align-items: stretch;
 }
 
-/* Neutral placeholder until the real photo exists */
 .portrait {
   align-self: start;
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 9 / 16;
   background: linear-gradient(180deg, rgba(0, 173, 181, 0.18), rgba(0, 173, 181, 0.04));
   border: 1px solid var(--line);
@@ -25,6 +26,17 @@
 .rows > .btn {
   align-self: flex-start;
   padding: 10px 19px;
+}
+
+/* Gradient across the text itself, not the whole column */
+.about-headline {
+  width: fit-content;
+  background: var(--grad);
+  /* Stretched past the text so the green end is cut off and it stays mostly teal */
+  background-size: 175% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .row {
@@ -51,15 +63,22 @@
   color: var(--detail);
 }
 
+.years {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .years b {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
   font-size: 34px;
   line-height: 1.1;
   color: var(--detail);
 }
 
 .years small {
-  color: var(--muted);
-  font-size: 11px;
+  font-size: inherit;
 }
 
 .interests {

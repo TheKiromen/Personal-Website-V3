@@ -11,16 +11,24 @@ export const site = {
     canvasLabel: 'Interactive pixel logo. Press and hold to attract the pixels.',
     hint: 'Press and hold to attract the pixels',
   },
-  /** PLACEHOLDER copy, replace with the real text. */
   about: {
     headline: 'Assembling software, piece by piece',
     whatIDo:
-      'Placeholder: a short paragraph about what I build and the kind of problems I enjoy solving.',
+      "I mostly work on backend systems and software architecture, with a bit of DevOps. Sometimes I'm the one talking to clients and turning their needs into requirements we can actually build.",
     howIWork:
-      'Placeholder: a short paragraph about how I approach a task, from first question to shipped result.',
-    years: 5,
+      "I look at how the pieces fit together before changing one. I ask questions, share my thinking early and pick what fits the job over what's fashionable. Once a problem is mine, I see it through.",
+    /** The only place to edit the figure: the page and the count-up both read it. Shown as "4+". */
+    years: 4,
     yearsCaption: 'years building software',
-    interests: ['Hobby one', 'Hobby two', 'Interest one', 'Interest two'],
-    portraitAlt: 'Placeholder portrait photo',
+    interests: [
+      'Cooking',
+      'Fantasy books',
+      '3D printing',
+      'Games',
+      'Engineering',
+      'Popular science',
+    ],
+    /** PLACEHOLDER, replace together with src/assets/portrait.png. */
+    portraitAlt: 'Placeholder silhouette for a full-body portrait of Dominik Kruczek',
   },
 } as const;

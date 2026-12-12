@@ -33,10 +33,10 @@ Responsiveness
 Behaviour
 
 - Button hover and focus: cyan overlay (see shared button). Reduced motion: no transition.
-- [DECIDED, will be built, not fully prototyped] The years figure counting up once when it scrolls into view. Build it after the plain section works, iteratively: first simple version, show it, refine with the owner. Final static value must be in the HTML so it reads without JS and with reduced motion.
+- [DECIDED, built] The years figure counts from 0 up to the number once, when fully in view. `about.years` in `site.ts` is the only place to edit: `vite.config.ts` puts it into the static HTML (`%ABOUT_YEARS%`, so it reads without JS) and `about.ts` counts to it, with a duration that scales with the number (capped at 1.8 s). Reduced motion: the final value, no counting.
 - [DECIDED, will be built, not fully prototyped] The portrait resolving from pixel noise: see the `portrait-pixel-noise` skill.
 
-Open: [OPEN] all copy, the photo, the years figure, hobby and interest list.
+Content: years 4+, interests Fantasy books, Cooking, 3D printing; headline text kept. Headline colour [DECIDED]: the whole headline in `--grad`, stretched (`background-size: 175%`) so the green end stays off the text. Experience caption sits beside the figure, vertically centred, in body text size and colour (the small muted caption was easy to miss); if the row still does not work, the owner is fine with dropping it. Interests order: Cooking first, then Fantasy books, 3D printing, Games, Engineering (civil, steel machining), Popular science. The hobbies row label is "Outside work" [DECIDED, replaces "Off the keyboard"]. "How I work" is about approach and problem solving, not a list of process steps (the Process section covers those). The owner works mostly on backend and architecture, some DevOps, client requirements, frontend rarely; copy must reflect that. "What I do" and "How I work" copy approved by the owner. [OPEN] the real photo (placeholder is `src/assets/portrait.png`).
 
 Copy idea saved by the owner [DECIDED to keep, placement open]: "Assembling software, piece by piece" as a possible About headline or line.
 
