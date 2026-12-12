@@ -13,7 +13,6 @@
 
 main > section {
   margin-top: 56px;
-  scroll-margin-top: 70px;
 }
 
 main > section.hero {
@@ -36,6 +35,24 @@ main > section.hero {
   color: var(--detail);
   font-size: 10px;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Section heading (Skills, Process) */
+.section-title {
+  margin-bottom: 16px;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+/* Small teal label (About rows, Skills layers) */
+.row-label {
+  margin: 0;
+  color: var(--detail);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 

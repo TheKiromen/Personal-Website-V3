@@ -17,7 +17,7 @@ Goal: an empty but real page skeleton with all styles hooked up, deployable, bef
 4. Styles: import `tokens.css`, then `base.css`, then `layout.css`, then one CSS file per section (imported from `main.ts` or per section module).
    - `base.css`: `* { box-sizing: border-box }`, margin reset for `h1, h2, h3, p`, `img { max-width: 100% }`, `[hidden] { display: none !important }`, body font and colours, `a { color: inherit }`, focus-visible ring, `color-scheme: dark`.
    - Body horizontal padding is `max(16px, env(safe-area-inset-left/right))` so content clears notches.
-   - `layout.css`: `.wrap { max-width: clamp(1040px, 62vw, 1440px); margin: 0 auto }` (the wireframe's fixed 1040px was widened on big screens at the owner's request; check banner height and About line length at 1440px); sections have `margin-top: 56px` and `scroll-margin-top: 70px` (clears the sticky nav); the first section (banner) has `margin-top: 0; padding-top: 28px`; the footer is full-bleed (see the `footer-contact` skill).
+   - `layout.css`: `.wrap { max-width: clamp(1040px, 62vw, 1440px); margin: 0 auto }` (the wireframe's fixed 1040px was widened on big screens at the owner's request; check banner height and About line length at 1440px); sections have `margin-top: 56px`; anchor jumps clear the sticky nav through `scroll-padding-top` on `html` (in `nav.css`: `--nav-height` plus 13 px; `nav.ts` measures the bar, which wraps to 57 to 108 px, and CSS values are the no-JS fallback; do not add per-section `scroll-margin-top`, it would add up); the first section (banner) has `margin-top: 0; padding-top: 28px`; the footer is full-bleed (see the `footer-contact` skill).
    - The small section tag component: `display:inline-block; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--detail); border:1px solid var(--detail); padding:1px 8px; margin-bottom:14px`.
    - Smooth scrolling only under `prefers-reduced-motion: no-preference`.
    - Shared button styles live here too: `.btn` base (Verdana, 12px, letter-spacing .06em, 1px teal border) and a `.btn--solid` variant (gradient fill, dark text, no border, hover turns into a cyan overlay at 88% via `inset box-shadow`, text stays `#0d1117`).
@@ -46,7 +46,7 @@ Content and behaviour
   - Contact: the gradient fill (`--grad`), no border, bold dark text, padding 6 x 15 px. Hover and focus: cyan overlay at 88%, text stays dark. It must stay exactly as tall as the bordered buttons at any zoom (make the `li` items flex and stretch).
 - Sticky at the top with `position: sticky; top: env(safe-area-inset-top)`, `z-index: 20`, background `rgba(34,40,49,.92)` with `backdrop-filter: blur(6px)`, 1 px bottom border in `--line`.
 - Inner wrapper uses the page `.wrap`, flex, space-between, 16 px gap, vertical padding 12 px (10 px at 480 px and below), allowed to wrap.
-- Clicking a button smooth-scrolls to the section (native anchor scroll plus the `scroll-margin-top` from step 1). Keep real `<a href="#...">` links so it works without JS.
+- Clicking a button smooth-scrolls to the section (native anchor scroll plus the `scroll-padding-top` from step 1). Keep real `<a href="#...">` links so it works without JS.
 
 Responsiveness
 

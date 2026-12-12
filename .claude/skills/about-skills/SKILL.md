@@ -63,6 +63,8 @@ Responsiveness
 
 - At 480 px and below each layer stacks (label above chips). The "Across every layer" list reflows to one column automatically.
 
-Open: [OPEN] real chip lists, which are "main", sub-labels, the four cross-cutting items and their descriptions. The wireframe uses placeholder words.
+Implementation (layout built 2026-12-12, content is the wireframe's placeholders): all text is in `site.skills` in `site.ts` (per layer `main` and `other` chip lists). `src/sections/skills-html.ts` turns it into static HTML at build time (the `<!-- skills -->` marker in `index.html`, replaced by `vite.config.ts`), so the section needs no script. Layer names are `h3`, chips are list items, main chips also carry a hidden "(main skill)" for screen readers. The four background strengths are set by `nth-child`, so a fifth layer would need its own.
+
+Open: [OPEN] real chip lists, which are "main", sub-labels, the four cross-cutting items and their descriptions.
 
 Done when: the stack, fade, main-chip style and hover match the wireframe, and there is no horizontal scroll at 320 px.

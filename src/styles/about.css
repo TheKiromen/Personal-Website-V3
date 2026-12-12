@@ -76,14 +76,6 @@
   margin: 0;
 }
 
-.row-label {
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--detail);
-}
-
 .years {
   display: flex;
   align-items: center;

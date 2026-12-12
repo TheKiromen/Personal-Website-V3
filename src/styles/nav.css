@@ -1,3 +1,16 @@
+/* Jumps to an anchor stop below the sticky bar. nav.ts keeps --nav-height exact;
+   these values are the fallback without JS (one row, and wrapped on phones). */
+html {
+  --nav-height: 57px;
+  scroll-padding-top: calc(var(--nav-height) + 13px + env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 600px) {
+  html {
+    --nav-height: 108px;
+  }
+}
+
 .nav {
   position: sticky;
   top: env(safe-area-inset-top, 0px);

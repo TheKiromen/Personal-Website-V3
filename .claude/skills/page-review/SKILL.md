@@ -11,7 +11,7 @@ Read `CLAUDE.md` first. Run the page (dev server and `vite preview`) and check a
 
 ## Checklist
 
-1. **Anchors and structure:** every nav link and the "Contact links" button hit an existing id (`#about`, `#skills`, `#how`, `#links`, `#top`); sections are in the order from `CLAUDE.md`; `scroll-margin-top` clears the sticky nav everywhere.
+1. **Anchors and structure:** every nav link and the "Contact links" button hit an existing id (`#about`, `#skills`, `#how`, `#links`, `#top`); sections are in the order from `CLAUDE.md`; anchor jumps clear the sticky nav everywhere.
 2. **Headings and landmarks:** exactly one `h1`; `h2` per section; no skipped levels; one `nav`, one `main`, one `footer`; the skip link works.
 3. **Consistency:** section tag style and numbering ("02 About", "03 Skills", "04 Process" and the renamed banner tag), vertical rhythm between sections (56 px), text sizes (14/13 px body, 20 px `h2`), button styles (`.btn`, `.btn--solid`), chip styles, and borders all come from shared CSS, not copies. Colours only from `tokens.css`; no hard-coded duplicates of the gradient.
 4. **Responsive:** no horizontal scroll at 320 px; the breakpoints in `CLAUDE.md` all behave; nothing wraps awkwardly in the nav; tap targets are comfortable.
