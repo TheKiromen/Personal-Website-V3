@@ -30,7 +30,8 @@ Code lives in `src/process/` (`logoShape.ts`, `stages.ts`, `renderer.ts`).
   3. **Build:** gradient pixels pop in at random, first oversized and cyan, then settling into their colour. The seven bug spots pop in red.
   4. **Test:** the red bugs glint twice (white flash, grow, red halo), then each wobbles, shrinks away and leaves an empty tile; a new gradient pixel grows with an expanding green ring.
   5. **Ship:** a diagonal white shine sweeps across the logo, then the whole logo lights up with a soft glow.
-- The first stage plays when the section scrolls into view. Clicking a stage replays that stage from its start. Pause drawing when off screen. With reduced motion, show each stage's finished picture with no animation.
+- [DECIDED, overrides the wireframe] The first stage starts when the picture and rail together are on screen below the navbar (95%, `START_SHARE`; on screens too short for both, when they fill it; the grid is empty until then), and keeps advancing while at least half is visible, and the stages play through once by themselves, each starting as soon as the previous animation ends (`ADVANCE_DELAY_MS` in `process.ts`), stopping at Ship. Picking a tab, or keyboard focus on the rail, ends this for good; otherwise it waits; with reduced motion there is none. The card is not announced (`aria-live="off"`) while it advances by itself. This is also how visitors see that the tabs do something (a pulsing hint and a "Next stage" button were tried and rejected). Tabs get a light hover background with a mouse.
+- Clicking a stage replays that stage from its start. Pause drawing when off screen. With reduced motion, show each stage's finished picture with no animation.
 
 ## Rail (the picture's bottom edge)
 
@@ -42,7 +43,7 @@ Code lives in `src/process/` (`logoShape.ts`, `stages.ts`, `renderer.ts`).
 
 ## Card
 
-- Below the rail, separated by a 1 px line, 16 px padding. A 3 px vertical gradient line on its left, a small spaced caption "STAGE n OF 5", the title "n · Name" with the number in teal, and the description. Text fades in (0.35 s) when the stage changes. It is an `aria-live="polite"` region. No "what I avoid" line.
+- Below the rail, separated by a 1 px line, 16 px padding. A 3 px vertical gradient line on its left, the title "n · Name" with the number in teal, and the description. Text fades in (0.35 s) when the stage changes. It is an `aria-live="polite"` region. [DECIDED, overrides the wireframe] The title and description grow a little with the screen (title 16 to 17 px, description 14 to 15 px), kept below the 20 px section heading; 17 px text was tried and was too big. [DECIDED] Its height follows the content, so it differs between stages (a fixed height was tried and rejected because of the empty space). No "what I avoid" line.
 
 ## Accessibility
 
@@ -50,9 +51,8 @@ The canvas gets an accessible name; the tabs are real `<button>`s with `aria-cur
 
 ## Open
 
-- [OPEN] Something that shows the user the stage tabs can be clicked (owner asked; the animations themselves are approved).
 
-- [DECIDED for now] Stage texts are the wireframe's (`src/content/site.ts`). [OPEN] Whether they are final.
+- [DECIDED] Stage texts are written and approved by the owner (`src/content/site.ts`), in the owner's first person; do not reword without asking.
 - [OPEN] A second look on a real phone and tablet (the rail was only checked in an emulator at 375 and 320 px).
 
 ## Done when

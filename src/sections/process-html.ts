@@ -21,14 +21,15 @@ export function processHtml(): string {
 <h2 class="section-title text-grad">${escape(title)}</h2>
 <ol class="process-fallback">${list.join('')}</ol>
 <div class="process" hidden>
+<div class="process-view">
 <canvas class="process-canvas" role="img" aria-label="${escape(canvasLabel)}"></canvas>
 <div class="process-rail">
 <div class="process-wash"></div><div class="process-track"></div><div class="process-fill"></div><div class="process-pointer"></div>
 ${tabs.join('')}
 </div>
+</div>
 <div class="process-card" aria-live="polite">
 <div class="process-stage">
-<div class="process-caption"></div>
 <h3 class="process-title"><span class="process-number"></span> · <span class="process-heading"></span></h3>
 <p class="process-text"></p>
 </div>

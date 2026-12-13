@@ -100,23 +100,23 @@ export const site = {
     stages: [
       {
         name: 'Understand',
-        text: 'Ask until the real problem is clear: who uses it, what hurts today, what done looks like.',
+        text: "I ask a lot of questions at the start. What people ask for and what they need aren't always the same thing.",
       },
       {
         name: 'Plan',
-        text: 'Break it into small shippable pieces and agree what to leave out for now.',
+        text: "I work out how the pieces fit together and split the job into small steps. From there it's much easier to set priorities and realistic deadlines.",
       },
       {
         name: 'Build',
-        text: 'Simple first, readable always. Review early so surprises stay small.',
+        text: "I build in small pieces and ask for reviews early, while things are still easy to change. I add logs and traces along the way, so I'm not left guessing when something breaks.",
       },
       {
         name: 'Test',
-        text: 'Automated checks for what must never break, real users for what feels wrong.',
+        text: "I write tests around behaviour, meaning what the system should do and not how it's built. That way I can change the inside without breaking them.",
       },
       {
         name: 'Ship',
-        text: 'Small releases, monitored, easy to roll back. Then listen and iterate.',
+        text: 'I release in small, automated steps that are easy to roll back. Then I watch how it behaves and fix what needs fixing.',
       },
     ],
   },

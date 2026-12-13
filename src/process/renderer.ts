@@ -13,14 +13,19 @@ export interface ProcessPicture {
   play: (stage: number) => void;
 }
 
-export function createPicture(canvas: HTMLCanvasElement): ProcessPicture | undefined {
+/** onFinished is called once each time a stage's animation reaches its end. */
+export function createPicture(
+  canvas: HTMLCanvasElement,
+  onFinished: () => void,
+): ProcessPicture | undefined {
   const ctx = canvas.getContext('2d');
   if (!ctx) return undefined;
 
   const shape = createLogoShape();
   const stages = createStages(ctx, shape);
   let current = 0;
-  let startedAt: number | undefined; // unset until first seen or chosen
+  let startedAt: number | undefined; // unset until the first play; the grid stays empty
+  let finished = false;
   let visible = false;
   let frame = 0;
 
@@ -45,9 +50,15 @@ export function createPicture(canvas: HTMLCanvasElement): ProcessPicture | undef
     frame = 0;
     if (!visible) return;
     const { duration } = stages[current]!;
-    const t = prefersReducedMotion() ? duration : performance.now() / 1000 - (startedAt ?? 0);
+    let t = startedAt === undefined ? 0 : performance.now() / 1000 - startedAt;
+    if (prefersReducedMotion()) t = duration;
     draw(t);
-    if (t < duration) frame = requestAnimationFrame(tick);
+    if (t >= duration) {
+      if (!finished) onFinished();
+      finished = true;
+    } else if (startedAt !== undefined) {
+      frame = requestAnimationFrame(tick);
+    }
   };
 
   const kick = (): void => {
@@ -69,7 +80,6 @@ export function createPicture(canvas: HTMLCanvasElement): ProcessPicture | undef
   new ResizeObserver(fit).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? false;
-    if (visible) startedAt ??= performance.now() / 1000;
     kick();
   }).observe(canvas);
 
@@ -77,6 +87,7 @@ export function createPicture(canvas: HTMLCanvasElement): ProcessPicture | undef
     play(stage) {
       current = stage;
       startedAt = performance.now() / 1000;
+      finished = false;
       kick();
     },
   };

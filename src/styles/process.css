@@ -101,6 +101,12 @@
   color: var(--detail);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .process-rail button:hover {
+    background: rgba(0, 244, 255, 0.12);
+  }
+}
+
 /* Current stage: cyan number and name, unlike passed stages (teal number, white name) */
 .process-rail button.is-current,
 .process-rail button.is-current small {
@@ -108,26 +114,19 @@
 }
 
 .process-card {
-  padding: 16px;
+  padding: clamp(20px, 3vw, 28px);
   border-top: 1px solid var(--line);
 }
 
 .process-stage {
-  padding: 2px 0 2px 14px;
+  padding: 4px 0 4px clamp(14px, 2vw, 18px);
   border-left: 3px solid;
   border-image: linear-gradient(180deg, var(--detail) 0%, 65%, var(--green) 100%) 1;
 }
 
-.process-caption {
-  margin-bottom: 6px;
-  color: var(--detail);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-}
-
 .process-title {
-  margin-bottom: 6px;
-  font-size: 18px;
+  margin-bottom: 10px;
+  font-size: clamp(16px, 1vw + 9px, 17px);
 }
 
 .process-number {
@@ -136,7 +135,7 @@
 
 .process-text {
   color: #c9ced4;
-  font-size: 14px;
+  font-size: clamp(14px, 0.5vw + 10px, 15px);
   line-height: 1.55;
 }
 
