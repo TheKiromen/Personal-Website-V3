@@ -46,18 +46,10 @@
   padding: 10px 19px;
 }
 
-/* Gradient across the text itself, not the whole column */
 .about-headline {
-  width: fit-content;
   margin-bottom: 14px;
   /* Eases down just before it would wrap in the two-column layout */
   font-size: clamp(18px, calc((100vw - 320px) / 22), 20px);
-  background: var(--grad);
-  /* Stretched past the text so the green end is cut off and it stays mostly teal */
-  background-size: 175% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .row {

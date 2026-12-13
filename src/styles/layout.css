@@ -46,6 +46,17 @@ main > section.hero {
   text-wrap: balance;
 }
 
+/* Gradient across the text itself, not the whole column (About and Skills headings) */
+.text-grad {
+  width: fit-content;
+  background: var(--grad);
+  /* Stretched past the text so the green end is cut off and it stays mostly teal */
+  background-size: 175% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Small teal label (About rows, Skills layers) */
 .row-label {
   margin: 0;

@@ -44,14 +44,14 @@ Done when: the layout matches at 1280, 768 and 375 px, the text column aligns wi
 
 ## Step 5: Skills (03)
 
-What it is: a "stack" of four layers, each with the skills used there, then a block of skills that apply to every layer. Reference: `#skills`, `.stack`, `.layer`, `.across`.
+What it is: a "stack" of six layers (owner's own layers, replacing the wireframe's; see below), each with the skills used there, then a block of skills that apply to every layer. Reference: `#skills`, `.stack`, `.layer`, `.across`.
 
 Layout
 
-- Section tag "03 Skills", `h2` "From screen to server" with 16 px below.
-- Stack: a grid of four layers with 6 px gaps. In order: **Interface** (what people see), **Services** (logic and APIs), **Data** (storage), **Delivery** (ship and run). Each layer: 1 px `--line` border, 16 px padding, grid with a 170 px label column (label uses the small teal uppercase style plus a 11 px muted sub-label) and a chip area; the background is teal at 20%, 15%, 10%, 5% from the top layer to the bottom one, so the stack fades out.
+- Section tag "03 Skills", `h2` "My toolbox" [DECIDED, kept although it repeats the tag] with 16 px below, in the same gradient as the About headline (shared `.text-grad` in `layout.css`).
+- Stack: a grid of six layers with 6 px gaps. In order [DECIDED 2026-12-13]: **Services** (logic and APIs), **Messaging** (events and streams), **Data** (storage), **Testing** (check it works), **Delivery** (ship and run), **Observability** (logs, traces, metrics). The wireframe's Interface layer was dropped (the owner rarely does frontend). Each layer: 1 px `--line` border, 16 px padding, grid with a 170 px label column (label uses the small teal uppercase style plus a 11 px muted sub-label) and a chip area; the background is teal at 20%, 17%, 14%, 11%, 8%, 5% from the top layer to the bottom one, so the stack fades out.
 - Chips: 12 px text, 1 px `--line` border, padding 6 x 12 px, `--primary` background, wrapped with 8 px gap. **Main skills** (daily drivers) get a quiet teal border (`rgba(0,173,181,.7)`) and a 2 px teal inset underline. Do not use a gradient fill (it looked like the Contact button).
-- Below the stack: "Across every layer" (small teal label) with a top border and 24 px margin above. A list laid out as `repeat(auto-fit, minmax(200px, 1fr))` with 16 x 24 px gaps; each item has a 2 px teal left edge (55%), 12 px left padding, a bold title and a muted one-line description. Items: Planning, Architecture, Design, Communication.
+- Below the stack: "Across every layer" (small teal label) with a top border and 24 px margin above. A list laid out as `repeat(auto-fit, minmax(200px, 1fr))` with 16 x 24 px gaps; each item has a 2 px teal left edge (55%), 12 px left padding, a bold title and a muted one-line description. Items [DECIDED 2026-12-13]: Architecture, Quality (behaviour-driven tests), Planning, Communication, one-word titles. Quality replaces the wireframe's Design; do not claim TDD, the owner rarely does real test-first work. Testing tools are their own layer.
 
 Behaviour
 
@@ -63,8 +63,8 @@ Responsiveness
 
 - At 480 px and below each layer stacks (label above chips). The "Across every layer" list reflows to one column automatically.
 
-Implementation (layout built 2026-12-12, content is the wireframe's placeholders): all text is in `site.skills` in `site.ts` (per layer `main` and `other` chip lists). `src/sections/skills-html.ts` turns it into static HTML at build time (the `<!-- skills -->` marker in `index.html`, replaced by `vite.config.ts`), so the section needs no script. Layer names are `h3`, chips are list items, main chips also carry a hidden "(main skill)" for screen readers. The four background strengths are set by `nth-child`, so a fifth layer would need its own.
+Implementation (layout built 2026-12-12, content is the wireframe's placeholders): all text is in `site.skills` in `site.ts` (per layer `main` and `other` chip lists). `src/sections/skills-html.ts` turns it into static HTML at build time (the `<!-- skills -->` marker in `index.html`, replaced by `vite.config.ts`), so the section needs no script. Layer names are `h3`, chips are list items, main chips also carry a hidden "(main skill)" for screen readers. The four background strengths are set by `nth-child`, so a seventh layer would need its own.
 
-Open: [OPEN] real chip lists, which are "main", sub-labels, the four cross-cutting items and their descriptions.
+Content [DECIDED 2026-12-13, to be fine-tuned]: chip lists are in `site.ts`, taken from the owner's profile and corrections; no frontend basics or general entries. Main chips [DECIDED]: C#, .NET, EF Core (kept in Services, as it is how code reaches the data), Kafka, PostgreSQL, xUnit, NSubstitute, Docker, GitHub Actions, OpenTelemetry, Serilog. The metrics store is Mimir. Azure Service Bus, Event Grid and Event Hubs share the one chip "Azure messaging". Left out on purpose: REST (a convention), Nginx, Traefik and SonarQube (only surface use), Linux (dropped by the owner). Quality wording approved. [OPEN] final fine-tuning.
 
 Done when: the stack, fade, main-chip style and hover match the wireframe, and there is no horizontal scroll at 320 px.
