@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { site } from './src/content/site.ts';
 import { skillsHtml } from './src/sections/skills-html.ts';
+import { processHtml } from './src/sections/process-html.ts';
 
 // Project site at https://thekiromen.github.io/Personal-Website-V3/.
 // Switch to '/' when the custom domain (public/CNAME) goes live.
@@ -13,7 +14,8 @@ export default defineConfig({
       transformIndexHtml: (html) =>
         html
           .replaceAll('%ABOUT_YEARS%', String(site.about.years))
-          .replace('<!-- skills -->', skillsHtml),
+          .replace('<!-- skills -->', skillsHtml)
+          .replace('<!-- process -->', processHtml),
     },
   ],
 });

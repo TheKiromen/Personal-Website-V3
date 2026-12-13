@@ -11,7 +11,8 @@ Reference: `#how`, the `.hw-*` CSS and the "04 Process" IIFE in `reference/wiref
 
 ## Structure
 
-- Section tag "04 Process", `h2` "From problem to production".
+- Section tag "04 Process", `h2` "From problem to production". [DECIDED, overrides the wireframe] The heading uses the shared gradient text (`.section-title.text-grad`), like About and Skills.
+- Built: the markup is generated at build time (`src/sections/process-html.ts`, content in `site.ts` `process`), script in `src/sections/process.ts`, styles in `src/styles/process.css`. Without JS the stages show as a plain list, which the script removes.
 - One frame (1 px `--line` border, background `rgba(57,62,70,.25)`) containing, top to bottom: the picture canvas, the stage rail, the text card.
 
 ## Picture (canvas, no DOM cells)
@@ -37,7 +38,7 @@ Code lives in `src/process/` (`logoShape.ts`, `stages.ts`, `renderer.ts`).
 - One bar (4 px) with the page gradient stretched over the full width, revealed with a clip animation (0.6 s) up to the end of the current stage; the track behind it is `--secondary`.
 - A small cyan pointer under the current tab slides between tabs (0.6 s).
 - A soft wash sits behind the current tab: the slice of the bar's gradient under that tab, fading upward (opacity 45%, vertical mask), moving with the pointer.
-- At 800 px and below: the current tab grows to 2.2 times the width and shows its name; the other four shrink to just their number. Bar, pointer and wash follow those widths. If this ever fails on a real phone, fall back to a vertical rail there.
+- At 800 px and below: the current tab grows to 2.2 times the width and shows its name; the other four shrink to just their number. Bar, pointer and wash follow those widths. [DECIDED, overrides the wireframe] On these widths the text is smaller than in the wireframe (number 13 to 15 px, name 12 to 14 px, less padding; rail about 63 to 68 px tall), because the owner found the tabs too big beside the shrunken picture. If this ever fails on a real phone, fall back to a vertical rail there.
 
 ## Card
 
@@ -49,7 +50,9 @@ The canvas gets an accessible name; the tabs are real `<button>`s with `aria-cur
 
 ## Open
 
-- [OPEN] Real stage texts (all five are placeholders; they live in `src/content/site.ts`).
+- [OPEN] Something that shows the user the stage tabs can be clicked (owner asked; the animations themselves are approved).
+
+- [DECIDED for now] Stage texts are the wireframe's (`src/content/site.ts`). [OPEN] Whether they are final.
 - [OPEN] A second look on a real phone and tablet (the rail was only checked in an emulator at 375 and 320 px).
 
 ## Done when

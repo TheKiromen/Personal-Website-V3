@@ -92,4 +92,32 @@ export const site = {
       { title: 'Communication', text: 'clear updates, reviews and pairing' },
     ],
   },
+  /** Turned into static HTML at build time (src/sections/process-html.ts). */
+  process: {
+    title: 'From problem to production',
+    canvasLabel: 'Pixel logo that builds up as the stages advance',
+    /** In order. The picture has one animation per stage (src/process/stages.ts). */
+    stages: [
+      {
+        name: 'Understand',
+        text: 'Ask until the real problem is clear: who uses it, what hurts today, what done looks like.',
+      },
+      {
+        name: 'Plan',
+        text: 'Break it into small shippable pieces and agree what to leave out for now.',
+      },
+      {
+        name: 'Build',
+        text: 'Simple first, readable always. Review early so surprises stay small.',
+      },
+      {
+        name: 'Test',
+        text: 'Automated checks for what must never break, real users for what feels wrong.',
+      },
+      {
+        name: 'Ship',
+        text: 'Small releases, monitored, easy to roll back. Then listen and iterate.',
+      },
+    ],
+  },
 } as const;

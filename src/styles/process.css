@@ -1,0 +1,229 @@
+/* Picture, rail and text form one framed block; the rail is the picture's bottom edge */
+.process {
+  --page-grad: linear-gradient(90deg, var(--detail) 0%, 65%, var(--green) 100%);
+  --slide: 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  border: 1px solid var(--line);
+  background: rgba(57, 62, 70, 0.25);
+}
+
+.process-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.process-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.process-track,
+.process-fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+}
+
+.process-track {
+  background: var(--secondary);
+}
+
+/* One gradient over the full width, uncovered up to the end of the current stage */
+.process-fill {
+  background: var(--page-grad);
+  clip-path: inset(0 80% 0 0);
+  transition: clip-path var(--slide);
+}
+
+.process-wash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20%;
+  background: var(--page-grad);
+  background-size: 500% 100%;
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000);
+  mask-image: linear-gradient(180deg, transparent, #000);
+  transition:
+    left var(--slide),
+    width var(--slide),
+    background-size var(--slide),
+    background-position var(--slide);
+}
+
+.process-pointer {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 0;
+  height: 0;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--highlight);
+  transition: left var(--slide);
+}
+
+.process-rail button {
+  position: relative;
+  z-index: 1;
+  padding: 15px 6px 17px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.process-rail small {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.process-rail button:hover,
+.process-rail button.is-past {
+  color: var(--text);
+}
+
+.process-rail button.is-past small {
+  color: var(--detail);
+}
+
+/* Current stage: cyan number and name, unlike passed stages (teal number, white name) */
+.process-rail button.is-current,
+.process-rail button.is-current small {
+  color: var(--highlight);
+}
+
+.process-card {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.process-stage {
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid;
+  border-image: linear-gradient(180deg, var(--detail) 0%, 65%, var(--green) 100%) 1;
+}
+
+.process-caption {
+  margin-bottom: 6px;
+  color: var(--detail);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.process-title {
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+
+.process-number {
+  color: var(--detail);
+}
+
+.process-text {
+  color: #c9ced4;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.process-stage.is-new > * {
+  animation: process-swap 0.35s ease both;
+}
+
+@keyframes process-swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Narrow screens: the current tab grows and shows its name, the others show their number */
+@media (max-width: 800px) {
+  .process-rail {
+    display: flex;
+  }
+
+  .process-rail button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 9px 0 12px;
+    transition:
+      color 0.2s,
+      flex-grow var(--slide);
+  }
+
+  .process-rail small {
+    display: block;
+    margin: 0;
+    font-size: clamp(13px, 2.2vw, 15px);
+  }
+
+  .process-name {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-size: clamp(12px, 2vw, 14px);
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease,
+      margin-top 0.4s ease;
+  }
+
+  .process-rail button.is-current {
+    flex-grow: 2.2;
+  }
+
+  .process-rail button.is-current .process-name {
+    max-height: 22px;
+    margin-top: 1px;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-rail button,
+  .process-name,
+  .process-fill,
+  .process-wash,
+  .process-pointer {
+    transition: none;
+  }
+
+  .process-stage.is-new > * {
+    animation: none;
+  }
+}
+
+/* Without JS: the stages as a plain list */
+.process-fallback {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.process-fallback h3 {
+  font-size: 15px;
+}
+
+.process-fallback li + li {
+  margin-top: 12px;
+}
