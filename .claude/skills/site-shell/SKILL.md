@@ -44,7 +44,7 @@ Content and behaviour
 - Right: four buttons in this order: About (`#about`), Skills (`#skills`), Process (`#how`), Contact (`#links`).
   - About, Skills, Process: 12 px text, letter spacing .06em, padding 6 x 14 px, 1 px teal border, transparent background. Hover and keyboard focus: border turns cyan, background teal at 25%.
   - Contact: the gradient fill (`--grad`), no border, bold dark text, padding 6 x 15 px. Hover and focus: cyan overlay at 88%, text stays dark. It must stay exactly as tall as the bordered buttons at any zoom (make the `li` items flex and stretch).
-- Sticky at the top with `position: sticky; top: env(safe-area-inset-top)`, `z-index: 20`, background `rgba(34,40,49,.92)` with `backdrop-filter: blur(6px)`, 1 px bottom border in `--line`.
+- Sticky at the top with `position: sticky; top: env(safe-area-inset-top)`, `z-index: 20`, [DECIDED, overrides the wireframe] spanning the full page width like the footer, background `rgba(27,32,39,.94)` (the footer's colour), with `backdrop-filter: blur(6px)`, 1 px bottom border in `--line`; the content stays in `.wrap`.
 - Inner wrapper uses the page `.wrap`, flex, space-between, 16 px gap, vertical padding 12 px (10 px at 480 px and below), allowed to wrap.
 - Clicking a button smooth-scrolls to the section (native anchor scroll plus the `scroll-padding-top` from step 1). Keep real `<a href="#...">` links so it works without JS.
 

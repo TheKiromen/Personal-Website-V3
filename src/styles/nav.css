@@ -15,7 +15,12 @@ html {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 20;
-  background: rgba(34, 40, 49, 0.92);
+  /* Full width past the body padding, in the footer's darker colour */
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(27, 32, 39, 0.94);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--line);
 }

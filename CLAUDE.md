@@ -33,10 +33,8 @@ Before working on an area, load its skill (use the Skill tool or `/skill-name`).
 
 ### Do not forget
 
-- **Website loading (step 9, before finalization):** the owner wants page loading fixed. [OPEN] Ask what is seen (for example unstyled flash, content jumping, slow first paint), on which build (dev server or built site) and device, before changing anything.
 - **Custom domain switch (step 9):** when `dkrucze.com` goes live, in one step: add `public/CNAME` containing `dkrucze.com`, change `base` in `vite.config.ts` from `/Personal-Website-V3/` back to `/`, set the DNS records at Porkbun (apex plus `www` CNAME), enable "Enforce HTTPS" in Pages settings, and check both `dkrucze.com` and `www.dkrucze.com`. If `base` is not changed, the site loads without CSS and JS.
 - **Portrait photo and alt text (step 9, finalization):** `src/assets/portrait.png` is a generated placeholder silhouette (1080 x 1920) and `about.portraitAlt` in `src/content/site.ts` (also the `alt` in `index.html`) describes the placeholder. Once the owner's photo is in: replace the file, write real alt text in both places, add responsive sizes and a modern format, and check the 400 px crop.
-- **Navbar styling (step 9, finalization):** once the footer exists, compare the navbar with it and decide with the owner: keep the navbar as it is, or make it span the full page width with the same background colour as the footer band. Look at both together before choosing.
 - **Banner logo (step 9, finalization):** `public/logo.svg` is the owner's SVG (800 x 320, 2.5 : 1). The engine reads its shapes (rects become pixel blocks, paths are filled), so the SVG must have explicit `width`, `height` and `viewBox`, plain paths and rects only, and no background rectangle (the original export had an opaque `#222831` full-size rect, which was removed; the engine now ignores such a rect with a warning, but check new exports anyway). In step 9: confirm this is the final logo, test it in Chrome, Firefox and Safari, and re-check the banner from 320 to 3000 px.
 
 ### Build order and progress
