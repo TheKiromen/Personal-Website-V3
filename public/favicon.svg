@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+        
+            <defs>
+                <clipPath id="clip-shape">
+                    <rect width="100%" height="100%" rx="50%" ry="50%" />
+                </clipPath>
+            </defs>
+        
+		<defs>
+			
+		</defs>
+        <g clip-path="url(#clip-shape)">
+            <rect width="100%" height="100%" fill="#222831" />
+			
+            <g transform="translate(256, 256) scale(1.6842105263157894, 1.6842105263157894) rotate(0) translate(-95, -80)" opacity="1" style="mix-blend-mode: normal" >
+			<title xmlns="http://www.w3.org/2000/svg">custom:logo</title>
+<defs xmlns="http://www.w3.org/2000/svg"><linearGradient id="layer-0-gg" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="190" y2="0"><stop offset="0" stop-color="#00ADB5"/><stop offset=".65" stop-color="#00C3A0"/><stop offset="1" stop-color="rgb(0,200,0)"/></linearGradient></defs>
+<path xmlns="http://www.w3.org/2000/svg" fill="url(#layer-0-gg)" d="M14 8H44L98 80L44 152H14L68 80Z"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="71.0" y="15.0" width="10.0" height="10.0" rx="1" fill="rgb(0,179,140)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="86.8" y="15.8" width="8.5" height="8.5" rx="1" fill="rgb(0,181,126)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="102.4" y="16.4" width="7.1" height="7.1" rx="1" fill="rgb(0,184,110)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="118.1" y="17.1" width="5.9" height="5.9" rx="1" fill="rgb(0,186,93)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="133.7" y="17.7" width="4.6" height="4.6" rx="1" fill="rgb(0,189,75)" opacity="0.87"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="82.3" y="30.0" width="10.0" height="10.0" rx="1" fill="rgb(0,181,129)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="98.0" y="30.8" width="8.5" height="8.5" rx="1" fill="rgb(0,183,114)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="113.7" y="31.4" width="7.1" height="7.1" rx="1" fill="rgb(0,185,98)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="129.3" y="32.1" width="5.9" height="5.9" rx="1" fill="rgb(0,188,80)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="144.9" y="32.7" width="4.6" height="4.6" rx="1" fill="rgb(0,191,61)" opacity="0.87"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="93.5" y="45.0" width="10.0" height="10.0" rx="1" fill="rgb(0,182,118)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="109.3" y="45.8" width="8.5" height="8.5" rx="1" fill="rgb(0,185,102)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="124.9" y="46.4" width="7.1" height="7.1" rx="1" fill="rgb(0,187,85)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="140.6" y="47.1" width="5.9" height="5.9" rx="1" fill="rgb(0,190,66)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="156.2" y="47.7" width="4.6" height="4.6" rx="1" fill="rgb(0,193,46)" opacity="0.87"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="104.8" y="60.0" width="10.0" height="10.0" rx="1" fill="rgb(0,184,106)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="120.5" y="60.8" width="8.5" height="8.5" rx="1" fill="rgb(0,187,89)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="136.2" y="61.4" width="7.1" height="7.1" rx="1" fill="rgb(0,189,71)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="151.8" y="62.1" width="5.9" height="5.9" rx="1" fill="rgb(0,192,51)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="167.4" y="62.7" width="4.6" height="4.6" rx="1" fill="rgb(0,196,30)" opacity="0.87"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="116.0" y="75.0" width="10.0" height="10.0" rx="1" fill="rgb(0,186,93)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="131.8" y="75.8" width="8.5" height="8.5" rx="1" fill="rgb(0,189,75)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="147.4" y="76.4" width="7.1" height="7.1" rx="1" fill="rgb(0,192,56)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="163.1" y="77.1" width="5.9" height="5.9" rx="1" fill="rgb(0,195,35)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="178.7" y="77.7" width="4.6" height="4.6" rx="1" fill="rgb(0,198,14)" opacity="0.87"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="104.8" y="90.0" width="10.0" height="10.0" rx="1" fill="rgb(0,184,106)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="120.5" y="90.8" width="8.5" height="8.5" rx="1" fill="rgb(0,187,89)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="136.2" y="91.4" width="7.1" height="7.1" rx="1" fill="rgb(0,189,71)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="151.8" y="92.1" width="5.9" height="5.9" rx="1" fill="rgb(0,192,51)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="167.4" y="92.7" width="4.6" height="4.6" rx="1" fill="rgb(0,196,30)" opacity="0.87"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="93.5" y="105.0" width="10.0" height="10.0" rx="1" fill="rgb(0,182,118)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="109.3" y="105.8" width="8.5" height="8.5" rx="1" fill="rgb(0,185,102)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="124.9" y="106.4" width="7.1" height="7.1" rx="1" fill="rgb(0,187,85)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="140.6" y="107.1" width="5.9" height="5.9" rx="1" fill="rgb(0,190,66)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="156.2" y="107.7" width="4.6" height="4.6" rx="1" fill="rgb(0,193,46)" opacity="0.87"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="82.3" y="120.0" width="10.0" height="10.0" rx="1" fill="rgb(0,181,129)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="98.0" y="120.8" width="8.5" height="8.5" rx="1" fill="rgb(0,183,114)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="113.7" y="121.4" width="7.1" height="7.1" rx="1" fill="rgb(0,185,98)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="129.3" y="122.1" width="5.9" height="5.9" rx="1" fill="rgb(0,188,80)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="144.9" y="122.7" width="4.6" height="4.6" rx="1" fill="rgb(0,191,61)" opacity="0.87"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="71.0" y="135.0" width="10.0" height="10.0" rx="1" fill="rgb(0,179,140)" opacity="1.00"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="86.8" y="135.8" width="8.5" height="8.5" rx="1" fill="rgb(0,181,126)" opacity="0.97"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="102.4" y="136.4" width="7.1" height="7.1" rx="1" fill="rgb(0,184,110)" opacity="0.93"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="118.1" y="137.1" width="5.9" height="5.9" rx="1" fill="rgb(0,186,93)" opacity="0.90"/>
+<rect xmlns="http://www.w3.org/2000/svg" x="133.7" y="137.7" width="4.6" height="4.6" rx="1" fill="rgb(0,189,75)" opacity="0.87"/>
+		</g>
+<g transform="translate(256, 256) scale(1, 1) rotate(0) translate(-256, -256)" opacity="1" style="mix-blend-mode: normal" >
+			<title xmlns="http://www.w3.org/2000/svg">custom:ring</title>
+<defs xmlns="http://www.w3.org/2000/svg"><linearGradient id="layer-1-rg" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="472" y2="472"><stop offset="0.00" stop-color="#00ADB5"/><stop offset="0.33" stop-color="rgb(0,181,168)"/><stop offset="0.67" stop-color="rgb(0,187,140)"/><stop offset="1.00" stop-color="rgb(0,190,112)"/></linearGradient></defs>
+<circle xmlns="http://www.w3.org/2000/svg" cx="256" cy="256" r="249" fill="none" stroke="url(#layer-1-rg)" stroke-width="14"/>
+		</g>
+			
+        </g>
+    </svg>
