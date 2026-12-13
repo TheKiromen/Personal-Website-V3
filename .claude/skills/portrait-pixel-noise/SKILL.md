@@ -1,11 +1,11 @@
 ---
 name: portrait-pixel-noise
-description: Use when designing or building the About portrait effect where the photo resolves from pixel noise as it scrolls into view, including its canvas, fallback and reduced-motion behaviour. An iterative, not yet prototyped effect; started only after the plain About section works.
+description: Use when changing the About portrait effect where the photo resolves from pixel noise as it scrolls into view, including its canvas, fallback and reduced-motion behaviour.
 ---
 
 # About portrait: resolving from pixel noise
 
-Status: built (2026-12-12) in `src/sections/portrait.ts`, approved by the owner on the page.
+Status: built in `src/sections/portrait.ts`, approved by the owner.
 
 ## Agreed behaviour [DECIDED]
 

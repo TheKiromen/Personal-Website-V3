@@ -61,8 +61,11 @@ export const bannerConfig = {
    */
   color: { buckets: 16, windowFrom: 0.15, windowTo: 0.7, curveMid: 0.65 },
 
-  /** Frame time handling. maxK caps a long frame so one hiccup cannot make pixels jump. */
-  frame: { baseMs: 16.67, maxK: 2.5, maxDtMs: 100, resetDtMs: 16.67 },
+  /**
+   * Frame time handling. maxK and maxDtMs cap a long frame so one hiccup cannot make pixels jump.
+   * maxMeasuredMs caps what a run of long frames adds to the measured frame rate.
+   */
+  frame: { baseMs: 16.67, maxK: 2.5, maxDtMs: 100, resetDtMs: 16.67, maxMeasuredMs: 1000 },
 
   /** Assembly on load (and after a vanish). Fixed duration, whatever the frame rate. */
   intro: { ms: 2000, maxLag: 0.3, maxFrameMs: 34, scatterMinR: 0.5, scatterSpanR: 0.5 },

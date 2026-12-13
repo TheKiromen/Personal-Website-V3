@@ -5,14 +5,14 @@ description: Use when building or changing the footer and contact links: the ful
 
 # Footer and contact links (step 7)
 
-Read `CLAUDE.md` first (tokens, breakpoints). What it is: the closing band that is also the contact section (`<footer id="links">`, the Contact nav target). Reference: `<footer id="links">`, `.close`, `.tile`, `.gather`, `.sign` in `reference/wireframe.html`. The logo mark component is shared with the navbar (see the `site-shell` skill).
+Read `CLAUDE.md` first (tokens, breakpoints). What it is: the closing band that is also the contact section (`<footer id="links">`, the Contact nav target). Reference: `<footer id="links">`, `.close`, `.tile`, `.gather`, `.sign` in `reference/wireframe.html`. The logo image is shared with the navbar.
 
 ## Layout
 
 - Full-bleed band: background `#1b2027`, 1 px top border, 56 px margin above, padding 28 px (plus `env(safe-area-inset-bottom)` at the bottom). It cancels the body's side padding so it spans the viewport, with the content in the normal `.wrap`.
 - Two columns, `minmax(0, 1fr)` and `minmax(0, 1.1fr)`, 24 x 28 px gap. Left: the intro on top and the signature at the bottom; right: the link rows spanning both rows. At 900 px and below: one column in the order intro, link rows, signature.
 - Intro: `h2` "Find me online" and a short line of text (replace the placeholder bars).
-- Signature: the logo and wordmark (the same SVG image and text as the nav; ask the owner whether the footer keeps the pixel mark), a strip of 10 small squares (6 px, 3 px gap; every third green, every fifth at 25% opacity), and "© YEAR Name" where the year is set by script from the current date.
+- Signature [DECIDED, overrides the wireframe]: the SVG logo (52 px) on the left; beside it "Name | Software Engineer", a strip of 20 small squares (6 px, 3 px gap; every third green, every fifth at 25% opacity) and "© YEAR Name", the year set by script. At 480 px and below name and role stack (logo 44 px).
 
 ## Link rows, in this order: LinkedIn, GitHub, Email
 
@@ -22,7 +22,7 @@ Read `CLAUDE.md` first (tokens, breakpoints). What it is: the closing band that 
 
 ## Email protection [DECIDED]
 
-The address never appears in plain text in the HTML or in the repo. `src/content/site.ts` stores it encoded or split (for example base64 or parts), and the footer script assembles it at runtime into the visible text, the `mailto:` link and the copy button. Reason: the repo is public and scrapers read both pages and GitHub. Without JS the Email row shows a short note instead of the address. This stops simple harvesters only, not scrapers that run JavaScript. The real address is given by the owner when real content is filled in [OPEN].
+The address never appears in plain text in the HTML or in the repo. `src/content/site.ts` stores it encoded or split (for example base64 or parts), and the footer script assembles it at runtime into the visible text, the `mailto:` link and the copy button. Reason: the repo is public and scrapers read both pages and GitHub. Without JS the Email row shows a short note instead of the address. This stops simple harvesters only, not scrapers that run JavaScript.
 
 ## Hover (only for `(hover: hover) and (pointer: fine)`)
 
@@ -40,11 +40,13 @@ Each row is a link with a clear name (for example "LinkedIn, linkedin.com/in/...
 
 ## Built
 
-Markup is generated at build time (`src/sections/footer-html.ts`, content in `site.ts` `footer`), script in `src/sections/footer.ts`, styles in `src/styles/footer.css`. The heading uses the shared gradient text like the other headings. [DECIDED, overrides the wireframe] Signature: the navbar's SVG logo, larger (52 px), on the left; beside it "Name | Software Engineer", a strip of 20 pixels and the copyright line. At 480 px and below name and role stack (logo 44 px). The email is base64 in `site.ts` (`footer.emailBase64`). Handles may wrap only at slashes where possible. [DECIDED, overrides the wireframe] The shortened, sliding rows apply only above 480 px (the owner found them odd and wrapping on narrow screens); at 360 px and below the rows are tighter and the handle is 12 px. [DECIDED, overrides the wireframe] On touch devices and at 480 px and below, the copy button is a full-height 56 px button at the right end of the email row and replaces the envelope marker (the small button next to the address was hard to tap). LinkedIn, GitHub, the email address and the intro line are real, owner approved. [DECIDED] All three contact links open in a new tab, the email one too.
+Markup is generated at build time (`src/sections/footer-html.ts`, content in `site.ts` `footer`), script in `src/sections/footer.ts`, styles in `src/styles/footer.css`. The heading uses the shared gradient text. The email is base64 in `site.ts` (`footer.emailBase64`). Handles wrap only at slashes where possible. Contact details and intro line are real and owner approved; no extra rows are wanted.
 
-## Open
+Where the owner changed the wireframe [DECIDED]:
 
-[OPEN] real URLs and handles (GitHub account is `TheKiromen`), intro line, display name for the copyright line, the real email address, optional extra rows (none wanted so far).
+- The shortened, sliding rows apply only above 480 px; at 360 px and below the rows are tighter and the handle is 12 px.
+- On touch devices and at 480 px and below, the copy button is a full-height 56 px button at the right end of the email row and replaces the envelope marker.
+- All three contact links open in a new tab, the email one too.
 
 ## Done when
 

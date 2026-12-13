@@ -7,7 +7,7 @@ description: Use when building or changing the 04 Process section: the 44 x 20 p
 
 Read `CLAUDE.md` first (tokens, gradient formula, breakpoints). What it is: one framed block showing a pixel logo that builds up as the user moves through five stages, plus a stage rail and a text card.
 
-Reference: `#how`, the `.hw-*` CSS and the "04 Process" IIFE in `reference/wireframe.html`, and "Section 4 Process: final decisions" in `reference/CLAUDE.wireframe.md`. This section is fully done in the wireframe: port it exactly.
+Reference: `#how`, the `.hw-*` CSS and the "04 Process" IIFE in `reference/wireframe.html`, and "Section 4 Process: final decisions" in `reference/CLAUDE.wireframe.md`. The section is built from it; [DECIDED] notes below record where the owner changed it.
 
 ## Structure
 
@@ -50,7 +50,6 @@ Code lives in `src/process/` (`logoShape.ts`, `stages.ts`, `renderer.ts`).
 The canvas gets an accessible name; the tabs are real `<button>`s with `aria-current` on the current one; the text content must be readable without the canvas.
 
 ## Open
-
 
 - [DECIDED] Stage texts are written and approved by the owner (`src/content/site.ts`), in the owner's first person; do not reword without asking.
 - [OPEN] A second look on a real phone and tablet (the rail was only checked in an emulator at 375 and 320 px).

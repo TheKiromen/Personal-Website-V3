@@ -12,10 +12,11 @@ Reference: `.hero`, `#px` and the first IIFE in `reference/wireframe.html`, plus
 ## Structure
 
 - Section tag, then a frame (`.stage`): 1 px teal border, background a soft teal radial gradient (`radial-gradient(ellipse at 50% 40%, rgba(0,173,181,.12), transparent 65%)` over `#1c2128`), `overflow: hidden`, user-select and long-press menu disabled.
-- The tag wording: "01 Banner" must be renamed (see cross-cutting open items in `CLAUDE.md`).
-- Inside: the canvas and a hint in the bottom-left corner: a small pulsing gradient square (8 px, 1.8 s pulse) and the text "Press and hold to attract the pixels" (11 px, muted). The hint fades out (0.4 s) on the first press, and the pulse stops with reduced motion.
+- The section tag reads "01 Playground".
+- Inside: the canvas and a hint in the bottom-left corner: a small pulsing gradient square (8 px, 1.8 s pulse) and the text "Press and hold to attract the pixels" (12 px, muted). The hint fades out (0.4 s) on the first press, and the pulse stops with reduced motion.
 - Canvas height: `clamp(300px, 56vh, 520px)` on desktop and tablet. At 600 px and below: `max(160px, calc((100vw - 34px) * .5))`. `touch-action: pan-y`, cursor `crosshair`.
-- Ship the density buttons (Low, Medium, High, Auto) and the pixel and FPS readout under the frame, with the label "Pixel density" (owner's decision, they stay on the page). Do not ship the "prototype control" caption or the interaction note.
+- The density buttons (Low, Medium, High, Auto, labelled "Pixel density") and the pixel and FPS readout sit under the frame [DECIDED, they stay on the page].
+- Without JavaScript [DECIDED] the canvas, hint, readout and buttons are hidden and `logo.svg` is shown in the frame as a plain image, at the canvas height (`.banner-static`, both in `index.html` inside `<noscript>`).
 
 ## Engine
 
@@ -35,6 +36,7 @@ Own module in `src/pixel/` (`engine.ts`, `config.ts`, `shapes.ts`, `sampling.ts`
 - Vanish: if every pixel is caught and held for 1 second, they shrink and spiral into the pointer with a small black glint (about 17 px radius, closing thin ring) that fades about 0.35 s after the last pixel. Releasing reassembles them as on load.
 - Touch: after a still press of about 200 ms, `touchmove` default is prevented so dragging in any direction steers the attractor; before that, vertical swipes scroll the page. Disable text selection and the long-press menu on the banner.
 - Performance: typed arrays, no per-frame allocation, one canvas, `devicePixelRatio` capped at 2. Pause with an `IntersectionObserver` when the banner is off screen and on `visibilitychange`.
+- Frame time: the physics replaces a gap over 100 ms with one normal step. The measured frame rate (readout and Auto) ignores a single long gap but counts a run of them, so very slow devices are not reported as 60 fps.
 - Reduced motion: draw the finished logo once and add no motion.
 - Keep every tuning number in one named, commented config object.
 
@@ -46,10 +48,10 @@ The canvas gets an accessible name ("Interactive pixel logo. Press and hold to a
 
 ## Open
 
-- [DECIDED] Logo file: `public/logo.svg` (owner's design: two chevrons around a grid of squares, 800 x 320, aspect 2.5). It must be an SVG built from plain `path`s and `rect`s with explicit `width`, `height` and `viewBox`, and no background rectangle. A PNG no longer works. The path is `site.banner.logoSrc` in `src/content/site.ts`.
-- [OPEN] The fallback you want if the logo fails to load (currently the name drawn as pixels).
+- [DECIDED] Logo file: `public/logo.svg` (owner's design: two chevrons around a grid of squares, 800 x 320, aspect 2.5). It must be an SVG built from plain `path`s and `rect`s with explicit `width`, `height` and `viewBox`, and no background rectangle. A PNG does not work. The path is `site.banner.logoSrc` in `src/content/site.ts`.
+- [OPEN] The fallback if the logo fails to load (currently the name drawn as pixels).
 - [OPEN] Starting particle budget on phones.
-- The page `h1` is in the navbar (decided), not here. The logo image's alt text is not drawn as pixels: it only names the canvas for screen readers (`aria-label`) and, if the image fails to load, can be shown as plain text instead. [OPEN] what the fallback looks like.
+- [OPEN] Auto treats a steady 30 fps as too slow (limit 24 ms per frame), so a browser capped at 30 fps drops to a few hundred pixels. Check on a real phone in battery saver mode.
 
 ## Done when
 

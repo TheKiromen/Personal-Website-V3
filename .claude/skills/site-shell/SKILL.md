@@ -11,9 +11,9 @@ Read `CLAUDE.md` first (stack, tokens, breakpoints, page structure, quality bar)
 
 Goal: an empty but real page skeleton with all styles hooked up, deployable, before any section is built.
 
-1. Confirm the [OPEN] and [DEFAULT] items from `CLAUDE.md` that block this step (Node version from the locally installed LTS, title and description wording, whether to keep the numbered section tags: kept). Then update `CLAUDE.md`.
+1. Node major version is pinned in `.nvmrc` and `engines`; section tags are kept.
 2. Create the Vite + TypeScript (strict) project with the folder structure in `CLAUDE.md`. Add ESLint and Prettier (no test framework). `.gitignore` already covers `node_modules/`, `dist/`, caches, env files and `.claude/settings.local.json`; only add to it if the scaffold creates something new.
-3. `index.html`: `<html lang="en">`, `viewport` meta with `viewport-fit=cover`, `theme-color`, title and description, favicon links, canonical `https://dkrucze.com/`, Open Graph tags (placeholders until content exists). Skeleton in this order: skip link, `<nav>`, `<main id="top">` with one empty `<section>` per part (banner, `#about`, `#skills`, `#how`), then `<footer id="links">`.
+3. `index.html`: `<html lang="en">`, `viewport` meta with `viewport-fit=cover`, `theme-color`, title and description (from `site.meta`), favicon links, canonical `https://dkrucze.com/`, later Open Graph tags. Order: skip link, `<nav>`, `<main id="top">` with one `<section>` per part (banner, `#about`, `#skills`, `#how`), then `<footer id="links">`.
 4. Styles: import `tokens.css`, then `base.css`, then `layout.css`, then one CSS file per section (imported from `main.ts` or per section module).
    - `base.css`: `* { box-sizing: border-box }`, margin reset for `h1, h2, h3, p`, `img { max-width: 100% }`, `[hidden] { display: none !important }`, body font and colours, `a { color: inherit }`, focus-visible ring, `color-scheme: dark`.
    - Body horizontal padding is `max(16px, env(safe-area-inset-left/right))` so content clears notches.
@@ -22,25 +22,16 @@ Goal: an empty but real page skeleton with all styles hooked up, deployable, bef
    - Smooth scrolling only under `prefers-reduced-motion: no-preference`.
    - Shared button styles live here too: `.btn` base (Verdana, 12px, letter-spacing .06em, 1px teal border) and a `.btn--solid` variant (gradient fill, dark text, no border, hover turns into a cyan overlay at 88% via `inset box-shadow`, text stays `#0d1117`).
 5. Shared helpers in `src/util/`: `matchMedia` wrappers for `(max-width: 800px)`, `(max-width: 600px)`, `(prefers-reduced-motion: reduce)`, `(hover: hover) and (pointer: fine)`.
-6. `.github/workflows/deploy.yml` with the official Pages actions. Triggers: `push` to `main` and `workflow_dispatch`. Build with `npm ci` and `npm run build`, upload `dist/`, deploy. The repo's Pages source must be set to "GitHub Actions" in its settings (the owner does this once). The workflow needs `permissions: contents: read, pages: write, id-token: write`, a `build` job and a `deploy` job using the `github-pages` environment, and `concurrency` so two deploys do not overlap.
-   Testing the workflow (it cannot run fully on the owner's machine, and Claude does not touch git or push):
-   1. Locally, run exactly what CI runs: `npm ci`, `npm run lint`, `npm run build`, then `npm run preview` and open the page. If this passes, the build job will almost certainly pass.
-   2. Re-read the YAML once for indentation and the `on:` triggers (`push` to `main`, `workflow_dispatch`). Optional: `actionlint` if the owner has it.
-   3. The owner sets Settings > Pages > Source to "GitHub Actions" once, before the first run. Without this the deploy job fails.
-   4. The owner pushes the empty skeleton to `main` (git is theirs), or uses "Run workflow" on the Actions tab once the file is on `main`.
-   5. Watch the run in the Actions tab: `build` (install, build, upload artifact) then `deploy`. Open the Pages URL. If a job fails, the owner pastes the log and Claude fixes the workflow.
-   Common first-run failures: Pages source not set to GitHub Actions, missing `pages: write` or `id-token: write` permission, wrong artifact `path` (must be `dist`), Node version mismatch with `.nvmrc`, lockfile not committed.
-   Optional, ask first: a build-only run on pull requests so a broken build is caught before merging.
-   Build and deploy the empty skeleton once to prove assets and workflow work.
+6. `.github/workflows/deploy.yml` with the official Pages actions. Triggers: `push` to `main` and `workflow_dispatch`. A `build` job (`npm ci`, lint, build, upload `dist/`) and a `deploy` job using the `github-pages` environment, with `contents: read`, `pages: write`, `id-token: write` permissions and `concurrency`. The repository's Pages source is "GitHub Actions". To check before a push, run the same commands locally, then `npm run preview`.
 7. Done when: the skeleton builds, deploys to the Pages URL, the nav anchors scroll correctly under the sticky offset, there is no horizontal scroll at 320 px, and lint passes.
 
 ## Step 2: Navbar
 
-What it is: the sticky top bar with the logo mark and name on the left and four buttons on the right. Reference: `.nav` in the wireframe.
+What it is: the sticky top bar with the logo and name on the left and four buttons on the right. Reference: `.nav` in the wireframe.
 
 Content and behaviour
 
-- Left: the brand link to `#top`: the owner's SVG logo (`/logo.svg`, the same file as the banner, 2.5 : 1) shown as a decorative `<img>` 30 px tall (75 px wide, `alt=""` because the brand text names the link), followed by the wordmark text, bold, letter spacing .08em, 13 px (12 px at 480 px and below). [DECIDED, replaced the wireframe's 4 x 3 pixel mark in the nav; the footer signature can reuse the same image.] The `.mark` pixel-grid CSS is kept in `nav.css` only in case the footer still wants it.
+- Left: the brand link to `#top`: the owner's SVG logo (`/logo.svg`, the same file as the banner, 2.5 : 1) shown as a decorative `<img>` 30 px tall (75 px wide, `alt=""` because the brand text names the link), followed by the wordmark text, bold, letter spacing .08em, 13 px (12 px at 480 px and below). [DECIDED, replaced the wireframe's 4 x 3 pixel mark in the nav; the footer signature can reuse the same image.] The wireframe's `.mark` pixel-grid CSS is still in `nav.css` but unused.
 - Right: four buttons in this order: About (`#about`), Skills (`#skills`), Process (`#how`), Contact (`#links`).
   - About, Skills, Process: 12 px text, letter spacing .06em, padding 6 x 14 px, 1 px teal border, transparent background. Hover and keyboard focus: border turns cyan, background teal at 25%.
   - Contact: the gradient fill (`--grad`), no border, bold dark text, padding 6 x 15 px. Hover and focus: cyan overlay at 88%, text stays dark. It must stay exactly as tall as the bordered buttons at any zoom (make the `li` items flex and stretch).
@@ -50,12 +41,12 @@ Content and behaviour
 
 Responsiveness
 
-- No hamburger menu: four short buttons fit on one row down to 320 px. At 340 px and below, shrink the font to 11.5 px and padding to about 6 x 9 px (Contact 6 x 10 px), gap 5 px, so all four stay on one row. The brand text may wrap onto its own row above the buttons on narrow phones; that is acceptable (the wireframe allows wrapping).
+- No hamburger menu: four short buttons fit on one row down to 320 px. At 360 px and below, shrink the font to 11.5 px and padding to about 6 x 9 px (Contact 6 x 10 px), gap 5 px, so all four stay on one row. The brand text may wrap onto its own row above the buttons on narrow phones; that is acceptable (the wireframe allows wrapping).
 - Check at 320, 360, 375 and 768 px.
 
 Open
 
 - [OPEN] Highlight the link of the section currently in view (not in the wireframe)? Default: no.
-- [OPEN] Brand text and the page `h1`: see "Page `h1`" under cross-cutting open items in `CLAUDE.md`. The brand text next to the logo mark may become the `h1`, so build it so the element can be a heading without changing its look.
+- [DECIDED] The brand link is the page `h1` (see `CLAUDE.md`).
 
 Done when: nav matches the wireframe at all widths, every link works with and without JS, focus rings are visible, and Contact height matches the other buttons.

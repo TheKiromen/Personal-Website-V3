@@ -1,16 +1,10 @@
 import { site } from '../content/site.ts';
+import { escape } from './escape.ts';
 
 /**
  * Markup of the footer, which is also the contact section. Used by vite.config.ts at build time.
  * The email address is not in this markup; initFooter puts it in (see site.ts).
  */
-
-const escape = (text: string): string =>
-  text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
 
 const icon = (d: string, className: string): string =>
   `<svg class="${className}" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;

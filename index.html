@@ -4,11 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#222831" />
-    <title>Dominik Kruczek | Software Engineer</title>
-    <meta
-      name="description"
-      content="Hi, I'm Dominik Kruczek, a software engineer. Here's my toolbox, how I tackle problems and how to get in touch."
-    />
+    <!-- Without JavaScript the banner shows the plain logo (see .banner-static) -->
+    <noscript>
+      <style>
+        .banner-canvas,
+        .hint,
+        .hero-copy {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <title>%TITLE%</title>
+    <meta name="description" content="%DESCRIPTION%" />
     <link rel="canonical" href="https://dkrucze.com/" />
     <!-- PNG for browsers without SVG icons; the others take the SVG -->
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -23,9 +30,9 @@
           <a class="brand" href="#top">
             <img class="brand-logo" src="/logo.svg" alt="" width="75" height="30" />
             <span class="brand-text">
-              <span class="brand-name">Dominik Kruczek</span>
+              <span class="brand-name">%NAME%</span>
               <span class="brand-sep" aria-hidden="true">|</span>
-              <span class="brand-role">Software Engineer</span>
+              <span class="brand-role">%ROLE%</span>
             </span>
           </a>
         </h1>
@@ -41,8 +48,9 @@
       <section class="hero" aria-label="Playground">
         <span class="tag">01 Playground</span>
         <div class="stage">
-          <canvas class="banner-canvas" role="img"></canvas>
-          <div class="hint"><i aria-hidden="true"></i><span class="hint-text"></span></div>
+          <canvas class="banner-canvas" role="img" aria-label="%CANVAS_LABEL%"></canvas>
+          <noscript><img class="banner-static" src="logo.svg" alt="%NAME% logo" /></noscript>
+          <div class="hint"><i aria-hidden="true"></i><span>%HINT%</span></div>
         </div>
         <div class="hero-copy">
           <div class="readout">
@@ -64,51 +72,31 @@
         <span class="tag">02 About</span>
         <div class="about">
           <div class="portrait">
-            <img
-              src="/src/assets/portrait.png"
-              alt="Placeholder silhouette for a full-body portrait of Dominik Kruczek"
-              width="1080"
-              height="1920"
-            />
+            <img src="/src/assets/portrait.png" alt="%PORTRAIT_ALT%" width="1080" height="1920" />
           </div>
           <div class="rows">
             <div class="intro">
-              <h2 class="about-headline text-grad" data-about="headline">
-                Assembling software, piece by piece
-              </h2>
+              <h2 class="about-headline text-grad">%ABOUT_HEADLINE%</h2>
               <div class="row">
                 <span class="row-label">What I do</span>
-                <p data-about="whatIDo">
-                  I mostly work on backend systems and software architecture, with a bit of DevOps.
-                  Sometimes I'm the one talking to clients and turning their needs into requirements
-                  we can actually build.
-                </p>
+                <p>%ABOUT_WHAT_I_DO%</p>
               </div>
             </div>
             <div class="row">
               <span class="row-label">How I work</span>
-              <p data-about="howIWork">
-                I look at how the pieces fit together before changing one. I ask questions, share my
-                thinking early and pick what fits the job over what's fashionable. Once a problem is
-                mine, I see it through.
-              </p>
+              <p>%ABOUT_HOW_I_WORK%</p>
             </div>
             <div class="row row--mid">
               <span class="row-label">Experience</span>
               <div class="years">
                 <b data-about="years">%ABOUT_YEARS%+</b>
-                <small data-about="yearsCaption">years building software</small>
+                <small>%ABOUT_YEARS_CAPTION%</small>
               </div>
             </div>
             <div class="row row--mid">
               <span class="row-label">Outside work</span>
-              <ul class="interests" data-about="interests">
-                <li>Cooking</li>
-                <li>Fantasy books</li>
-                <li>3D printing</li>
-                <li>Games</li>
-                <li>Engineering</li>
-                <li>Popular science</li>
+              <ul class="interests">
+                <!-- interests -->
               </ul>
             </div>
             <a class="btn btn--solid" href="#links">Contact links ↓</a>

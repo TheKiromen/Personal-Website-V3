@@ -9,10 +9,19 @@
   -webkit-touch-callout: none;
 }
 
-.banner-canvas {
+.banner-canvas,
+.banner-static {
   display: block;
   width: 100%;
   height: clamp(300px, 56vh, 520px);
+}
+
+/* Shown without JavaScript instead of the canvas */
+.banner-static {
+  object-fit: contain;
+}
+
+.banner-canvas {
   touch-action: pan-y;
   cursor: crosshair;
 }
@@ -126,7 +135,8 @@
 }
 
 @media (max-width: 600px) {
-  .banner-canvas {
+  .banner-canvas,
+  .banner-static {
     height: max(160px, calc((100vw - 34px) * 0.5));
   }
 
@@ -149,6 +159,11 @@
 }
 
 @media (max-width: 480px) {
+  /* Easier to tap; each button keeps the width of its own label */
+  .controls .btn {
+    min-height: 40px;
+  }
+
   .hint {
     right: 14px;
     line-height: 1.4;

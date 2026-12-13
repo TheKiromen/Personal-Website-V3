@@ -1,9 +1,17 @@
 /** All real text, links and handles live here. */
+const name = 'Dominik Kruczek';
+const role = 'Software Engineer';
+
 export const site = {
   /** Brand text next to the logo mark in the navbar, also drawn as pixels if the banner logo fails. */
-  name: 'Dominik Kruczek',
+  name,
   /** Role, read by screen readers as part of the page h1. */
-  role: 'Software Engineer',
+  role,
+  /** Browser tab title and search result description. */
+  meta: {
+    title: `${name} | ${role}`,
+    description: `Hi, I'm ${name}, a software engineer. Here's my toolbox, how I tackle problems and how to get in touch.`,
+  },
   banner: {
     /** Logo file in public/, loaded same-origin so its pixels can be read (SVG or PNG). */
     logoSrc: 'logo.svg',

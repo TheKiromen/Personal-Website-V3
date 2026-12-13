@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { site } from './src/content/site.ts';
+import { fillPage } from './src/sections/page-html.ts';
 import { skillsHtml } from './src/sections/skills-html.ts';
 import { processHtml } from './src/sections/process-html.ts';
 import { footerHtml } from './src/sections/footer-html.ts';
@@ -13,8 +13,7 @@ export default defineConfig({
       // Puts content values into the static HTML, so it is right without JS too
       name: 'site-content',
       transformIndexHtml: (html) =>
-        html
-          .replaceAll('%ABOUT_YEARS%', String(site.about.years))
+        fillPage(html)
           .replace('<!-- skills -->', skillsHtml)
           .replace('<!-- process -->', processHtml)
           .replace('<!-- footer -->', footerHtml),

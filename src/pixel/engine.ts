@@ -79,6 +79,7 @@ export class PixelBanner {
   private visible = true;
   private manuallyPaused = false;
   private frameAvg = 16;
+  private wasLong = false; // the previous frame gap was over maxDtMs
   private lastBuild = 0;
   private t0 = 0;
   private resizeTimer = 0;
@@ -484,12 +485,16 @@ export class PixelBanner {
     if (!this.running) return;
     const fr = this.cfg.frame;
     const ad = this.cfg.adaptive;
-    let dt = t - this.t0;
+    const gap = t - this.t0;
     this.t0 = t;
-    if (dt > fr.maxDtMs) dt = fr.resetDtMs;
-    this.step(dt);
+    const long = gap > fr.maxDtMs;
+    // The physics never takes a long step, so a stall cannot make pixels jump
+    this.step(long ? fr.resetDtMs : gap);
     this.draw();
-    this.frameAvg = this.frameAvg * ad.smoothing + dt * (1 - ad.smoothing);
+    // The frame rate does count long gaps, except a single one, which is a hiccup and not the speed
+    const measured = !long ? gap : this.wasLong ? Math.min(gap, fr.maxMeasuredMs) : fr.resetDtMs;
+    this.wasLong = long;
+    this.frameAvg = this.frameAvg * ad.smoothing + measured * (1 - ad.smoothing);
     // adaptive budget (Auto only): slow frames lower the particle count
     if (
       this.mode === 'auto' &&
@@ -512,6 +517,7 @@ export class PixelBanner {
       this.ready && !this.reduce && this.visible && !document.hidden && !this.manuallyPaused;
     if (should && !this.running) {
       this.running = true;
+      this.wasLong = false;
       this.t0 = performance.now();
       requestAnimationFrame(this.loop);
     } else if (!should && this.running) {

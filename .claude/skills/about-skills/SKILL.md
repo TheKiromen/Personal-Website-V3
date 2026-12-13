@@ -13,32 +13,32 @@ What it is: a portrait beside a column of labelled rows that introduces the deve
 
 Layout
 
-- Section tag "02 About". Two-column grid: portrait column 240 px wide, text column `1fr`, 28 px gap, both stretch to the same height.
-- Portrait: a tall 9:16 photo (full body). Use a real `<img>` with `aspect-ratio: 9 / 16`, `object-fit: cover`, descriptive alt text, responsive sizes (`srcset`, modern formats). Until the photo exists use a neutral placeholder, not the wireframe's dashed box.
-- Text column (`.rows`): flex column, items spread over the full portrait height (`justify-content: space-between`, 14 px gap):
-  1. `h2` short intro headline.
-  2. Row "What I do": label on the left, a short paragraph.
-  3. Row "How I work": label, short paragraph.
-  4. Row "Experience": label, then a large teal figure (34 px, `--detail`) with a small muted caption "years building software".
-  5. Row "Off the keyboard": label, then small chips (hobbies and interests): 12 px text, 1 px border `rgba(0,173,181,.55)`, padding 2 x 10 px. Deliberately small and muted, supplementary to the main intro.
-  6. A solid gradient button "Contact links ↓" (the shared `.btn--solid`, padding 10 x 19 px, aligned to the left) linking to `#links` with smooth scroll.
-- Each row: top border 1 px `--line`, padding-top 14 px; grid `150px 1fr` with a 6 x 16 px gap. The label is 11 px, uppercase, letter spacing .1em, teal. The "Experience" and "Off the keyboard" rows are vertically centred.
+- Section tag "02 About". Two-column grid: portrait column 240 px, text column `1fr`, 28 px gap, both the same height.
+- Portrait: a tall full-body photo in a real `<img>`, `object-fit: cover`, with descriptive alt text. Above 400 px it is at least 9:16 and stretches to the text column height, cropping the sides, so there is never a gap under it; the photo needs the person centred with empty margin left and right. Add responsive sizes and a modern format with the real photo.
+- Text column (`.rows`), in order:
+  1. `h2` headline, all of it in `--grad` stretched (`background-size: 175%`) so the green end stays off the text. It eases from 20 px to 18 px between about 760 and 721 px so it does not wrap.
+  2. "What I do": short paragraph.
+  3. "How I work": short paragraph about approach and problem solving, not a list of process steps (the Process section covers those).
+  4. "Experience": large teal figure (34 px) with the caption "years building software" beside it, in body text size and colour.
+  5. "Outside work" [DECIDED, replaces the wireframe's "Off the keyboard"]: interests as soft filled tags (teal 16% fill, no border) so they do not look like buttons.
+  6. Solid gradient button "Contact links ↓" (`.btn--solid`, left aligned) linking to `#links`.
+- Each row: 1 px `--line` top border, grid `150px 1fr`, 6 x 16 px gap, 14 px padding above and below. Rows share spare height equally, so content is centred between dividers. Labels are 13 px bold teal uppercase (bigger than the wireframe).
 
 Responsiveness
 
-- At 720 px and below [DECIDED by the owner, overrides the wireframe's stacked and centred portrait, which left an empty strip beside it]: the portrait shrinks (`clamp(110px, 34vw, 220px)`, still 9:16) and stays on the left, with the headline and "What I do" (wrapped in `.intro`) to its right, label above text. The other rows and the button run full width below. `.rows` becomes `display: contents` and `.intro` is `display: contents` on desktop, so the desktop layout is unchanged.
-- At 400 px and below: not enough room beside the portrait, so it becomes a full-width crop on top (`aspect-ratio: 4 / 5`, about 56% of the 9:16 photo, `object-position: top`; a ratio and not a fixed height so the same slice shows at every width; the page may grow taller, owner is fine with that), then the text. [OPEN] Tune the ratio and anchor with the real photo.
-- At 480 px and below: each row stacks (label above content); the button gets more padding (12 x 19 px) for a bigger tap target.
+- At 720 px and below [DECIDED, overrides the wireframe's stacked portrait]: the portrait shrinks (`clamp(110px, 34vw, 220px)`) and stays on the left, with the headline and "What I do" (`.intro`) to its right, label above text. The other rows and the button run full width below. `.rows` becomes `display: contents`; on desktop `.intro` is `display: contents` instead.
+- At 400 px and below: the portrait is a full-width crop on top (`aspect-ratio: 4 / 5`, `object-position: top`), then the text. [OPEN] Tune ratio and anchor with the real photo.
+- At 480 px and below: each row stacks (label above content); the button gets more padding.
 
 Behaviour
 
 - Button hover and focus: cyan overlay (see shared button). Reduced motion: no transition.
-- [DECIDED, built] The years figure counts from 0 up to the number once, when fully in view. `about.years` in `site.ts` is the only place to edit: `vite.config.ts` puts it into the static HTML (`%ABOUT_YEARS%`, so it reads without JS) and `about.ts` counts to it, with a duration that scales with the number (capped at 1.8 s). Reduced motion: the final value, no counting.
-- [DECIDED, will be built, not fully prototyped] The portrait resolving from pixel noise: see the `portrait-pixel-noise` skill.
+- The years figure counts from 0 up to the number once, when fully in view (duration scales with the number, capped at 1.8 s). Reduced motion: the final value, no counting.
+- The portrait resolves from pixel noise: see the `portrait-pixel-noise` skill.
 
-Content: years 4+, interests Fantasy books, Cooking, 3D printing; headline text kept. Headline colour [DECIDED]: the whole headline in `--grad`, stretched (`background-size: 175%`) so the green end stays off the text. Experience caption sits beside the figure, vertically centred, in body text size and colour (the small muted caption was easy to miss); if the row still does not work, the owner is fine with dropping it. Above 400 px the portrait is at least 9:16 and stretches to the text column height, cropping the sides (`object-fit: cover`), so there is never a gap under it; the real photo needs the person centred with empty margin left and right. The headline eases from 20 px to 18 px between about 760 and 721 px so it does not wrap just before the layout changes. Interest chips [DECIDED] are soft filled tags (teal 16% fill, no border) so they do not look like buttons (teal squares were also tried). Row labels are 13 px bold (owner decision, bigger than the wireframe). Rows share spare height equally with 14 px padding above and below, so content is centred between dividers (replaces `space-between`). Interests order: Cooking first, then Fantasy books, 3D printing, Games, Engineering (civil, steel machining), Popular science. The hobbies row label is "Outside work" [DECIDED, replaces "Off the keyboard"]. "How I work" is about approach and problem solving, not a list of process steps (the Process section covers those). The owner works mostly on backend and architecture, some DevOps, client requirements, frontend rarely; copy must reflect that. "What I do" and "How I work" copy approved by the owner. [OPEN] the real photo (placeholder is `src/assets/portrait.png`).
+Content
 
-Copy idea saved by the owner [DECIDED to keep, placement open]: "Assembling software, piece by piece" as a possible About headline or line.
+- All About text is in `site.about` in `src/content/site.ts`, approved by the owner. `vite.config.ts` puts it into the static HTML. Copy reflects a focus on backend and architecture, with some DevOps and client requirements.
 
 Done when: the layout matches at 1280, 768 and 375 px, the text column aligns with the portrait height on desktop, and the button scrolls to the footer links.
 
@@ -49,7 +49,7 @@ What it is: a "stack" of six layers with the skills used in each, then a block o
 Layout
 
 - Section tag "03 Skills", `h2` "My toolbox" (kept although it repeats the tag) in the same gradient as the About headline (`.section-title` and `.text-grad` in `layout.css`).
-- Stack: six layers, 6 px gaps, in this order: **Services** (logic and APIs), **Messaging** (events and streams), **Data** (storage), **Testing** (check it works), **Delivery** (ship and run), **Observability** (logs, traces, metrics). The wireframe's Interface layer was dropped (the owner rarely does frontend).
+- Stack: six layers, 6 px gaps, in this order: **Services** (logic and APIs), **Messaging** (events and streams), **Data** (storage), **Testing** (check it works), **Delivery** (ship and run), **Observability** (logs, traces, metrics). The wireframe's Interface layer was dropped (the focus is not frontend).
 - Each layer: 1 px `--line` border, 16 px padding, a 170 px label column and a chip area. The background is teal at 20%, 17%, 14%, 11%, 8%, 5% from top to bottom, set by `nth-child` (a seventh layer needs its own rule).
 - Layer names are `#00c2cb` and sub-labels 68% white, lighter than the shared colours so they reach 4.5:1 contrast on the darkest fill (measured 4.9 to 6.4).
 - Chips: 12 px text, 1 px `--line` border, padding 6 x 12 px, `--primary` background, 8 px gap. Main skills have a teal border (`rgba(0,173,181,.7)`) and a 2 px teal inset underline. No gradient fill (it looked like the Contact button).
@@ -72,5 +72,5 @@ Content decisions
 
 - Chips come from the owner's profile and corrections. Main: C#, .NET, EF Core (kept in Services, as it is how code reaches the data), Kafka, PostgreSQL, xUnit, NSubstitute, Docker, GitHub Actions, OpenTelemetry, Serilog.
 - Azure Service Bus, Event Grid and Event Hubs share one chip, "Azure messaging". The metrics store is Mimir. Microsoft Orleans stays in Services (a model for writing service logic, not a broker).
-- Left out on purpose: frontend basics, general entries, REST (a convention), Nginx, Traefik and SonarQube (only surface use), Linux.
-- Across every layer: Architecture, Quality, Planning, Communication (one-word titles). Quality is about behaviour-driven tests; do not claim TDD, the owner rarely works test-first.
+- Do not add chips without asking; some general entries were left out on purpose.
+- Across every layer: Architecture, Quality, Planning, Communication (one-word titles). Quality is about behaviour-driven tests; do not claim TDD.

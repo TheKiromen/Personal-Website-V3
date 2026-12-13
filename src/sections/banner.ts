@@ -10,10 +10,6 @@ export function initBanner(): PixelBanner | null {
   const buttons = document.querySelectorAll<HTMLButtonElement>('.controls .btn');
   if (!canvas) return null;
 
-  canvas.setAttribute('aria-label', site.banner.canvasLabel);
-  const hintText = hint?.querySelector('.hint-text');
-  if (hintText) hintText.textContent = site.banner.hint;
-
   const onStats = ({ pixels, fps }: BannerStats): void => {
     if (!readout) return;
     const count = `${pixels.toLocaleString('en-US')} pixels`;
