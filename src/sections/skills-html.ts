@@ -39,7 +39,7 @@ export function skillsHtml(): string {
 <h2 class="section-title text-grad">${escape(title)}</h2>
 <div class="stack">${layers.map(layerHtml).join('')}</div>
 <div class="across">
-<h3 class="row-label">${escape(acrossTitle)}</h3>
+<h3 class="across-label">${escape(acrossTitle)}</h3>
 <ul>${items.join('')}</ul>
 </div>`;
 }

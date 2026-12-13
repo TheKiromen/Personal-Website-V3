@@ -1,6 +1,6 @@
 ---
 name: about-skills
-description: Use when building or changing the 02 About section (portrait column, labelled rows, years figure, hobby chips, Contact links button) or the 03 Skills section (layered stack, chips, main skills, Across every layer, layer hover, chip hover effect). Covers build steps 4 and 5. The pixel-noise portrait effect has its own skill.
+description: Use when building or changing the 02 About section (portrait column, labelled rows, years figure, hobby chips, Contact links button) or the 03 Skills section (layered stack, chips, main skills, Across every layer, layer hover). Covers build steps 4 and 5. The pixel-noise portrait effect has its own skill.
 ---
 
 # About and Skills (steps 4 and 5)
@@ -42,29 +42,35 @@ Copy idea saved by the owner [DECIDED to keep, placement open]: "Assembling soft
 
 Done when: the layout matches at 1280, 768 and 375 px, the text column aligns with the portrait height on desktop, and the button scrolls to the footer links.
 
-## Step 5: Skills (03)
+## Step 5: Skills (03) [done, owner approved 2026-12-13]
 
-What it is: a "stack" of six layers (owner's own layers, replacing the wireframe's; see below), each with the skills used there, then a block of skills that apply to every layer. Reference: `#skills`, `.stack`, `.layer`, `.across`.
+What it is: a "stack" of six layers with the skills used in each, then a block of things that apply to every layer. The wireframe (`#skills`, `.stack`, `.layer`, `.across`) is the origin, but the owner changed the layers, content and the block's styling; this file records the final state and wins over the wireframe.
 
 Layout
 
-- Section tag "03 Skills", `h2` "My toolbox" [DECIDED, kept although it repeats the tag] with 16 px below, in the same gradient as the About headline (shared `.text-grad` in `layout.css`).
-- Stack: a grid of six layers with 6 px gaps. In order [DECIDED 2026-12-13]: **Services** (logic and APIs), **Messaging** (events and streams), **Data** (storage), **Testing** (check it works), **Delivery** (ship and run), **Observability** (logs, traces, metrics). The wireframe's Interface layer was dropped (the owner rarely does frontend). Each layer: 1 px `--line` border, 16 px padding, grid with a 170 px label column (label uses the small teal uppercase style plus a 11 px muted sub-label) and a chip area; the background is teal at 20%, 17%, 14%, 11%, 8%, 5% from the top layer to the bottom one, so the stack fades out.
-- Chips: 12 px text, 1 px `--line` border, padding 6 x 12 px, `--primary` background, wrapped with 8 px gap. **Main skills** (daily drivers) get a quiet teal border (`rgba(0,173,181,.7)`) and a 2 px teal inset underline. Do not use a gradient fill (it looked like the Contact button).
-- Below the stack: "Across every layer" (small teal label) with a top border and 24 px margin above. A list laid out as `repeat(auto-fit, minmax(200px, 1fr))` with 16 x 24 px gaps; each item has a 2 px teal left edge (55%), 12 px left padding, a bold title and a muted one-line description. Items [DECIDED 2026-12-13]: Architecture, Quality (behaviour-driven tests), Planning, Communication, one-word titles. Quality replaces the wireframe's Design; do not claim TDD, the owner rarely does real test-first work. Testing tools are their own layer.
+- Section tag "03 Skills", `h2` "My toolbox" (kept although it repeats the tag) in the same gradient as the About headline (`.section-title` and `.text-grad` in `layout.css`).
+- Stack: six layers, 6 px gaps, in this order: **Services** (logic and APIs), **Messaging** (events and streams), **Data** (storage), **Testing** (check it works), **Delivery** (ship and run), **Observability** (logs, traces, metrics). The wireframe's Interface layer was dropped (the owner rarely does frontend).
+- Each layer: 1 px `--line` border, 16 px padding, a 170 px label column and a chip area. The background is teal at 20%, 17%, 14%, 11%, 8%, 5% from top to bottom, set by `nth-child` (a seventh layer needs its own rule).
+- Layer names are `#00c2cb` and sub-labels 68% white, lighter than the shared colours so they reach 4.5:1 contrast on the darkest fill (measured 4.9 to 6.4).
+- Chips: 12 px text, 1 px `--line` border, padding 6 x 12 px, `--primary` background, 8 px gap. Main skills have a teal border (`rgba(0,173,181,.7)`) and a 2 px teal inset underline. No gradient fill (it looked like the Contact button).
+- "Across every layer": its own `.across-label`, bold uppercase 13 px, 85% white, with a line running to its right, 28 px above. It must read as neither a section heading nor a layer name.
+- Below it a list, `repeat(auto-fit, minmax(200px, 1fr))`, 24 px gaps; each item has a 2 px teal left edge (55%), a 15 px `#00c2cb` title and a 13 px description at 75% white.
 
 Behaviour
 
-- Layer hover (pointer devices): border turns teal and the layer widens slightly (`margin-inline: -6px`, `padding-inline: 22px`) with a 0.2 s transition. Apply it only for `(hover: hover) and (pointer: fine)`, and keep it from causing horizontal page scroll. No transition with reduced motion.
-- Chips are static (not links) unless the owner wants them to link somewhere [OPEN].
-- [DECIDED, will be built, not designed yet] Chip hover lighting nearby pixels. Build iteratively after the plain Skills section works. Pointer devices only; no effect on touch or with reduced motion. One cheap canvas, paused off screen, never blocks reading.
+- Layer hover (mouse only): border turns teal and the layer widens (`margin-inline: -6px`, `padding-inline: 22px`), 0.2 s; no transition with reduced motion.
+- Chips are static: no links and no hover effect. A pixel shimmer around the hovered chip was built and dropped, because it suggested the chips can be clicked.
+- At 480 px and below each layer stacks (label above chips). The list reflows to one column by itself.
 
-Responsiveness
+Implementation
 
-- At 480 px and below each layer stacks (label above chips). The "Across every layer" list reflows to one column automatically.
+- All text is in `site.skills` in `src/content/site.ts`; each layer has `main` and `other` chip lists (main ones are shown first and underlined).
+- `src/sections/skills-html.ts` turns it into static HTML at build time (the `<!-- skills -->` marker in `index.html`, replaced in `vite.config.ts`), so the section has no runtime script.
+- Layer names are `h3`, chips are list items, main chips also carry a hidden "(main skill)".
 
-Implementation (layout built 2026-12-12, content is the wireframe's placeholders): all text is in `site.skills` in `site.ts` (per layer `main` and `other` chip lists). `src/sections/skills-html.ts` turns it into static HTML at build time (the `<!-- skills -->` marker in `index.html`, replaced by `vite.config.ts`), so the section needs no script. Layer names are `h3`, chips are list items, main chips also carry a hidden "(main skill)" for screen readers. The four background strengths are set by `nth-child`, so a seventh layer would need its own.
+Content decisions
 
-Content [DECIDED 2026-12-13, to be fine-tuned]: chip lists are in `site.ts`, taken from the owner's profile and corrections; no frontend basics or general entries. Main chips [DECIDED]: C#, .NET, EF Core (kept in Services, as it is how code reaches the data), Kafka, PostgreSQL, xUnit, NSubstitute, Docker, GitHub Actions, OpenTelemetry, Serilog. The metrics store is Mimir. Azure Service Bus, Event Grid and Event Hubs share the one chip "Azure messaging". Left out on purpose: REST (a convention), Nginx, Traefik and SonarQube (only surface use), Linux (dropped by the owner). Quality wording approved. [OPEN] final fine-tuning.
-
-Done when: the stack, fade, main-chip style and hover match the wireframe, and there is no horizontal scroll at 320 px.
+- Chips come from the owner's profile and corrections. Main: C#, .NET, EF Core (kept in Services, as it is how code reaches the data), Kafka, PostgreSQL, xUnit, NSubstitute, Docker, GitHub Actions, OpenTelemetry, Serilog.
+- Azure Service Bus, Event Grid and Event Hubs share one chip, "Azure messaging". The metrics store is Mimir. Microsoft Orleans stays in Services (a model for writing service logic, not a broker).
+- Left out on purpose: frontend basics, general entries, REST (a convention), Nginx, Traefik and SonarQube (only surface use), Linux.
+- Across every layer: Architecture, Quality, Planning, Communication (one-word titles). Quality is about behaviour-driven tests; do not claim TDD, the owner rarely works test-first.

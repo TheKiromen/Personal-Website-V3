@@ -42,6 +42,15 @@
   background: rgba(0, 173, 181, 0.05);
 }
 
+/* Lighter than the shared label and muted colours, to keep small text readable on the teal fill */
+.layer .row-label {
+  color: #00c2cb;
+}
+
+.layer .layer-sub {
+  color: rgba(238, 238, 238, 0.68);
+}
+
 /* Widens into the page margin; the padding grows by the same amount, so the content stays put */
 @media (hover: hover) and (pointer: fine) {
   .layer:hover {
@@ -79,16 +88,35 @@
 }
 
 .across {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  margin-top: 28px;
+}
+
+/* Grey with a rule running from it: a label for the block, not a section or a layer */
+.across-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  color: rgba(238, 238, 238, 0.85);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.across-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
 
 .across ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px 24px;
-  margin: 12px 0 0;
+  /* The bigger row gap keeps the items apart when they stack */
+  gap: 24px;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -100,6 +128,14 @@
 
 .across b {
   display: block;
+  margin-bottom: 2px;
+  color: #00c2cb;
+  font-size: 15px;
+}
+
+/* Bigger and brighter than the layer sub-labels, so these lines do not read as a footnote */
+.across .layer-sub {
+  color: rgba(238, 238, 238, 0.75);
   font-size: 13px;
 }
 
