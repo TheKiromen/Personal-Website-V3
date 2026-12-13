@@ -11,11 +11,6 @@
   top: 8px;
 }
 
-/* Room below the last section. The footer (step 7) brings its own 56px gap, so drop this then */
-main {
-  padding-bottom: 56px;
-}
-
 main > section {
   margin-top: 56px;
 }

@@ -120,4 +120,17 @@ export const site = {
       },
     ],
   },
+  /** Closing band and contact links. Turned into static HTML at build time (footer-html.ts). */
+  footer: {
+    title: 'Find me online',
+    intro: 'Got a question or something to build? Email is the best way to reach me.',
+    linkedin: { url: 'https://www.linkedin.com/in/dkrucze/', handle: 'linkedin.com/in/dkrucze' },
+    github: { url: 'https://github.com/TheKiromen', handle: 'github.com/TheKiromen' },
+    /**
+     * The address in base64, so it is never in plain text in the repo or the HTML.
+     * In a browser console: btoa('you@example.com')
+     */
+    emailBase64: 'ZGtydWN6ZUBnbWFpbC5jb20=',
+    emailNoScript: 'Enable JavaScript to see the address',
+  },
 } as const;

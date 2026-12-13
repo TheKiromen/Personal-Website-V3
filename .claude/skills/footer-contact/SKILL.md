@@ -38,6 +38,10 @@ Removed in the wireframe, do not bring back: the dotted pixel corner on hover, f
 
 Each row is a link with a clear name (for example "LinkedIn, linkedin.com/in/..."); decorative pixels and icons are `aria-hidden`; visible focus ring on the row.
 
+## Built
+
+Markup is generated at build time (`src/sections/footer-html.ts`, content in `site.ts` `footer`), script in `src/sections/footer.ts`, styles in `src/styles/footer.css`. The heading uses the shared gradient text like the other headings. [DECIDED, overrides the wireframe] Signature: the navbar's SVG logo, larger (52 px), on the left; beside it "Name | Software Engineer", a strip of 20 pixels and the copyright line. At 480 px and below name and role stack (logo 44 px). The email is base64 in `site.ts` (`footer.emailBase64`). Handles may wrap only at slashes where possible. [DECIDED, overrides the wireframe] The shortened, sliding rows apply only above 480 px (the owner found them odd and wrapping on narrow screens); at 360 px and below the rows are tighter and the handle is 12 px. [DECIDED, overrides the wireframe] On touch devices and at 480 px and below, the copy button is a full-height 56 px button at the right end of the email row and replaces the envelope marker (the small button next to the address was hard to tap). LinkedIn, GitHub, the email address and the intro line are real, owner approved. [DECIDED] All three contact links open in a new tab, the email one too.
+
 ## Open
 
 [OPEN] real URLs and handles (GitHub account is `TheKiromen`), intro line, display name for the copyright line, the real email address, optional extra rows (none wanted so far).

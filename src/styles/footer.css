@@ -1,0 +1,430 @@
+/* Closing band that is also the contact section; it spans the viewport past the body padding */
+footer {
+  margin-top: 56px;
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 28px max(16px, env(safe-area-inset-right, 0px))
+    calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--line);
+  background: #1b2027;
+}
+
+.close {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'intro list'
+    'sign list';
+  gap: 24px 28px;
+}
+
+.close-intro {
+  grid-area: intro;
+}
+
+/* Signature: large logo on the left; name, pixels and copyright in a column beside it */
+.sign {
+  display: flex;
+  grid-area: sign;
+  align-self: end;
+  align-items: center;
+  gap: 18px;
+}
+
+.sign-logo {
+  flex: none;
+}
+
+.sign-logo .brand-logo {
+  height: 52px;
+}
+
+.sign-text {
+  min-width: 0;
+}
+
+.sign-name {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.sign-sep {
+  margin: 0 8px;
+  color: var(--muted);
+}
+
+.sign-role {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.sign small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.strip {
+  display: flex;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.strip span {
+  width: 6px;
+  height: 6px;
+  background: var(--detail);
+  opacity: 0.8;
+}
+
+.strip span:nth-child(3n) {
+  background: var(--green);
+}
+
+.strip span:nth-child(5n) {
+  opacity: 0.25;
+}
+
+/* Link rows. The slot is the hover area */
+.tiles {
+  display: grid;
+  grid-area: list;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.slot {
+  position: relative;
+  min-width: 0;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--secondary);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.fill-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  fill-rule: evenodd;
+}
+
+.stroke-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.tile .txt {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tile .label {
+  color: var(--detail);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tile .handle {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* The email row is one big mailto link through its address */
+.tile .stretch {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tile .stretch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tile .stretch:focus-visible {
+  outline: none;
+}
+
+.tile:has(.stretch:focus-visible) {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px;
+}
+
+.tile .go {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: color 0.2s;
+}
+
+.tile .go svg {
+  transition: transform 0.25s;
+}
+
+.tile .arr {
+  display: inline-block;
+  transform-origin: 100% 50%;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.slot:hover .go,
+.slot:has(:focus-visible) .go {
+  color: var(--highlight);
+}
+
+.slot:hover .arr,
+.slot:has(:focus-visible) .arr,
+.slot:active .arr {
+  transform: scale(2);
+}
+
+/* Makes room for the bigger arrow */
+.slot:hover .go svg,
+.slot:has(:focus-visible) .go svg,
+.slot:active .go svg {
+  transform: translateX(-12px);
+}
+
+.slot:hover .tile,
+.slot:has(:focus-visible) .tile {
+  border-color: var(--detail);
+}
+
+.mailline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.copy-btn {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Larger hit area */
+.copy-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  border-color: var(--highlight);
+  background-color: rgba(0, 173, 181, 0.25);
+  color: var(--text);
+}
+
+.copy-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.5;
+}
+
+.copy-btn .ok,
+.copy-btn.is-done .cp {
+  display: none;
+}
+
+.copy-btn.is-done {
+  color: var(--highlight);
+}
+
+.copy-btn.is-done .ok {
+  display: block;
+}
+
+/* Loose pixels that gather into the row's end */
+.gather {
+  position: absolute;
+  top: 5px;
+  right: 0;
+  bottom: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 5px;
+  pointer-events: none;
+}
+
+.gather i {
+  width: 5px;
+  height: 5px;
+  opacity: 0;
+  transform: translate(var(--x), var(--y));
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s;
+}
+
+/* Touch: pixels only while a row is pressed */
+.slot:active .gather i {
+  opacity: 1;
+  transform: none;
+}
+
+/* The sliding rows need room, so narrow windows keep full-width rows like touch screens */
+@media (hover: hover) and (pointer: fine) and (min-width: 481px) {
+  .tile {
+    width: calc(100% - 72px);
+    transition:
+      width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.2s;
+  }
+
+  .gather i {
+    opacity: 0.55;
+  }
+
+  .slot:hover .tile,
+  .slot:has(:focus-visible) .tile {
+    width: 100%;
+  }
+
+  .slot:hover .gather i,
+  .slot:has(:focus-visible) .gather i {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .close {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'intro'
+      'list'
+      'sign';
+  }
+}
+
+/* Phones: name over role, so neither wraps at random */
+@media (max-width: 480px) {
+  .sign {
+    gap: 14px;
+  }
+
+  .sign-logo .brand-logo {
+    height: 44px;
+  }
+
+  .sign-name b,
+  .sign-role {
+    display: block;
+  }
+
+  .sign-sep {
+    display: none;
+  }
+}
+
+/* Small phones: a shorter pixel line beside the logo */
+@media (max-width: 360px) {
+  .strip span:nth-child(n + 17) {
+    display: none;
+  }
+}
+
+/* Small phones: tighter rows, so an address stays on one line */
+@media (max-width: 360px) {
+  .tile {
+    gap: 10px;
+    padding: 12px 10px;
+  }
+
+  .glyph {
+    width: 22px;
+  }
+
+  .tile .handle {
+    font-size: 12px;
+  }
+}
+
+/* Touch and narrow screens: copy is its own large button at the row's end, well away from the
+   address, and takes the place of the envelope marker */
+@media (pointer: coarse), (max-width: 480px) {
+  .tile:has(.copy-btn:not([hidden])) {
+    padding-right: 64px;
+  }
+
+  .tile:has(.copy-btn:not([hidden])) .go {
+    display: none;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 56px;
+    height: auto;
+    border-left-color: var(--line);
+  }
+
+  .copy-btn::after {
+    content: none;
+  }
+
+  .copy-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile .arr,
+  .tile .go svg,
+  .gather i {
+    transition: none;
+  }
+}
