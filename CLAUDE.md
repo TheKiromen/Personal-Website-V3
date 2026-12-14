@@ -51,9 +51,9 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 | 6 | Process | `process-picture` | Done, owner approved. |
 | 7 | Footer and contact | `footer-contact` | Done, owner approved. Not checked: real clipboard copy, touch press. |
 | 8 | Extras: years counting up, portrait pixel noise | `about-skills`, `portrait-pixel-noise` | Done (built in step 4). |
-| 9 | Polish, accessibility, real-phone test, final deploy | `workflow` | In progress: favicon, review fixes and doc tidy done. |
+| 9 | Polish, accessibility, real-phone test, final deploy | `workflow` | In progress: favicon, review fixes, doc tidy, section labels done. Accessibility and performance pass done in headless Edge (keyboard order and focus rings, anchors, reduced motion, 320 to 1920 px plus landscape and 200% zoom without horizontal scroll, layout shift at most 0.03, no frames requested when idle). Not checked: screen reader, real phone, Firefox, Safari. |
 
-Still to check for every piece in step 9: real phone, Firefox, Safari, reduced motion and keyboard focus. First deploy works at `https://thekiromen.github.io/Personal-Website-V3/`.
+Still to check for every piece in step 9: real phone, Firefox and Safari. First deploy works at `https://thekiromen.github.io/Personal-Website-V3/`.
 
 ---
 

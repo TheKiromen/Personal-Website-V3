@@ -170,12 +170,13 @@
   }
 }
 
+/* The logo stands still and cannot be pressed, so nothing invites a press */
 @media (prefers-reduced-motion: reduce) {
-  .hint i {
-    animation: none;
+  .hint {
+    display: none;
   }
 
-  .hint {
-    transition: none;
+  .banner-canvas {
+    cursor: default;
   }
 }

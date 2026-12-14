@@ -47,6 +47,7 @@ Where the owner changed the wireframe [DECIDED]:
 - The shortened, sliding rows apply only above 480 px; at 360 px and below the rows are tighter and the handle is 12 px.
 - On touch devices and at 480 px and below, the copy button is a full-height 56 px button at the right end of the email row and replaces the envelope marker.
 - All three contact links open in a new tab, the email one too.
+- Row labels are bold 11 px in `#00c2cb`, not `--detail`, to reach 4.5:1 contrast on the row fill.
 
 ## Done when
 

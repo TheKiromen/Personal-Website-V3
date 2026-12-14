@@ -37,8 +37,11 @@ export const bannerConfig = {
   /** Readout of particle count and frame rate. */
   stats: { everyMs: 250 },
 
-  /** Adaptive budget (internal only): if the average frame time stays high, the budget drops. */
-  adaptive: { frameMsLimit: 24, afterMs: 2500, shrink: 0.75, minBudget: 800, smoothing: 0.95 },
+  /**
+   * Adaptive budget (internal only): if the average frame time stays high, the budget drops.
+   * 40 ms is 25 fps, so a browser capped at 30 fps (battery saving) keeps its pixels.
+   */
+  adaptive: { frameMsLimit: 40, afterMs: 2500, shrink: 0.75, minBudget: 800, smoothing: 0.95 },
 
   /**
    * Sampling grid. The step is whole device pixels (so spacing and square size are uniform, no moire)

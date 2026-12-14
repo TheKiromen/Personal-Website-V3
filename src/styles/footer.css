@@ -147,8 +147,9 @@ footer {
 }
 
 .tile .label {
-  color: var(--detail);
+  color: #00c2cb; /* lighter than --detail, which is under 4.5:1 on the row fill */
   font-size: 11px;
+  font-weight: bold;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }

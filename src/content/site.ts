@@ -17,6 +17,8 @@ export const site = {
     logoSrc: 'logo.svg',
     /** Accessible name of the banner canvas. */
     canvasLabel: 'Interactive pixel logo. Press and hold to attract the pixels.',
+    /** Accessible name with reduced motion, where the logo cannot be pressed. */
+    staticLabel: 'Pixel logo',
     hint: 'Press and hold to attract the pixels',
   },
   about: {

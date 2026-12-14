@@ -1,6 +1,7 @@
 import { site } from '../content/site';
 import { PixelBanner, type BannerStats, type DensityMode } from '../pixel/engine';
 import { loadLogoShapes } from '../pixel/shapes';
+import { prefersReducedMotion } from '../util/media';
 
 /** Starts the pixel banner: reads the logo SVG's shapes (same origin), then hands them to the engine. */
 export function initBanner(): PixelBanner | null {
@@ -9,6 +10,7 @@ export function initBanner(): PixelBanner | null {
   const readout = document.querySelector<HTMLElement>('.readout-text');
   const buttons = document.querySelectorAll<HTMLButtonElement>('.controls .btn');
   if (!canvas) return null;
+  if (prefersReducedMotion()) canvas.setAttribute('aria-label', site.banner.staticLabel);
 
   const onStats = ({ pixels, fps }: BannerStats): void => {
     if (!readout) return;
