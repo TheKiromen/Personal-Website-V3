@@ -59,6 +59,7 @@ export const site = {
           'OAuth 2.0',
           'Keycloak',
           'OpenFGA',
+          'MCP',
         ],
       },
       {
@@ -83,7 +84,16 @@ export const site = {
         name: 'Delivery',
         sub: 'ship and run',
         main: ['Docker', 'GitHub Actions'],
-        other: ['Azure', 'Kubernetes', 'Helm', 'Terraform', 'Flux'],
+        other: [
+          'Azure',
+          'Kubernetes',
+          'Helm',
+          'Terraform',
+          'Flux',
+          'Agentic coding',
+          'Context engineering',
+          'Agent workflows',
+        ],
       },
       {
         name: 'Observability',

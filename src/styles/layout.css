@@ -26,16 +26,24 @@ main > section.hero {
   margin: 0 auto;
 }
 
-/* Small numbered section tag ("02 About") */
+/* Numbered section label ("02 About") with a line running to the right edge */
 .tag {
-  display: inline-block;
-  margin-bottom: 14px;
-  padding: 1px 8px;
-  border: 1px solid var(--detail);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
   color: var(--detail);
-  font-size: 10px;
+  font-size: 16px;
+  font-weight: bold;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.tag::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(0, 173, 181, 0.7), rgba(0, 173, 181, 0.1));
 }
 
 /* Section heading (Skills, Process) */

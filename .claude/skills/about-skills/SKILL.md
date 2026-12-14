@@ -72,5 +72,6 @@ Content decisions
 
 - Chips come from the owner's profile and corrections. Main: C#, .NET, EF Core (kept in Services, as it is how code reaches the data), Kafka, PostgreSQL, xUnit, NSubstitute, Docker, GitHub Actions, OpenTelemetry, Serilog.
 - Azure Service Bus, Event Grid and Event Hubs share one chip, "Azure messaging". The metrics store is Mimir. Microsoft Orleans stays in Services (a model for writing service logic, not a broker).
+- AI work has no layer of its own [DECIDED, the owner found there were enough layers]: MCP sits in Services (the owner has used MCP servers, not built one; do not claim building), and Agentic coding, Context engineering and Agent workflows sit in Delivery.
 - Do not add chips without asking; some general entries were left out on purpose.
 - Across every layer: Architecture, Quality, Planning, Communication (one-word titles). Quality is about behaviour-driven tests; do not claim TDD.

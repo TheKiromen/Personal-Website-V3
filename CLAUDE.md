@@ -47,7 +47,7 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 | 2 | Navbar | `site-shell` | Done, owner approved. |
 | 3 | Banner | `banner-engine` | Built, layout approved. Without JavaScript it shows the static logo. Not checked: vanish effect, touch, reduced motion, real frame rate. |
 | 4 | About | `about-skills`, `portrait-pixel-noise` | Done, owner approved (copy, layout, portrait effect). Only the real photo is missing. |
-| 5 | Skills | `about-skills` | Done, owner approved. Possibly bigger section tags (owner idea). |
+| 5 | Skills | `about-skills` | Done, owner approved. |
 | 6 | Process | `process-picture` | Done, owner approved. |
 | 7 | Footer and contact | `footer-contact` | Done, owner approved. Not checked: real clipboard copy, touch press. |
 | 8 | Extras: years counting up, portrait pixel noise | `about-skills`, `portrait-pixel-noise` | Done (built in step 4). |
@@ -83,7 +83,7 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 ### Wireframe-only things that must NOT ship [DECIDED]
 
 - The top legend bar ("Wireframe v0.1", placeholder/interactive keys).
-- The `Interaction` notes (`.note`) under each section are documentation. The small numbered section tags are part of the look and stay [DECIDED, keep for now]: "02 About", "03 Skills", "04 Process". The banner tag reads "01 Playground" (see below).
+- The `Interaction` notes (`.note`) under each section are documentation. The numbered section labels stay [DECIDED] (restyled bigger than the wireframe, see `site-shell`): "02 About", "03 Skills", "04 Process". The banner tag reads "01 Playground" (see below).
 - Dashed placeholder boxes (`.ph`) and grey placeholder bars (`.bar`): replace with real content.
 - The banner's "prototype control" caption. [DECIDED by the owner, overrides the wireframe] The pixel-density buttons (Low, Medium, High, Auto) and the pixel count and FPS readout stay on the page, with the label "Pixel density".
 
