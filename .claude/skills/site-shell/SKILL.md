@@ -13,7 +13,7 @@ Goal: an empty but real page skeleton with all styles hooked up, deployable, bef
 
 1. Node major version is pinned in `.nvmrc` and `engines`; section tags are kept.
 2. Create the Vite + TypeScript (strict) project with the folder structure in `CLAUDE.md`. Add ESLint and Prettier (no test framework). `.gitignore` already covers `node_modules/`, `dist/`, caches, env files and `.claude/settings.local.json`; only add to it if the scaffold creates something new.
-3. `index.html`: `<html lang="en">`, `viewport` meta with `viewport-fit=cover`, `theme-color`, title and description (from `site.meta`), favicon links, canonical `https://dkrucze.com/`, later Open Graph tags. Order: skip link, `<nav>`, `<main id="top">` with one `<section>` per part (banner, `#about`, `#skills`, `#how`), then `<footer id="links">`.
+3. `index.html`: `<html lang="en">`, `viewport` meta with `viewport-fit=cover`, `theme-color`, title and description (from `site.meta`), favicon links, canonical `https://dkrucze.com/`, Open Graph and Twitter tags. Order: skip link, `<nav>`, `<main id="top">` with one `<section>` per part (banner, `#about`, `#skills`, `#how`), then `<footer id="links">`.
 4. Styles: import `tokens.css`, then `base.css`, then `layout.css`, then one CSS file per section (imported from `main.ts` or per section module).
    - `base.css`: `* { box-sizing: border-box }`, margin reset for `h1, h2, h3, p`, `img { max-width: 100% }`, `[hidden] { display: none !important }`, body font and colours, `a { color: inherit }`, focus-visible ring, `color-scheme: dark`.
    - Body horizontal padding is `max(16px, env(safe-area-inset-left/right))` so content clears notches.

@@ -10,6 +10,7 @@ export function fillPage(html: string): string {
   const values: Record<string, string> = {
     TITLE: meta.title,
     DESCRIPTION: meta.description,
+    SHARE_IMAGE_ALT: `Pixel logo with the name ${name} and the title ${role}`,
     NAME: name,
     ROLE: role,
     NOT_FOUND_TITLE: notFound.title,

@@ -43,7 +43,7 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 
 | # | Piece | Skill | Status |
 |---|-------|-------|--------|
-| 1 | Scaffold, global styles, deploy | `site-shell` | Done. Favicon set added in finalization; Open Graph is deferred to finalization. |
+| 1 | Scaffold, global styles, deploy | `site-shell` | Done. Favicon set and link preview added in finalization. |
 | 2 | Navbar | `site-shell` | Done, owner approved. |
 | 3 | Banner | `banner-engine` | Built, layout approved. Without JavaScript it shows the static logo. Not checked: vanish effect, touch, reduced motion, real frame rate. |
 | 4 | About | `about-skills`, `portrait-pixel-noise` | Done, owner approved (copy, layout, portrait effect). Only the real photo is missing. |
@@ -93,7 +93,7 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 - Page `h1` [DECIDED]: in the navbar, wrapping the brand link: logo, name, a muted `|` separator (aria-hidden) and the role (muted, regular weight). There is no second `h1` in the banner. At 400 px and below the name and role stack beside the logo (separator hidden). Bar height: 57 px on desktop, up to about 108 px on phones.
 - Page title and description [DECIDED]: `site.meta` in `src/content/site.ts`.
 - Favicon [DECIDED]: the owner's round logo, `public/favicon.svg` (512 x 512, dark circle, teal to green). `public/favicon-32.png` (fallback for browsers without SVG icons) and `public/apple-touch-icon.png` (180 px, opaque `#222831`, 10 px margin) are rendered from it, so re-render both if the SVG changes.
-- Open Graph and Twitter card, share image [OPEN, discuss and do before finalization].
+- Link preview [DECIDED]: Open Graph tags and a large Twitter card in `index.html`, using the page title and description. `public/og-image.png` (1200 x 630) is the logo, name and role on `#222831` with the page gradient along the bottom, no photo. It is a rendered picture, so re-render it if the logo, name or role changes. The tags point at `https://dkrucze.com/`, so check the preview after go-live.
 - 404 page [DECIDED]: `404.html`, a second Vite input, with no scripts: the brand bar, "404" built from pixels, a short message and a button home (text in `site.notFound`, styles in `notfound.css`). GitHub Pages shows it for unknown addresses; `vite preview` answers those with an empty 404, so open `404.html` directly to check it.
 - Licence [DECIDED]: no licence file (all rights reserved).
 - Density buttons at 480 px and below [DECIDED]: at least 40 px tall, each as wide as its own label (equal-width columns looked packed).
@@ -176,7 +176,7 @@ repo-root/
   404.html                      page for unknown addresses
   package.json, tsconfig.json, vite.config.ts, eslint/prettier config
   .github/workflows/deploy.yml  build, upload artifact, deploy to Pages
-  public/                       logo.svg, favicon set, robots.txt, later og-image and CNAME
+  public/                       logo.svg, favicon set, og-image.png, robots.txt, later CNAME
   src/
     main.ts                     imports the styles, starts each section
     content/site.ts             all real text, links, handles, stage texts
@@ -195,7 +195,7 @@ repo-root/
 
 Real contact details, names, handles, copy and stage texts live in one content file (`src/content/site.ts`), not scattered through markup or code. `index.html` holds `%PLACEHOLDERS%` that `vite.config.ts` fills from it at build time, so the page is complete without JavaScript (section labels such as "What I do" stay in `index.html`). Do not put personal details in code comments, commit messages, or requests to outside services unless the owner asks. The email address is stored encoded, never in plain text (see `footer-contact`).
 
-Content still missing [OPEN]: the portrait photo and its alt text, and the share image.
+Content still missing [OPEN]: the portrait photo and its alt text.
 
 ### Quality bar [DECIDED]
 
