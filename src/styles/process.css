@@ -113,19 +113,28 @@
   color: var(--highlight);
 }
 
+/* The live stage and the hidden copies share one cell, so the card never changes height */
 .process-card {
+  display: grid;
   padding: clamp(20px, 3vw, 28px);
   border-top: 1px solid var(--line);
 }
 
 .process-stage {
+  grid-area: 1 / 1;
+  align-self: start;
   padding: 4px 0 4px clamp(14px, 2vw, 18px);
   border-left: 3px solid;
   border-image: linear-gradient(180deg, var(--detail) 0%, 65%, var(--green) 100%) 1;
 }
 
+.process-ghost {
+  visibility: hidden;
+}
+
 .process-title {
   margin-bottom: 10px;
+  font-weight: bold;
   font-size: clamp(16px, 1vw + 9px, 17px);
 }
 
@@ -164,6 +173,10 @@
   .process-rail button {
     flex: 1 1 0;
     min-width: 0;
+    /* The height of number plus name, so the rail does not dip while the name moves between tabs */
+    min-height: calc(
+      22px + 1.6 * clamp(13px, 2.2vw, 15px) + min(22px, 1.6 * clamp(12px, 2vw, 14px))
+    );
     padding: 9px 0 12px;
     transition:
       color 0.2s,

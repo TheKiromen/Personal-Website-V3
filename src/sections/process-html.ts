@@ -17,6 +17,11 @@ export function processHtml(): string {
     ({ name }, i) =>
       `<button type="button"><small>${i + 1}</small><span class="process-name">${escape(name)}</span></button>`,
   );
+  // Hidden copies of every stage hold the card at the height of the longest one
+  const ghosts = stages.map(
+    ({ name, text }, i) =>
+      `<div class="process-stage process-ghost" aria-hidden="true"><p class="process-title">${i + 1} · ${escape(name)}</p><p class="process-text">${escape(text)}</p></div>`,
+  );
   return `<span class="tag">04 Process</span>
 <h2 class="section-title text-grad">${escape(title)}</h2>
 <ol class="process-fallback">${list.join('')}</ol>
@@ -33,6 +38,7 @@ ${tabs.join('')}
 <h3 class="process-title"><span class="process-number"></span> · <span class="process-heading"></span></h3>
 <p class="process-text"></p>
 </div>
+${ghosts.join('')}
 </div>
 </div>`;
 }

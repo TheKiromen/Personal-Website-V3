@@ -52,7 +52,8 @@ The canvas gets an accessible name; the tabs are real `<button>`s with `aria-cur
 ## Open
 
 - [DECIDED] Stage texts are written and approved by the owner (`src/content/site.ts`), in the owner's first person; do not reword without asking.
-- [OPEN] A second look on a real phone and tablet (the rail was only checked in an emulator at 375 and 320 px).
+- The rail and card keep one height through every stage [DECIDED, after the page jumped on a real phone]: the narrow tabs have a `min-height` for number plus name, and hidden copies of all stages (`.process-ghost`) size the card to the longest text.
+- [OPEN] A second look on a real tablet.
 
 ## Done when
 
