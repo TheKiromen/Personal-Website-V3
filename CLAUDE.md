@@ -34,7 +34,7 @@ Before working on an area, load its skill (use the Skill tool or `/skill-name`).
 ### Do not forget
 
 - **Custom domain switch (step 9):** when `dkrucze.com` goes live, in one step: add `public/CNAME` containing `dkrucze.com`, change `base` in `vite.config.ts` from `/Personal-Website-V3/` back to `/`, set the DNS records at Porkbun (apex plus `www` CNAME), enable "Enforce HTTPS" in Pages settings, and check both `dkrucze.com` and `www.dkrucze.com`. If `base` is not changed, the site loads without CSS and JS.
-- **Portrait photo and alt text (step 9, finalization):** `src/assets/portrait.png` is a generated placeholder silhouette (1080 x 1920) and `about.portraitAlt` in `src/content/site.ts` describes the placeholder. Once the owner's photo is in: replace the file, write real alt text, add responsive sizes and a modern format, and check the 400 px crop.
+- **Portrait photo and alt text (step 9, finalization):** `src/assets/portrait.png` is a generated placeholder silhouette (1080 x 1920) and `about.portraitAlt` in `src/content/site.ts` describes the placeholder. Once the owner's photo is in: replace the file (strip its metadata first, such as camera and location data, and commit only the web-sized version: the repo is public and keeps history), write real alt text, add responsive sizes and a modern format, and check the 400 px crop.
 - **Banner logo (step 9, finalization):** `public/logo.svg` is the owner's SVG (800 x 320, 2.5 : 1). The engine reads its shapes (rects become pixel blocks, paths are filled), so the SVG must have explicit `width`, `height` and `viewBox`, plain paths and rects only, and no background rectangle (the original export had an opaque `#222831` full-size rect, which was removed; the engine now ignores such a rect with a warning, but check new exports anyway). In step 9: confirm this is the final logo, test it in Chrome, Firefox and Safari, and re-check the banner from 320 to 3000 px.
 
 ### Build order and progress
@@ -94,7 +94,8 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 - Page title and description [DECIDED]: `site.meta` in `src/content/site.ts`.
 - Favicon [DECIDED]: the owner's round logo, `public/favicon.svg` (512 x 512, dark circle, teal to green). `public/favicon-32.png` (fallback for browsers without SVG icons) and `public/apple-touch-icon.png` (180 px, opaque `#222831`, 10 px margin) are rendered from it, so re-render both if the SVG changes.
 - Open Graph and Twitter card, share image [OPEN, discuss and do before finalization].
-- Custom 404 page and licence [OPEN, decide before finalization].
+- 404 page [DECIDED]: `404.html`, a second Vite input, with no scripts: the brand bar, "404" built from pixels, a short message and a button home (text in `site.notFound`, styles in `notfound.css`). GitHub Pages shows it for unknown addresses; `vite preview` answers those with an empty 404, so open `404.html` directly to check it.
+- Licence [DECIDED]: no licence file (all rights reserved).
 - Density buttons at 480 px and below [DECIDED]: at least 40 px tall, each as wide as its own label (equal-width columns looked packed).
 
 ### Stack and delivery
@@ -172,6 +173,7 @@ repo-root/
   .claude/skills/               project skills, one folder each with SKILL.md (committed)
   reference/                    wireframe.html, CLAUDE.wireframe.md (read-only reference)
   index.html                    page skeleton with %PLACEHOLDERS% for content
+  404.html                      page for unknown addresses
   package.json, tsconfig.json, vite.config.ts, eslint/prettier config
   .github/workflows/deploy.yml  build, upload artifact, deploy to Pages
   public/                       logo.svg, favicon set, robots.txt, later og-image and CNAME
@@ -181,7 +183,7 @@ repo-root/
     assets/                     portrait
     styles/                     tokens, base, layout and one file per section
     sections/
-      *-html.ts                 build-time markup from content (page, skills, process, footer)
+      *-html.ts                 build-time markup (page, skills, process, footer, notfound)
       escape.ts                 HTML escaping for the above
       nav, banner, about, portrait, process, footer .ts   runtime behaviour
     pixel/                      banner engine (framework-free): engine, config, shapes, sampling, logo

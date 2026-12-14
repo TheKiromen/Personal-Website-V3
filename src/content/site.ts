@@ -41,6 +41,12 @@ export const site = {
     /** PLACEHOLDER, replace together with src/assets/portrait.png. */
     portraitAlt: 'Placeholder silhouette for a full-body portrait of Dominik Kruczek',
   },
+  /** The 404 page (404.html). */
+  notFound: {
+    title: "This page doesn't exist",
+    text: 'The address may be mistyped, or the page has moved.',
+    button: 'Back to the home page',
+  },
   /** Turned into static HTML at build time (src/sections/skills-html.ts). */
   skills: {
     title: 'My toolbox',

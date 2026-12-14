@@ -6,12 +6,15 @@ import { escape } from './escape.ts';
  * page holds the real text without JavaScript and site.ts is the only place to edit it.
  */
 export function fillPage(html: string): string {
-  const { name, role, meta, banner, about } = site;
+  const { name, role, meta, banner, about, notFound } = site;
   const values: Record<string, string> = {
     TITLE: meta.title,
     DESCRIPTION: meta.description,
     NAME: name,
     ROLE: role,
+    NOT_FOUND_TITLE: notFound.title,
+    NOT_FOUND_TEXT: notFound.text,
+    NOT_FOUND_BUTTON: notFound.button,
     CANVAS_LABEL: banner.canvasLabel,
     HINT: banner.hint,
     ABOUT_HEADLINE: about.headline,
