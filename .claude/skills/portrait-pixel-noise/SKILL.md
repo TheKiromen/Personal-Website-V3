@@ -25,4 +25,4 @@ Status: built in `src/sections/portrait.ts`, approved by the owner.
 
 ## Open
 
-- [OPEN] A check with the real photo, with reduced motion and on a real phone.
+- Checked with the real photo and with reduced motion. [OPEN] A check on a real phone.
