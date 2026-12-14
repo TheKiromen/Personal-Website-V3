@@ -33,7 +33,7 @@ Before working on an area, load its skill (use the Skill tool or `/skill-name`).
 
 ### Do not forget
 
-- **Custom domain (step 9):** the project is set up for `dkrucze.com` (`base: '/'`). Still to confirm after the deploy: the domain is entered under the repository's Pages settings, "Enforce HTTPS" is on, and both `dkrucze.com` and `www.dkrucze.com` load.
+- **Custom domain:** `dkrucze.com` has been live since 2026-12-14. Checked then: HTTPS enforced, `www` and the old `github.io` address redirect to it, the 404 page, assets and share image load.
 - **Portrait photo:** `src/assets/portrait.webp` (1080 x 1620) and `portrait-540.webp` are the owner's photo, converted to sRGB with all metadata removed; alt text is `about.portraitAlt`. The full-size original is in `originals/`, which git ignores. For a new photo, do the same and commit only the web versions.
 - **Banner logo (step 9, finalization):** `public/logo.svg` is the owner's SVG (800 x 320, 2.5 : 1). The engine reads its shapes (rects become pixel blocks, paths are filled), so the SVG must have explicit `width`, `height` and `viewBox`, plain paths and rects only, and no background rectangle (the original export had an opaque `#222831` full-size rect, which was removed; the engine now ignores such a rect with a warning, but check new exports anyway). In step 9: confirm this is the final logo, and test it in Safari.
 
@@ -51,9 +51,9 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 | 6 | Process | `process-picture` | Done, owner approved. |
 | 7 | Footer and contact | `footer-contact` | Done, owner approved. Not checked: real clipboard copy, touch press. |
 | 8 | Extras: years counting up, portrait pixel noise | `about-skills`, `portrait-pixel-noise` | Done (built in step 4). |
-| 9 | Polish, accessibility, real-phone test, final deploy | `workflow` | In progress: favicon, review fixes, doc tidy, section labels done. Accessibility and performance pass done in headless Edge (keyboard order and focus rings, anchors, reduced motion, 320 to 1920 px plus landscape and 200% zoom without horizontal scroll, layout shift at most 0.03, no frames requested when idle). Accessible names checked in Edge. Headless Firefox (1280 and 500 px): banner, press and hold, Process and footer render with no errors. Banner checked up to 3000 px. Not checked: screen reader, real phone, Safari, hands-on use in Firefox. |
+| 9 | Polish, accessibility, real-phone test, final deploy | `workflow` | In progress: favicon, review fixes, doc tidy, section labels done. Accessibility and performance pass done in headless Edge (keyboard order and focus rings, anchors, reduced motion, 320 to 1920 px plus landscape and 200% zoom without horizontal scroll, layout shift at most 0.03, no frames requested when idle). Accessible names checked in Edge. Headless Firefox (1280 and 500 px): banner, press and hold, Process and footer render with no errors. Banner checked up to 3000 px. Not checked: screen reader, real phone, Safari, hands-on use in Firefox. Deployed and live on `dkrucze.com`. |
 
-Still to check for every piece in step 9: real phone and Safari, and a hands-on look in Firefox. The site is meant to be served at `https://dkrucze.com/`.
+Still to check for every piece in step 9: real phone and Safari, and a hands-on look in Firefox. The site is live at `https://dkrucze.com/`.
 
 ---
 
