@@ -27,6 +27,6 @@ Read `CLAUDE.md` first. Work piece by piece, in the build order listed there.
 - After go-live, check the link preview (for example by pasting the address into LinkedIn's post inspector or a chat app). Check `theme-color` `#222831` on a real phone and adjust if needed.
 - The 404 page and the licence question are settled (see `CLAUDE.md`).
 - Keep `CLAUDE.md` and the skills accurate for a public reader as the last items are closed.
-- Custom domain: `public/CNAME` with `dkrucze.com`, DNS at Porkbun (apex records from GitHub's current docs, `www` CNAME to `TheKiromen.github.io`), "Enforce HTTPS" in Pages settings, `www` must also work.
+- Custom domain: see `CLAUDE.md`. Check that "Enforce HTTPS" is on and that `www` works too.
 - Final deploy to GitHub Pages and a check of the live URL (custom domain if it is hooked up by then).
 - Record in `CLAUDE.md` what was verified and what was not.

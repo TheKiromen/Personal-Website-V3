@@ -33,7 +33,7 @@ Before working on an area, load its skill (use the Skill tool or `/skill-name`).
 
 ### Do not forget
 
-- **Custom domain switch (step 9):** when `dkrucze.com` goes live, in one step: add `public/CNAME` containing `dkrucze.com`, change `base` in `vite.config.ts` from `/Personal-Website-V3/` back to `/`, set the DNS records at Porkbun (apex plus `www` CNAME), enable "Enforce HTTPS" in Pages settings, and check both `dkrucze.com` and `www.dkrucze.com`. If `base` is not changed, the site loads without CSS and JS.
+- **Custom domain (step 9):** the project is set up for `dkrucze.com` (`base: '/'`). Still to confirm after the deploy: the domain is entered under the repository's Pages settings, "Enforce HTTPS" is on, and both `dkrucze.com` and `www.dkrucze.com` load.
 - **Portrait photo:** `src/assets/portrait.webp` (1080 x 1620) and `portrait-540.webp` are the owner's photo, converted to sRGB with all metadata removed; alt text is `about.portraitAlt`. The full-size original is in `originals/`, which git ignores. For a new photo, do the same and commit only the web versions.
 - **Banner logo (step 9, finalization):** `public/logo.svg` is the owner's SVG (800 x 320, 2.5 : 1). The engine reads its shapes (rects become pixel blocks, paths are filled), so the SVG must have explicit `width`, `height` and `viewBox`, plain paths and rects only, and no background rectangle (the original export had an opaque `#222831` full-size rect, which was removed; the engine now ignores such a rect with a warning, but check new exports anyway). In step 9: confirm this is the final logo, and test it in Safari.
 
@@ -53,7 +53,7 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 | 8 | Extras: years counting up, portrait pixel noise | `about-skills`, `portrait-pixel-noise` | Done (built in step 4). |
 | 9 | Polish, accessibility, real-phone test, final deploy | `workflow` | In progress: favicon, review fixes, doc tidy, section labels done. Accessibility and performance pass done in headless Edge (keyboard order and focus rings, anchors, reduced motion, 320 to 1920 px plus landscape and 200% zoom without horizontal scroll, layout shift at most 0.03, no frames requested when idle). Accessible names checked in Edge. Headless Firefox (1280 and 500 px): banner, press and hold, Process and footer render with no errors. Banner checked up to 3000 px. Not checked: screen reader, real phone, Safari, hands-on use in Firefox. |
 
-Still to check for every piece in step 9: real phone and Safari, and a hands-on look in Firefox. First deploy works at `https://thekiromen.github.io/Personal-Website-V3/`.
+Still to check for every piece in step 9: real phone and Safari, and a hands-on look in Firefox. The site is meant to be served at `https://dkrucze.com/`.
 
 ---
 
@@ -108,9 +108,9 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 | Styling | [DECIDED] plain CSS with custom properties | No CSS framework. Design tokens below. |
 | Hosting | [DECIDED] GitHub Pages, public repo, deployed by GitHub Actions | Pages source is set to "GitHub Actions" (not "Deploy from a branch"). The workflow builds, uploads `dist/` as the Pages artifact and deploys it. Built files are never committed. |
 | Deploy triggers | [DECIDED] push to `main` plus manual `workflow_dispatch` | Workflow file `.github/workflows/deploy.yml`. Free plan and public repo: no minute limits apply. |
-| Repository name and URL | [DECIDED] repo `Personal-Website-V3` (project site) | GitHub account: https://github.com/TheKiromen. Live URL until the custom domain works: `https://thekiromen.github.io/Personal-Website-V3/`. The owner chose to keep this repo name instead of `TheKiromen.github.io`. |
-| User site vs project site | [DECIDED] project site | Vite `base` is `/Personal-Website-V3/` until the custom domain is live, then it must change to `/` (on `dkrucze.com` the site is served from the root). |
-| Custom domain | [DECIDED] `dkrucze.com` (registrar and DNS: Porkbun), hooked up later | Needs `public/CNAME` containing `dkrucze.com`, DNS records at Porkbun pointing to GitHub Pages, "Enforce HTTPS" in the Pages settings, and canonical URL and Open Graph tags set to `https://dkrucze.com/`. Until then the site lives at `TheKiromen.github.io`. Both `dkrucze.com` and `www.dkrucze.com` must work: `public/CNAME` holds `dkrucze.com` (canonical), GitHub redirects `www` to it automatically once DNS has a `www` CNAME record pointing to `TheKiromen.github.io` plus the apex records from GitHub's current docs (check them at setup time, do not copy IPs from memory). |
+| Repository name and URL | [DECIDED] repo `Personal-Website-V3` (project site) | GitHub account: https://github.com/TheKiromen. The public address is `https://dkrucze.com/`. The owner chose to keep this repo name instead of `TheKiromen.github.io`. |
+| User site vs project site | [DECIDED] project site | Vite `base` is `/`, because the site is served from the root of `dkrucze.com`. It would not work at the `github.io/Personal-Website-V3/` address. |
+| Custom domain | [DECIDED] `dkrucze.com` (registrar and DNS: Porkbun) | Set in the repository's Settings, Pages, "Custom domain". No `public/CNAME`: GitHub ignores that file for sites deployed by GitHub Actions. The domain is verified for the account through a TXT record at Porkbun, which must stay. DNS has the four GitHub `A` records and a `www` CNAME to `thekiromen.github.io` (`AAAA` records are optional and not set). |
 | Package manager | [DECIDED] npm | Commit `package-lock.json`, use `npm ci` in CI. |
 | Node version | [DECIDED] current LTS | Pin the major version in `.nvmrc` and `engines`, and use the same in CI. Check the locally installed version during the scaffold. |
 | Lint and format | [DECIDED] ESLint + Prettier | Keep config small. |
@@ -124,7 +124,7 @@ Not wanted, ask before adding any: project or work cards, experience timeline, a
 | `robots.txt` | [DECIDED] allow all | It is only a polite request: spam scrapers ignore it, and neither GitHub Pages nor Porkbun (registrar and DNS only) filters bots. Other bots are not a real risk for a static page. The real protection against email harvesting is the email protection in the `footer-contact` skill. Do not add a CDN or proxy to filter bots unless asked. No `Disallow` entries for AI-training crawlers [DECIDED, skipped]. |
 | Sitemap | [DECIDED] none | One page. |
 
-Hosting rules [DECIDED]: Vite `base` is `/Personal-Website-V3/` for now (project site) and becomes `/` when the custom domain is hooked up (change it in `vite.config.ts` in the same step as adding `public/CNAME`). Always use base-aware asset paths (`import.meta.env.BASE_URL` in TS, relative or Vite-processed paths in HTML and CSS; never a hard-coded leading `/`), because the base changes, and **check the built output** with `vite preview`, not only the dev server. The banner logo SVG must be same-origin with the page, because the engine fetches it to read its shapes.
+Hosting rules [DECIDED]: Vite `base` is `/`. Always use base-aware asset paths (`import.meta.env.BASE_URL` in TS, relative or Vite-processed paths in HTML and CSS; never a hard-coded leading `/` in TS), and **check the built output** with `vite preview`, not only the dev server. The banner logo SVG must be same-origin with the page, because the engine fetches it to read its shapes.
 
 ### Design tokens [DECIDED]
 
@@ -176,7 +176,7 @@ repo-root/
   404.html                      page for unknown addresses
   package.json, tsconfig.json, vite.config.ts, eslint/prettier config
   .github/workflows/deploy.yml  build, upload artifact, deploy to Pages
-  public/                       logo.svg, favicon set, og-image.png, robots.txt, later CNAME
+  public/                       logo.svg, favicon set, og-image.png, robots.txt
   src/
     main.ts                     imports the styles, starts each section
     content/site.ts             all real text, links, handles, stage texts
