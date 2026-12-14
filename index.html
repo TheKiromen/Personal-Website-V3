@@ -82,7 +82,14 @@
         <span class="tag">02 About</span>
         <div class="about">
           <div class="portrait">
-            <img src="/src/assets/portrait.png" alt="%PORTRAIT_ALT%" width="1080" height="1920" />
+            <img
+              src="/src/assets/portrait.webp"
+              srcset="/src/assets/portrait-540.webp 540w, /src/assets/portrait.webp 1080w"
+              sizes="(max-width: 400px) 100vw, (max-width: 720px) 280px, 400px"
+              alt="%PORTRAIT_ALT%"
+              width="1080"
+              height="1620"
+            />
           </div>
           <div class="rows">
             <div class="intro">

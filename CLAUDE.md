@@ -34,7 +34,7 @@ Before working on an area, load its skill (use the Skill tool or `/skill-name`).
 ### Do not forget
 
 - **Custom domain switch (step 9):** when `dkrucze.com` goes live, in one step: add `public/CNAME` containing `dkrucze.com`, change `base` in `vite.config.ts` from `/Personal-Website-V3/` back to `/`, set the DNS records at Porkbun (apex plus `www` CNAME), enable "Enforce HTTPS" in Pages settings, and check both `dkrucze.com` and `www.dkrucze.com`. If `base` is not changed, the site loads without CSS and JS.
-- **Portrait photo and alt text (step 9, finalization):** `src/assets/portrait.png` is a generated placeholder silhouette (1080 x 1920) and `about.portraitAlt` in `src/content/site.ts` describes the placeholder. Once the owner's photo is in: replace the file (strip its metadata first, such as camera and location data, and commit only the web-sized version: the repo is public and keeps history), write real alt text, add responsive sizes and a modern format, and check the 400 px crop.
+- **Portrait photo:** `src/assets/portrait.webp` (1080 x 1620) and `portrait-540.webp` are the owner's photo, converted to sRGB with all metadata removed; alt text is `about.portraitAlt`. The full-size original is in `originals/`, which git ignores. For a new photo, do the same and commit only the web versions.
 - **Banner logo (step 9, finalization):** `public/logo.svg` is the owner's SVG (800 x 320, 2.5 : 1). The engine reads its shapes (rects become pixel blocks, paths are filled), so the SVG must have explicit `width`, `height` and `viewBox`, plain paths and rects only, and no background rectangle (the original export had an opaque `#222831` full-size rect, which was removed; the engine now ignores such a rect with a warning, but check new exports anyway). In step 9: confirm this is the final logo, test it in Chrome, Firefox and Safari, and re-check the banner from 320 to 3000 px.
 
 ### Build order and progress
@@ -46,7 +46,7 @@ Work piece by piece in this order. Update the status here when a piece is done, 
 | 1 | Scaffold, global styles, deploy | `site-shell` | Done. Favicon set and link preview added in finalization. |
 | 2 | Navbar | `site-shell` | Done, owner approved. |
 | 3 | Banner | `banner-engine` | Built, layout approved. Without JavaScript it shows the static logo. Not checked: vanish effect, touch, reduced motion, real frame rate. |
-| 4 | About | `about-skills`, `portrait-pixel-noise` | Done, owner approved (copy, layout, portrait effect). Only the real photo is missing. |
+| 4 | About | `about-skills`, `portrait-pixel-noise` | Done, owner approved (copy, layout, portrait effect). Real photo added in finalization, owner approved. |
 | 5 | Skills | `about-skills` | Done, owner approved. |
 | 6 | Process | `process-picture` | Done, owner approved. |
 | 7 | Footer and contact | `footer-contact` | Done, owner approved. Not checked: real clipboard copy, touch press. |
@@ -195,7 +195,7 @@ repo-root/
 
 Real contact details, names, handles, copy and stage texts live in one content file (`src/content/site.ts`), not scattered through markup or code. `index.html` holds `%PLACEHOLDERS%` that `vite.config.ts` fills from it at build time, so the page is complete without JavaScript (section labels such as "What I do" stay in `index.html`). Do not put personal details in code comments, commit messages, or requests to outside services unless the owner asks. The email address is stored encoded, never in plain text (see `footer-contact`).
 
-Content still missing [OPEN]: the portrait photo and its alt text.
+Content still missing: none.
 
 ### Quality bar [DECIDED]
 

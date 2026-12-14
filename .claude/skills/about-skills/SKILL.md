@@ -14,7 +14,7 @@ What it is: a portrait beside a column of labelled rows that introduces the deve
 Layout
 
 - Section tag "02 About". Two-column grid: portrait column 240 px, text column `1fr`, 28 px gap, both the same height.
-- Portrait: a tall full-body photo in a real `<img>`, `object-fit: cover`, with descriptive alt text. Above 400 px it is at least 9:16 and stretches to the text column height, cropping the sides, so there is never a gap under it; the photo needs the person centred with empty margin left and right. Add responsive sizes and a modern format with the real photo.
+- Portrait: a photo of the owner from the thighs up [DECIDED, replaces the full-body photo] in a real `<img>`, `object-fit: cover`, with descriptive alt text. Above 400 px it is at least 9:16 and stretches to the text column height, cropping the sides, so there is never a gap under it; the photo needs the person centred with empty margin left and right. It is 2:3, served as WebP at 540 and 1080 px wide.
 - Text column (`.rows`), in order:
   1. `h2` headline, all of it in `--grad` stretched (`background-size: 175%`) so the green end stays off the text. It eases from 20 px to 18 px between about 760 and 721 px so it does not wrap.
   2. "What I do": short paragraph.
@@ -27,7 +27,7 @@ Layout
 Responsiveness
 
 - At 720 px and below [DECIDED, overrides the wireframe's stacked portrait]: the portrait shrinks (`clamp(110px, 34vw, 220px)`) and stays on the left, with the headline and "What I do" (`.intro`) to its right, label above text. The other rows and the button run full width below. `.rows` becomes `display: contents`; on desktop `.intro` is `display: contents` instead.
-- At 400 px and below: the portrait is a full-width crop on top (`aspect-ratio: 4 / 5`, `object-position: top`), then the text. [OPEN] Tune ratio and anchor with the real photo.
+- At 400 px and below: the portrait is a full-width crop on top (`aspect-ratio: 4 / 5`, centred, so the head and hands both stay in), then the text.
 - At 480 px and below: each row stacks (label above content); the button gets more padding.
 
 Behaviour

@@ -178,10 +178,6 @@
     margin-bottom: 14px;
   }
 
-  .portrait img {
-    object-position: top;
-  }
-
   /* Single column: the portrait is not beside anything, so no extra space */
   .intro + .row {
     margin-top: 0;

@@ -38,8 +38,7 @@ export const site = {
       'Engineering',
       'Popular science',
     ],
-    /** PLACEHOLDER, replace together with src/assets/portrait.png. */
-    portraitAlt: 'Placeholder silhouette for a full-body portrait of Dominik Kruczek',
+    portraitAlt: `${name} in glasses and a dark green jumper, hands clasped, against a dark curtain`,
   },
   /** The 404 page (404.html). */
   notFound: {

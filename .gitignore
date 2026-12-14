@@ -28,3 +28,6 @@ Thumbs.db
 
 # Claude Code local settings (keep .claude/skills committed)
 .claude/settings.local.json
+
+# Full-size source photos: the repo is public, only the web versions in src/assets are committed
+originals/
